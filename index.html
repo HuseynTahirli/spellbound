@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<!-- build-provenance
+  pipeline: /animated-website
+  generated-at: 2026-04-23T12:00:00Z
+  brief-source: brief.txt
+  mcp:
+    stitch: fired
+    firecrawl: skipped
+    magic: skipped
+  skills:
+    brand: fired
+    ui-ux-pro-max: fired
+    design-system: fired
+    design: fired
+    ui-styling: fired
+    nano-banana-2: fell-back
+  images:
+    hero: css-gradient (nano-banana-2 fell-back; SVG prohibited by brief)
+    about: css-gradient
+    treatments: css-gradient
+    signature-ritual: css-gradient
+    staff: css-gradient
+    ingredients: css-gradient
+    rooms: css-gradient
+    shop: css-gradient
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spellbound Spa &amp; Wellness — Where Magic Meets Serenity</title>
+<meta name="description" content="Rare botanicals, moon-charged rituals, and ancient enchantments await inside our Victorian manor. Restore your spirit at Spellbound Spa &amp; Wellness.">
+<meta property="og:title" content="Spellbound Spa &amp; Wellness">
+<meta property="og:description" content="Ancient spells, rare botanicals, and moon-charged rituals crafted to restore your spirit completely. Where magic meets serenity.">
+<meta property="og:image" content="og-card.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spellbound.spa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Spellbound Spa &amp; Wellness">
+<meta name="twitter:description" content="Ancient spells, rare botanicals, and moon-charged rituals crafted to restore your spirit completely.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════════════════════
+   LAYER 1: PRIMITIVE TOKENS
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  --primitive-lavender:       #C4A8D4;
+  --primitive-lavender-dark:  #A888BF;
+  --primitive-lavender-light: #DDD0E8;
+  --primitive-rose:           #D4A0A8;
+  --primitive-rose-dark:      #BC8088;
+  --primitive-sage:           #A8C4B8;
+  --primitive-silver:         #E8E4F0;
+  --primitive-silver-dark:    #C8C0D8;
+  --primitive-bg:             #FAF8FC;
+  --primitive-bg-deep:        #F0EBF7;
+  --primitive-text:           #2A1A3A;
+  --primitive-text-muted:     #5A4A6A;
+  --primitive-text-subtle:    #8A7A9A;
+  --primitive-white:          #FFFFFF;
+  --primitive-footer-bg:      #0D0008;
+  --primitive-dark-bg:        #1A0B28;
+  --primitive-overlay:        rgba(42,26,58,0.55);
+  --primitive-glass:          rgba(250,248,252,0.72);
+  --primitive-glass-border:   rgba(232,228,240,0.60);
+
+  --primitive-font-display:   'Cormorant Garamond', Georgia, serif;
+  --primitive-font-body:      'DM Sans', system-ui, sans-serif;
+
+  --primitive-radius-sm:      8px;
+  --primitive-radius-md:      16px;
+  --primitive-radius-lg:      24px;
+  --primitive-radius-xl:      32px;
+  --primitive-radius-pill:    9999px;
+
+  --primitive-dur-fast:       150ms;
+  --primitive-dur-default:    300ms;
+  --primitive-dur-reveal:     600ms;
+  --primitive-dur-hero:       1200ms;
+  --primitive-dur-float:      4000ms;
+  --primitive-ease-smooth:    cubic-bezier(0.4,0,0.2,1);
+  --primitive-ease-out:       cubic-bezier(0.22,0.61,0.36,1);
+  --primitive-ease-spring:    cubic-bezier(0.34,1.56,0.64,1);
+
+  --primitive-shadow-sm:      0 4px 12px rgba(42,26,58,0.08);
+  --primitive-shadow-md:      0 8px 24px rgba(42,26,58,0.10);
+  --primitive-shadow-lg:      0 16px 48px rgba(42,26,58,0.14);
+  --primitive-shadow-glow:    0 0 32px rgba(196,168,212,0.40),0 0 64px rgba(196,168,212,0.20);
+
+/* ═══════════════════════════════════════════════════════════
+   LAYER 2: SEMANTIC TOKENS
+   ═══════════════════════════════════════════════════════════ */
+  --color-primary:        var(--primitive-lavender);
+  --color-primary-dark:   var(--primitive-lavender-dark);
+  --color-secondary:      var(--primitive-rose);
+  --color-tertiary:       var(--primitive-sage);
+  --color-accent:         var(--primitive-silver);
+  --color-surface:        var(--primitive-bg);
+  --color-glass:          var(--primitive-glass);
+  --color-glass-border:   var(--primitive-glass-border);
+  --color-overlay:        var(--primitive-overlay);
+  --color-text:           var(--primitive-text);
+  --color-text-muted:     var(--primitive-text-muted);
+  --color-text-subtle:    var(--primitive-text-subtle);
+
+  --font-heading:         var(--primitive-font-display);
+  --font-body:            var(--primitive-font-body);
+
+  --radius-card:          var(--primitive-radius-xl);
+  --radius-button:        var(--primitive-radius-pill);
+  --radius-modal:         var(--primitive-radius-lg);
+  --radius-input:         var(--primitive-radius-md);
+
+  --duration-fast:        var(--primitive-dur-fast);
+  --duration-default:     var(--primitive-dur-default);
+  --duration-reveal:      var(--primitive-dur-reveal);
+  --duration-hero:        var(--primitive-dur-hero);
+  --duration-float:       var(--primitive-dur-float);
+  --easing-smooth:        var(--primitive-ease-smooth);
+  --easing-out:           var(--primitive-ease-out);
+  --easing-spring:        var(--primitive-ease-spring);
+
+  --shadow-sm:            var(--primitive-shadow-sm);
+  --shadow-md:            var(--primitive-shadow-md);
+  --shadow-lg:            var(--primitive-shadow-lg);
+  --shadow-glow:          var(--primitive-shadow-glow);
+
+  --space-section:        clamp(64px,10vw,128px);
+  --space-container:      clamp(16px,5vw,96px);
+
+/* ═══════════════════════════════════════════════════════════
+   LAYER 3: COMPONENT TOKENS
+   ═══════════════════════════════════════════════════════════ */
+  --button-bg:            var(--color-primary);
+  --button-bg-hover:      var(--color-primary-dark);
+  --button-radius:        var(--radius-button);
+
+  --card-bg:              var(--color-glass);
+  --card-border:          var(--color-glass-border);
+  --card-radius:          var(--radius-card);
+  --card-backdrop:        blur(16px);
+
+  --nav-bg:               rgba(250,248,252,0.85);
+  --nav-bg-scrolled:      rgba(250,248,252,0.97);
+  --nav-height:           72px;
+
+  --hero-title-size:      clamp(52px,8vw,108px);
+  --hero-subtitle-size:   clamp(16px,2vw,20px);
+
+  --footer-bg:            var(--primitive-footer-bg);
+  --footer-text:          rgba(232,228,240,0.55);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   REDUCED MOTION
+   ═══════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast:0ms; --duration-default:0ms;
+    --duration-reveal:0ms; --duration-hero:0ms; --duration-float:0ms;
+  }
+  *,*::before,*::after {
+    animation-duration:0.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:0.01ms!important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  background:var(--color-surface);
+  color:var(--color-text);
+  overflow-x:hidden;
+  line-height:1.6;
+}
+h1,h2,h3,h4,h5,h6{font-family:var(--font-heading)}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;height:auto;display:block}
+button{cursor:pointer}
+
+/* ═══════════════════════════════════════════════════════════
+   SPELL SIGIL CANVAS
+   ═══════════════════════════════════════════════════════════ */
+#spellSigil{
+  position:fixed;top:50%;left:50%;
+  width:min(110vw,110vh);height:min(110vw,110vh);
+  transform:translate(-50%,-50%);
+  pointer-events:none;z-index:0;
+  opacity:0.07;will-change:transform;
+  filter:blur(0.3px);
+}
+#spellSigil2{
+  position:fixed;top:50%;left:50%;
+  width:min(55vw,55vh);height:min(55vw,55vh);
+  transform:translate(-50%,-50%);
+  pointer-events:none;z-index:0;
+  opacity:0.05;will-change:transform;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GLOWING RUNES
+   ═══════════════════════════════════════════════════════════ */
+.site-rune{
+  position:absolute;pointer-events:none;
+  font-family:serif;font-style:normal;user-select:none;
+  color:var(--color-primary);opacity:0;
+  animation:runeGlow var(--rd,5s) ease-in-out var(--rdd,0s) infinite;
+  font-size:var(--rs,24px);line-height:1;
+  text-shadow:0 0 8px rgba(196,168,212,0.5),0 0 24px rgba(196,168,212,0.2);
+  z-index:2;
+}
+.site-rune.bright{color:#E8E4F0;}
+@keyframes runeGlow{
+  0%,100%{opacity:0.06;text-shadow:0 0 5px rgba(196,168,212,0.3);transform:translateY(0) scale(1)}
+  45%{opacity:0.55;text-shadow:0 0 16px rgba(196,168,212,1),0 0 38px rgba(196,168,212,0.5),0 0 72px rgba(196,168,212,0.2);transform:translateY(-5px) scale(1.06)}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SECTION ATMOSPHERIC BACKGROUNDS
+   ═══════════════════════════════════════════════════════════ */
+/* Subtle page-wide mist overlay */
+body::after{
+  content:'';position:fixed;inset:0;
+  background:url('images/ritual-bg.png') center/cover no-repeat;
+  opacity:0.028;z-index:-1;pointer-events:none;
+}
+
+/* Per-section mood images */
+#about{position:relative;overflow:hidden}
+#about::before{
+  content:'';position:absolute;inset:0;
+  background:url('images/about-portrait.png') center/cover no-repeat;
+  opacity:0.05;z-index:0;pointer-events:none;
+}
+#about .container{position:relative;z-index:1}
+
+#ingredients{position:relative;overflow:hidden}
+#ingredients::before{
+  content:'';position:absolute;inset:0;
+  background:url('images/ritual-bg.png') 60% center/cover no-repeat;
+  opacity:0.07;z-index:0;pointer-events:none;
+}
+#ingredients .container{position:relative;z-index:1}
+
+#testimonials{position:relative;overflow:hidden}
+#testimonials::before{
+  content:'';position:absolute;inset:0;
+  background:url('images/treatment-forest.png') center/cover no-repeat;
+  opacity:0.05;z-index:0;pointer-events:none;
+}
+#testimonials .container,#testimonials .carousel-outer{position:relative;z-index:1}
+
+#staff{position:relative;overflow:hidden}
+#staff::before{
+  content:'';position:absolute;inset:0;
+  background:url('images/staff-luna.png') center 20%/cover no-repeat;
+  opacity:0.04;z-index:0;pointer-events:none;
+}
+#staff .container{position:relative;z-index:1}
+
+#faq{position:relative;overflow:hidden}
+#faq::before{
+  content:'';position:absolute;inset:0;
+  background:url('images/room-crystal.png') center/cover no-repeat;
+  opacity:0.05;z-index:0;pointer-events:none;
+}
+#faq .container{position:relative;z-index:1}
+
+/* Radial colour bloom per section for depth */
+.section:not(.ritual-section):not(.booking-section){
+  background:
+    radial-gradient(ellipse at 15% 40%,rgba(196,168,212,0.04) 0%,transparent 55%),
+    radial-gradient(ellipse at 85% 70%,rgba(212,160,168,0.03) 0%,transparent 50%),
+    var(--color-surface);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TYPOGRAPHY HELPERS
+   ═══════════════════════════════════════════════════════════ */
+.display{font-family:var(--font-heading);font-size:var(--hero-title-size);font-weight:400;line-height:1.05;letter-spacing:-0.02em}
+.h1{font-family:var(--font-heading);font-size:clamp(36px,5vw,72px);font-weight:400;line-height:1.15}
+.h2{font-family:var(--font-heading);font-size:clamp(28px,4vw,56px);font-weight:400;line-height:1.2}
+.h3{font-family:var(--font-heading);font-size:clamp(22px,3vw,36px);font-weight:400}
+.eyebrow{font-family:var(--font-body);font-size:11px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--color-text-subtle)}
+
+/* ═══════════════════════════════════════════════════════════
+   LAYOUT
+   ═══════════════════════════════════════════════════════════ */
+.container{max-width:1280px;margin:0 auto;padding-left:var(--space-container);padding-right:var(--space-container)}
+.section{padding-top:var(--space-section);padding-bottom:var(--space-section)}
+.section-header{margin-bottom:clamp(40px,6vw,80px)}
+.section-header.center{text-align:center}
+.section-header.center p,.section-header.center h2{margin-left:auto;margin-right:auto}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--color-glass-border),transparent);margin:0 var(--space-container)}
+
+/* ═══════════════════════════════════════════════════════════
+   BUTTONS
+   ═══════════════════════════════════════════════════════════ */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-body);font-size:14px;font-weight:500;letter-spacing:0.04em;border:none;border-radius:var(--radius-button);transition:all var(--duration-default) var(--easing-smooth);position:relative;overflow:hidden}
+.btn-primary{background:var(--button-bg);color:var(--color-text);padding:13px 30px;box-shadow:var(--shadow-sm)}
+.btn-primary::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.28) 50%,transparent 60%);transform:translateX(-100%);transition:transform 600ms var(--easing-smooth)}
+.btn-primary:hover{background:var(--button-bg-hover);box-shadow:var(--shadow-glow);transform:translateY(-2px)}
+.btn-primary:hover::after{transform:translateX(100%)}
+.btn-ghost{background:transparent;color:var(--color-text);padding:12px 29px;border:1px solid var(--color-glass-border)}
+.btn-ghost:hover{background:var(--color-glass);border-color:var(--color-primary)}
+
+/* ═══════════════════════════════════════════════════════════
+   GLASS CARD
+   ═══════════════════════════════════════════════════════════ */
+.glass{background:var(--card-bg);backdrop-filter:var(--card-backdrop);-webkit-backdrop-filter:var(--card-backdrop);border:1px solid var(--card-border);border-radius:var(--card-radius)}
+.glass:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+
+/* ═══════════════════════════════════════════════════════════
+   SCROLL REVEAL
+   ═══════════════════════════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity var(--duration-reveal) var(--easing-out),transform var(--duration-reveal) var(--easing-out)}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:100ms}.d2{transition-delay:200ms}.d3{transition-delay:300ms}.d4{transition-delay:400ms}
+
+/* ═══════════════════════════════════════════════════════════
+   CURSOR GLOW
+   ═══════════════════════════════════════════════════════════ */
+#cursorGlow{position:fixed;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(196,168,212,0.07) 0%,transparent 70%);pointer-events:none;transform:translate(-50%,-50%);z-index:9999;mix-blend-mode:screen;will-change:left,top}
+
+/* ═══════════════════════════════════════════════════════════
+   NAV
+   ═══════════════════════════════════════════════════════════ */
+.nav{position:fixed;top:0;width:100%;z-index:100;height:var(--nav-height);background:var(--nav-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--color-glass-border);transition:background var(--duration-default) var(--easing-smooth),box-shadow var(--duration-default) var(--easing-smooth)}
+.nav.scrolled{background:var(--nav-bg-scrolled);box-shadow:var(--shadow-sm)}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 var(--space-container);height:100%;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--font-heading);font-size:22px;font-style:italic;font-weight:500;background:linear-gradient(135deg,var(--color-text) 0%,var(--color-primary) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{font-size:14px;color:var(--color-text-muted);transition:color var(--duration-fast) var(--easing-smooth)}
+.nav-links a:hover{color:var(--color-text)}
+.nav-cta{font-size:13px;padding:9px 22px}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:8px}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--color-text);border-radius:2px;transition:all var(--duration-default) var(--easing-smooth)}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(4.5px,-4.5px)}
+
+/* Mobile drawer */
+.nav-scrim{position:fixed;inset:0;z-index:150;background:var(--color-overlay);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity var(--duration-reveal) var(--easing-smooth)}
+.nav-scrim.open{opacity:1;pointer-events:all}
+.nav-drawer{position:fixed;top:0;right:-100%;width:min(300px,82vw);height:100vh;z-index:200;background:rgba(250,248,252,0.97);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-left:1px solid var(--color-glass-border);display:flex;flex-direction:column;padding:88px 36px 40px;gap:4px;transition:right var(--duration-reveal) var(--easing-smooth)}
+.nav-drawer.open{right:0}
+.nav-drawer a{font-family:var(--font-heading);font-size:28px;font-style:italic;color:var(--color-text-muted);padding:12px 0;border-bottom:1px solid var(--color-glass-border);transition:color var(--duration-fast) var(--easing-smooth)}
+.nav-drawer a:last-child{border-bottom:none}
+.nav-drawer a:hover{color:var(--color-text)}
+
+/* ═══════════════════════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════════════════════ */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:#0D0008}
+.hero-bg{position:absolute;inset:-20%;background:radial-gradient(ellipse at 18% 28%,rgba(196,168,212,0.18) 0%,transparent 45%),radial-gradient(ellipse at 80% 70%,rgba(212,160,168,0.12) 0%,transparent 50%),radial-gradient(ellipse at 50% 50%,rgba(42,26,58,0.55) 0%,rgba(26,11,40,0.65) 45%,rgba(13,0,8,0.72) 100%);will-change:transform;z-index:1}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+
+/* CSS-only floating particles */
+.particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.p{position:absolute;border-radius:50%;animation:floatP var(--duration-float) ease-in-out infinite alternate}
+@keyframes floatP{0%{transform:translateY(0) translateX(0) scale(1);opacity:.25}100%{transform:translateY(-28px) translateX(12px) scale(1.15);opacity:.75}}
+
+.hero-content{position:relative;z-index:10;width:100%;max-width:1280px;margin:0 auto;padding:calc(var(--nav-height) + 64px) var(--space-container) 96px}
+.hero-eyebrow{font-size:11px;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:rgba(196,168,212,0.65);margin-bottom:28px;opacity:0;transform:translateY(18px);animation:rise var(--duration-hero) var(--easing-out) 200ms forwards}
+.hero-title{font-family:var(--font-heading);font-size:var(--hero-title-size);font-weight:400;line-height:1.05;letter-spacing:-0.02em;color:#F0DBFF;margin-bottom:28px;max-width:820px;opacity:0;transform:translateY(28px);animation:rise var(--duration-hero) var(--easing-out) 420ms forwards}
+.hero-title em{font-style:italic;color:var(--color-primary)}
+.hero-sub{font-size:var(--hero-subtitle-size);color:rgba(240,219,255,0.60);max-width:500px;line-height:1.75;margin-bottom:52px;opacity:0;transform:translateY(20px);animation:rise var(--duration-hero) var(--easing-out) 640ms forwards}
+.hero-cta-wrap{opacity:0;transform:translateY(18px);animation:rise var(--duration-hero) var(--easing-out) 860ms forwards;display:flex;gap:16px;flex-wrap:wrap}
+.hero-cta-wrap .btn-primary{background:linear-gradient(135deg,var(--color-primary) 0%,var(--color-primary-dark) 100%);color:#1A0B28;font-weight:600;font-size:15px;padding:16px 40px}
+.hero-cta-wrap .btn-primary:hover{transform:translateY(-3px);box-shadow:0 0 48px rgba(196,168,212,0.5)}
+.hero-cta-wrap .btn-ghost{border-color:rgba(196,168,212,0.35);color:rgba(240,219,255,0.75);padding:16px 32px}
+.hero-cta-wrap .btn-ghost:hover{background:rgba(196,168,212,0.1);border-color:var(--color-primary);color:#F0DBFF}
+
+/* Decorative accent card (desktop only) */
+.hero-accent{position:absolute;right:clamp(24px,8vw,120px);top:50%;transform:translateY(-44%);width:clamp(180px,24vw,340px);border-radius:999px 999px var(--radius-card) var(--radius-card);overflow:hidden;opacity:0;animation:rise var(--duration-hero) var(--easing-out) 1100ms forwards;box-shadow:var(--shadow-lg);border:1px solid rgba(196,168,212,0.2)}
+.hero-accent-inner{width:100%;height:100%;padding-bottom:140%;background:linear-gradient(160deg,rgba(196,168,212,0.25) 0%,rgba(212,160,168,0.15) 40%,rgba(42,26,58,0.95) 100%);display:flex;align-items:flex-end;justify-content:center;padding:0 28px 36px;text-align:center}
+.hero-accent-inner p{font-family:var(--font-heading);font-size:17px;font-style:italic;color:rgba(240,219,255,0.78);line-height:1.6}
+
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════════════════════════════════════════════════════
+   ABOUT
+   ═══════════════════════════════════════════════════════════ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);align-items:center}
+.about-img-wrap{position:relative;border-radius:var(--radius-card);overflow:visible;aspect-ratio:4/5}
+.about-img-inner{width:100%;height:100%;border-radius:var(--radius-card);overflow:hidden;position:relative}
+.about-img-inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.about-quote-float{position:absolute;bottom:-24px;right:-24px;background:var(--color-glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--color-glass-border);border-radius:var(--radius-modal);padding:22px 26px;max-width:240px;box-shadow:var(--shadow-lg)}
+.about-quote-float p{font-family:var(--font-heading);font-style:italic;font-size:16px;line-height:1.6;color:var(--color-text)}
+.about-copy{display:flex;flex-direction:column;gap:20px;justify-content:center}
+.about-copy .eyebrow{margin-bottom:0}
+.about-copy .h1{margin-top:0}
+.about-copy p{font-size:16px;color:var(--color-text-muted);line-height:1.8;max-width:440px}
+
+/* ═══════════════════════════════════════════════════════════
+   TREATMENTS
+   ═══════════════════════════════════════════════════════════ */
+.treatments-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.treatment-card{background:var(--card-bg);backdrop-filter:var(--card-backdrop);-webkit-backdrop-filter:var(--card-backdrop);border:1px solid var(--card-border);border-radius:var(--card-radius);overflow:hidden;transition:all var(--duration-default) var(--easing-smooth)}
+.treatment-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.treatment-img{aspect-ratio:16/9;overflow:hidden;position:relative}
+.treatment-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.treatment-body{padding:28px}
+.treatment-body h3{font-family:var(--font-heading);font-size:26px;margin-bottom:12px}
+.treatment-body p{font-size:15px;color:var(--color-text-muted);line-height:1.75;margin-bottom:24px}
+.treatment-footer{display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--color-glass-border)}
+.treatment-duration{font-size:12px;color:var(--color-text-subtle);font-weight:500;letter-spacing:0.08em;text-transform:uppercase}
+
+/* ═══════════════════════════════════════════════════════════
+   SIGNATURE RITUAL (dark section)
+   ═══════════════════════════════════════════════════════════ */
+.ritual-section{background:linear-gradient(160deg,#1A0B28 0%,#2A1A3A 45%,#0D0020 100%);position:relative;overflow:hidden;color:#F0DBFF}
+.ritual-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 72% 50%,rgba(196,168,212,0.13) 0%,transparent 60%);pointer-events:none}
+.ritual-inner{max-width:1280px;margin:0 auto;padding:var(--space-section) var(--space-container);display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,7vw,100px);align-items:center;position:relative;z-index:1}
+.ritual-img{aspect-ratio:4/5;border-radius:var(--radius-card);overflow:hidden;position:relative}
+.ritual-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ritual-badge{display:inline-block;font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--color-primary);background:rgba(196,168,212,0.12);padding:7px 16px;border-radius:var(--radius-button);margin-bottom:24px;border:1px solid rgba(196,168,212,0.25)}
+.ritual-title{font-family:var(--font-heading);font-size:clamp(38px,5.5vw,68px);font-weight:400;line-height:1.12;color:#F0DBFF;margin-bottom:20px}
+.ritual-title em{font-style:italic;color:var(--color-primary)}
+.ritual-sub{font-size:16px;color:rgba(240,219,255,0.60);line-height:1.82;margin-bottom:36px;max-width:430px}
+.ritual-features{display:flex;flex-direction:column;gap:14px;margin-bottom:40px}
+.ritual-feat{display:flex;align-items:flex-start;gap:12px}
+.ritual-dot{width:5px;height:5px;border-radius:50%;background:var(--color-primary);margin-top:9px;flex-shrink:0}
+.ritual-feat p{font-size:15px;color:rgba(240,219,255,0.70);line-height:1.65}
+.ritual-cta{background:transparent;border:1px solid rgba(196,168,212,0.45);color:var(--color-primary);padding:13px 30px;border-radius:var(--radius-button);font-family:var(--font-body);font-size:14px;font-weight:500;letter-spacing:0.04em;transition:all var(--duration-default) var(--easing-smooth)}
+.ritual-cta:hover{background:rgba(196,168,212,0.12);box-shadow:0 0 24px rgba(196,168,212,0.3)}
+
+/* ═══════════════════════════════════════════════════════════
+   STAFF
+   ═══════════════════════════════════════════════════════════ */
+.staff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.staff-card{text-align:center}
+.staff-portrait{width:clamp(140px,16vw,200px);height:clamp(140px,16vw,200px);border-radius:50%;margin:0 auto 24px;overflow:hidden;position:relative;box-shadow:0 0 0 4px var(--color-glass-border),var(--shadow-md);transition:box-shadow var(--duration-default) var(--easing-smooth)}
+.staff-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.staff-card:hover .staff-portrait{box-shadow:0 0 0 4px var(--color-primary),var(--shadow-glow)}
+.staff-name{font-family:var(--font-heading);font-size:24px;margin-bottom:4px}
+.staff-role{font-size:11px;color:var(--color-text-muted);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:14px}
+.staff-bio{font-size:14px;color:var(--color-text-subtle);line-height:1.75;max-width:280px;margin:0 auto}
+
+/* ═══════════════════════════════════════════════════════════
+   INGREDIENTS
+   ═══════════════════════════════════════════════════════════ */
+.ingredients-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ingredient-card{background:var(--card-bg);backdrop-filter:var(--card-backdrop);-webkit-backdrop-filter:var(--card-backdrop);border:1px solid var(--card-border);border-radius:var(--card-radius);padding:32px 26px;transition:all var(--duration-default) var(--easing-smooth)}
+.ingredient-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.ingredient-icon{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:20px;background:linear-gradient(135deg,rgba(196,168,212,0.3) 0%,rgba(196,168,212,0.08) 100%)}
+.ingredient-card h3{font-family:var(--font-heading);font-size:22px;margin-bottom:10px}
+.ingredient-card p{font-size:14px;color:var(--color-text-muted);line-height:1.75}
+
+/* ═══════════════════════════════════════════════════════════
+   ROOMS / TABS
+   ═══════════════════════════════════════════════════════════ */
+.tabs{display:flex;gap:8px;margin-bottom:36px;flex-wrap:wrap}
+.tab-btn{padding:10px 22px;border-radius:var(--radius-button);font-family:var(--font-body);font-size:13px;font-weight:500;border:1px solid var(--color-glass-border);background:transparent;color:var(--color-text-muted);transition:all var(--duration-fast) var(--easing-smooth)}
+.tab-btn.active{background:var(--color-primary);border-color:var(--color-primary);color:var(--color-text)}
+.tab-btn:hover:not(.active){background:var(--color-glass);color:var(--color-text);border-color:var(--color-primary)}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.room-card{display:grid;grid-template-columns:1.3fr 1fr;border-radius:var(--card-radius);overflow:hidden;box-shadow:var(--shadow-md)}
+.room-img{min-height:320px;position:relative;overflow:hidden}
+.room-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.room-body{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;background:var(--color-glass);backdrop-filter:var(--card-backdrop);-webkit-backdrop-filter:var(--card-backdrop);border-left:1px solid var(--card-border)}
+.room-body h3{font-family:var(--font-heading);font-size:clamp(28px,4vw,42px);margin-bottom:16px}
+.room-body p{font-size:15px;color:var(--color-text-muted);line-height:1.8;margin-bottom:32px}
+
+/* ═══════════════════════════════════════════════════════════
+   TESTIMONIALS CAROUSEL
+   ═══════════════════════════════════════════════════════════ */
+.carousel-outer{overflow:hidden;position:relative}
+.carousel-track{display:flex;transition:transform 620ms var(--easing-smooth)}
+.carousel-slide{min-width:100%;padding:0 var(--space-container)}
+.testimonial-card{max-width:780px;margin:0 auto;text-align:center;background:var(--card-bg);backdrop-filter:var(--card-backdrop);-webkit-backdrop-filter:var(--card-backdrop);border:1px solid var(--card-border);border-radius:var(--card-radius);padding:clamp(32px,5vw,64px)}
+.testimonial-quote{font-family:var(--font-heading);font-size:clamp(20px,3vw,30px);font-style:italic;line-height:1.55;color:var(--color-text);margin-bottom:28px}
+.testimonial-quote::before{content:'\201C'}.testimonial-quote::after{content:'\201D'}
+.testimonial-name{font-size:14px;font-weight:500;color:var(--color-text-muted)}
+.testimonial-role{font-size:11px;color:var(--color-text-subtle);letter-spacing:0.1em;text-transform:uppercase;margin-top:4px}
+.carousel-dots{display:flex;justify-content:center;gap:8px;margin-top:32px}
+.carousel-dot{width:8px;height:8px;border-radius:50%;background:var(--color-accent);border:none;padding:0;transition:all var(--duration-fast) var(--easing-smooth)}
+.carousel-dot.active{background:var(--color-primary);width:24px;border-radius:4px}
+
+/* ═══════════════════════════════════════════════════════════
+   SHOP
+   ═══════════════════════════════════════════════════════════ */
+.shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.shop-card{background:var(--card-bg);backdrop-filter:var(--card-backdrop);-webkit-backdrop-filter:var(--card-backdrop);border:1px solid var(--card-border);border-radius:var(--card-radius);overflow:hidden;transition:all var(--duration-default) var(--easing-smooth)}
+.shop-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.shop-img{aspect-ratio:3/4;overflow:hidden;position:relative}
+.shop-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.shop-body{padding:18px}
+.shop-body h4{font-family:var(--font-heading);font-size:20px;margin-bottom:4px}
+.shop-body p{font-size:13px;color:var(--color-text-muted);line-height:1.55;margin-bottom:14px}
+.shop-footer{display:flex;justify-content:space-between;align-items:center}
+.shop-price{font-size:18px;font-weight:500;color:var(--color-text)}
+
+/* ═══════════════════════════════════════════════════════════
+   FAQ ACCORDION
+   ═══════════════════════════════════════════════════════════ */
+.faq-list{max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.faq-item{border-radius:20px;overflow:hidden;border:1px solid var(--color-glass-border);transition:all var(--duration-default) var(--easing-smooth)}
+.faq-item[open]{border-left:3px solid var(--color-primary);box-shadow:var(--shadow-sm)}
+.faq-summary{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;cursor:pointer;list-style:none;background:var(--color-glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.faq-summary::-webkit-details-marker,.faq-summary::marker{display:none}
+.faq-summary h3{font-family:var(--font-heading);font-size:21px;font-weight:400;color:var(--color-text);padding-right:16px}
+.faq-ico{position:relative;width:18px;height:18px;flex-shrink:0}
+.faq-ico::before,.faq-ico::after{content:'';position:absolute;background:var(--color-primary);border-radius:2px;transition:transform var(--duration-default) var(--easing-smooth)}
+.faq-ico::before{width:18px;height:1.5px;top:8px;left:0}
+.faq-ico::after{width:1.5px;height:18px;left:8px;top:0}
+.faq-item[open] .faq-ico::after{transform:rotate(90deg)}
+.faq-answer{padding:4px 26px 22px;background:var(--color-glass);font-size:15px;color:var(--color-text-muted);line-height:1.82;animation:faqOpen var(--duration-default) var(--easing-smooth)}
+@keyframes faqOpen{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* ═══════════════════════════════════════════════════════════
+   BOOKING (dark section)
+   ═══════════════════════════════════════════════════════════ */
+.booking-section{background:linear-gradient(160deg,#1A0B28 0%,#2A1A3A 55%,#150825 100%);position:relative;overflow:hidden}
+.booking-section::before{content:'';position:absolute;top:-40%;left:-15%;width:80vw;height:80vw;border-radius:50%;background:radial-gradient(circle,rgba(196,168,212,0.07) 0%,transparent 70%);pointer-events:none}
+.booking-inner{max-width:660px;margin:0 auto;padding:var(--space-section) var(--space-container);position:relative;z-index:1}
+.booking-header{text-align:center;margin-bottom:52px}
+.booking-header h2{font-family:var(--font-heading);font-size:clamp(40px,6vw,72px);color:#F0DBFF;font-weight:300;margin-bottom:12px}
+.booking-header p{font-size:15px;color:rgba(240,219,255,0.50)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-group{margin-bottom:0}
+.form-label{display:block;font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:rgba(240,219,255,0.45);margin-bottom:8px}
+.form-ctrl{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(232,228,240,0.14);border-radius:14px;padding:13px 17px;font-family:var(--font-body);font-size:15px;color:rgba(240,219,255,0.88);outline:none;transition:all var(--duration-default) var(--easing-smooth);-webkit-appearance:none;appearance:none}
+.form-ctrl::placeholder{color:rgba(240,219,255,0.28)}
+.form-ctrl:focus{border-color:rgba(196,168,212,0.48);background:rgba(255,255,255,0.08);box-shadow:0 0 0 3px rgba(196,168,212,0.14)}
+.form-ctrl.err{border-color:rgba(212,160,168,0.65)}
+.form-ctrl[type="date"]{color-scheme:dark}
+select.form-ctrl option{background:#1A0B28;color:#F0DBFF}
+textarea.form-ctrl{min-height:110px;resize:vertical}
+.form-error{font-size:12px;color:var(--color-secondary);margin-top:6px;display:none}
+.form-error.show{display:block}
+.form-grid{display:flex;flex-direction:column;gap:18px}
+.btn-submit{background:linear-gradient(135deg,var(--color-primary) 0%,var(--color-primary-dark) 100%);color:#1A0B28;padding:15px 48px;border-radius:var(--radius-button);font-family:var(--font-body);font-size:15px;font-weight:600;letter-spacing:0.04em;border:none;transition:all var(--duration-default) var(--easing-smooth);position:relative;overflow:hidden}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(196,168,212,0.45)}
+.btn-submit:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.form-success{display:none;text-align:center;padding:48px 24px}
+.form-success.show{display:block}
+.form-success h3{font-family:var(--font-heading);font-size:40px;color:var(--color-primary);margin-bottom:14px}
+.form-success p{color:rgba(240,219,255,0.55);font-size:15px;line-height:1.7}
+
+/* ═══════════════════════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════════════════════ */
+footer{background:var(--footer-bg);border-top:1px solid rgba(232,228,240,0.07)}
+.footer-inner{max-width:1280px;margin:0 auto;padding:80px var(--space-container) 48px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:clamp(32px,5vw,72px);margin-bottom:56px}
+.footer-logo{font-family:var(--font-heading);font-size:26px;font-style:italic;color:var(--color-primary);margin-bottom:14px}
+.footer-tagline{font-size:14px;color:rgba(232,228,240,0.40);line-height:1.75;max-width:260px}
+.footer-col h4{font-size:11px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:rgba(232,228,240,0.28);margin-bottom:18px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.footer-col a{font-size:14px;color:rgba(232,228,240,0.50);transition:color var(--duration-fast) var(--easing-smooth)}
+.footer-col a:hover{color:var(--color-primary)}
+.footer-bottom{padding-top:28px;border-top:1px solid rgba(232,228,240,0.05);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:12px;color:rgba(232,228,240,0.22)}
+.footer-motto{font-family:var(--font-heading);font-size:14px;font-style:italic;color:rgba(232,228,240,0.32)}
+
+/* ═══════════════════════════════════════════════════════════
+   GLOW PULSE ANIMATION
+   ═══════════════════════════════════════════════════════════ */
+@keyframes glowPulse{0%,100%{box-shadow:0 0 14px rgba(196,168,212,0.18)}50%{box-shadow:0 0 30px rgba(196,168,212,0.48)}}
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE — 1024px
+   ═══════════════════════════════════════════════════════════ */
+@media(max-width:1024px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .about-grid{grid-template-columns:1fr}
+  .about-img-wrap{max-width:480px}
+  .treatments-grid{grid-template-columns:1fr 1fr}
+  .ritual-inner{grid-template-columns:1fr}
+  .ritual-img{max-width:420px}
+  .staff-grid{grid-template-columns:repeat(3,1fr)}
+  .ingredients-grid{grid-template-columns:1fr 1fr}
+  .shop-grid{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .room-card{grid-template-columns:1fr}
+  .room-body{border-left:none;border-top:1px solid var(--card-border)}
+  .hero-accent{display:none}
+}
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE — 640px
+   ═══════════════════════════════════════════════════════════ */
+@media(max-width:640px){
+  .treatments-grid{grid-template-columns:1fr}
+  .staff-grid{grid-template-columns:1fr;max-width:300px;margin:0 auto}
+  .ingredients-grid{grid-template-columns:1fr}
+  .shop-grid{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr;gap:36px}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .about-quote-float{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR GLOW -->
+<div id="cursorGlow" aria-hidden="true"></div>
+
+<!-- NAV SCRIM -->
+<div class="nav-scrim" id="navScrim" aria-hidden="true"></div>
+
+<!-- MOBILE DRAWER -->
+<nav class="nav-drawer" id="navDrawer" aria-label="Mobile navigation">
+  <a href="#about" onclick="closeNav()">About</a>
+  <a href="#treatments" onclick="closeNav()">Treatments</a>
+  <a href="#staff" onclick="closeNav()">Our Enchantresses</a>
+  <a href="#rooms" onclick="closeNav()">The Sanctuary</a>
+  <a href="#shop" onclick="closeNav()">Apothecary</a>
+  <a href="#booking" onclick="closeNav()">Reserve your evening</a>
+</nav>
+
+<!-- HEADER -->
+<header class="nav" id="siteNav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" aria-label="Spellbound Spa & Wellness — home">Spellbound</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#treatments">Treatments</a></li>
+      <li><a href="#rooms">Sanctuary</a></li>
+      <li><a href="#shop">Apothecary</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul>
+    <a href="#booking" class="btn btn-primary nav-cta">Reserve your evening</a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════════════════════════════════ HERO ══════════════════════════════════════ -->
+<section class="hero" aria-label="Hero — Spellbound Spa & Wellness">
+  <img src="images/hero-bg.png" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.9;z-index:0" loading="eager">
+  <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+
+  <!-- Ambient orbs -->
+  <div class="hero-orb" style="width:55vw;height:55vw;top:-15%;left:-12%;background:rgba(196,168,212,0.10)" aria-hidden="true"></div>
+  <div class="hero-orb" style="width:42vw;height:42vw;bottom:-18%;right:-8%;background:rgba(212,160,168,0.07);animation-delay:3s" aria-hidden="true"></div>
+  <div class="hero-orb" style="width:28vw;height:28vw;top:25%;right:18%;background:rgba(168,196,184,0.06);animation-delay:5s" aria-hidden="true"></div>
+
+  <!-- CSS floating particles -->
+  <div class="particles" aria-hidden="true">
+    <div class="p" style="width:4px;height:4px;background:#C4A8D4;top:18%;left:12%;animation-duration:4.2s"></div>
+    <div class="p" style="width:6px;height:6px;background:#D4A0A8;top:32%;right:22%;animation-duration:5.1s;animation-delay:.6s"></div>
+    <div class="p" style="width:3px;height:3px;background:#A8C4B8;top:58%;left:28%;animation-duration:6.3s;animation-delay:1.1s"></div>
+    <div class="p" style="width:5px;height:5px;background:#E8E4F0;top:14%;right:38%;animation-duration:4.8s;animation-delay:1.7s"></div>
+    <div class="p" style="width:4px;height:4px;background:#C4A8D4;top:74%;right:14%;animation-duration:7.2s;animation-delay:.4s"></div>
+    <div class="p" style="width:7px;height:7px;background:#D4A0A8;top:43%;left:7%;animation-duration:5.6s;animation-delay:2.1s"></div>
+    <div class="p" style="width:3px;height:3px;background:#A8C4B8;top:84%;left:52%;animation-duration:4.1s;animation-delay:.9s"></div>
+    <div class="p" style="width:5px;height:5px;background:#E8E4F0;top:9%;left:68%;animation-duration:6.7s;animation-delay:1.4s"></div>
+    <div class="p" style="width:4px;height:4px;background:#C4A8D4;top:52%;right:32%;animation-duration:5.3s;animation-delay:2.8s"></div>
+    <div class="p" style="width:5px;height:5px;background:#D4A0A8;top:28%;left:48%;animation-duration:4.4s;animation-delay:.2s"></div>
+    <div class="p" style="width:3px;height:3px;background:#A8C4B8;top:68%;right:26%;animation-duration:8.1s;animation-delay:2s"></div>
+    <div class="p" style="width:4px;height:4px;background:#C4A8D4;top:4%;right:58%;animation-duration:5s;animation-delay:3.2s"></div>
+    <div class="p" style="width:6px;height:6px;background:#E8E4F0;top:88%;left:20%;animation-duration:4.6s;animation-delay:1.5s"></div>
+    <div class="p" style="width:3px;height:3px;background:#D4A0A8;top:36%;left:80%;animation-duration:6s;animation-delay:.7s"></div>
+    <div class="p" style="width:5px;height:5px;background:#A8C4B8;top:62%;left:65%;animation-duration:5.8s;animation-delay:3.5s"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">A nocturnal sanctuary</p>
+    <h1 class="hero-title">Where <em>magic</em><br>meets serenity.</h1>
+    <p class="hero-sub">Ancient spells, rare botanicals, and moon-charged rituals<br>crafted to restore your spirit completely.</p>
+    <div class="hero-cta-wrap">
+      <a href="#booking" class="btn btn-primary" aria-label="Begin your ritual — reserve a spa experience">Begin your ritual</a>
+      <a href="#treatments" class="btn btn-ghost" aria-label="Explore our treatments">Explore the rituals</a>
+    </div>
+  </div>
+
+  <div class="hero-accent" aria-hidden="true">
+    <div class="hero-accent-inner">
+      <p>"The mist remembers<br>what the day forgets."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ ABOUT ══════════════════════════════════════ -->
+<section class="section" id="about" aria-label="About Spellbound">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="about-img-wrap">
+          <div class="about-img-inner" role="img" aria-label="A Victorian spa interior with crystal chandeliers, botanical herbs, and candlelit porcelain bath"><img src="images/about-portrait.png" alt="A serene enchantress in lavender robes inside the Victorian manor" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy"></div>
+          <div class="about-quote-float" aria-hidden="true">
+            <p>A suspension of time, where the modern world dissolves into ancient tranquility.</p>
+          </div>
+        </div>
+      </div>
+      <div class="about-copy reveal d2">
+        <p class="eyebrow">The Philosophy</p>
+        <h2 class="h1">Ancient ritual.<br><em style="font-style:italic">Modern grace.</em></h2>
+        <p>Step across the threshold into a sanctuary designed for absolute restoration. Here, the noise of the outside world is replaced by the quiet rhythm of intentional care — guided by traditions that have nurtured the spirit for centuries.</p>
+        <p>Within our Victorian manor, every room holds memory. Every oil carries intention. Every ritual begins with silence.</p>
+        <a href="#treatments" class="btn btn-ghost" style="align-self:flex-start" aria-label="Explore all treatments">Explore the rituals</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"></div>
+
+<!-- ══════════════════════════════════════ TREATMENTS ══════════════════════════════════════ -->
+<section class="section" id="treatments" aria-label="Spa Treatments">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Curated offerings</p>
+      <h2 class="h1" style="margin-top:12px">Rituals of restoration</h2>
+      <p style="font-size:16px;color:var(--color-text-muted);margin-top:14px;max-width:480px;line-height:1.8">Each treatment draws from elemental wisdom and rare botanical knowledge — crafted to realign body and spirit.</p>
+    </div>
+    <div class="treatments-grid">
+      <div class="treatment-card reveal d1">
+        <div class="treatment-img" role="img" aria-label="The Deep Stillness — hydrotherapy with mineral-rich waters">
+          <img src="images/treatment-moonstone.png" alt="Moonstone crystal facial treatment" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy">
+        </div>
+        <div class="treatment-body">
+          <h3>The Deep Stillness</h3>
+          <p>A hydrotherapy ceremony with mineral-rich thermal waters and lunar-aligned lymphatic work — releasing what the body has long held.</p>
+          <div class="treatment-footer">
+            <span class="treatment-duration">90 min</span>
+            <a href="#booking" class="btn btn-primary" style="padding:9px 18px;font-size:12px" aria-label="Book The Deep Stillness treatment">Enter the ritual</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="treatment-card reveal d2">
+        <div class="treatment-img" role="img" aria-label="Botanical Awakening — rare botanical oils and ancient herbal care">
+          <img src="images/treatment-rose.png" alt="Rose petal bath ritual" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy">
+        </div>
+        <div class="treatment-body">
+          <h3>Botanical Awakening</h3>
+          <p>Rare botanical oils bloom across your skin. Custom-blended indigenous herbs applied in the rhythm of ancient care — restoring luminance from within.</p>
+          <div class="treatment-footer">
+            <span class="treatment-duration">120 min</span>
+            <a href="#booking" class="btn btn-primary" style="padding:9px 18px;font-size:12px" aria-label="Book Botanical Awakening treatment">Enter the ritual</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="treatment-card reveal d3">
+        <div class="treatment-img" role="img" aria-label="Ethereal Breath — guided breathwork and sound resonance therapy">
+          <img src="images/treatment-forest.png" alt="Forest bathing ritual in Victorian greenhouse" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy">
+        </div>
+        <div class="treatment-body">
+          <h3>Ethereal Breath</h3>
+          <p>Guided breathwork paired with sound resonance and weightless suspension — to quiet the mind and bloom into stillness.</p>
+          <div class="treatment-footer">
+            <span class="treatment-duration">60 min</span>
+            <a href="#booking" class="btn btn-primary" style="padding:9px 18px;font-size:12px" aria-label="Book Ethereal Breath treatment">Enter the ritual</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ SIGNATURE RITUAL ══════════════════════════════════════ -->
+<section class="ritual-section" id="signature" aria-label="Signature Ritual">
+  <div class="ritual-inner">
+    <div class="reveal">
+      <div class="ritual-img" role="img" aria-label="A moonlit botanical garden ritual space with stone altar, crystal bowls, and glowing sage bundles"><img src="images/ritual-bg.png" alt="Mystical potion ritual with glowing elixirs and candlelight" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy"></div>
+    </div>
+    <div class="reveal d2">
+      <span class="ritual-badge">The Signature Experience</span>
+      <h2 class="ritual-title">Bloom into<br><em>stillness.</em></h2>
+      <p class="ritual-sub">Crafted by the light of the moon. Our most sacred ceremony calls upon moonflower essence, rose quartz resonance, and a lineage of enchantment passed through generations of our healers.</p>
+      <div class="ritual-features">
+        <div class="ritual-feat"><div class="ritual-dot"></div><p>Moon-charged botanical immersion beneath the Victorian conservatory</p></div>
+        <div class="ritual-feat"><div class="ritual-dot"></div><p>Full-body ritual with rare amber oils and rose quartz resonance</p></div>
+        <div class="ritual-feat"><div class="ritual-dot"></div><p>Closing ceremony of mist, candlelight, and botanical tea</p></div>
+        <div class="ritual-feat"><div class="ritual-dot"></div><p>Three hours of uninterrupted, guided restoration</p></div>
+      </div>
+      <button class="ritual-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})" aria-label="Reserve the signature ritual">Reserve this experience</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ STAFF ══════════════════════════════════════ -->
+<section class="section" id="staff" aria-label="Our Enchantresses">
+  <div class="container">
+    <div class="section-header center reveal">
+      <p class="eyebrow">The Practitioners</p>
+      <h2 class="h1" style="margin-top:12px">Meet your enchantresses</h2>
+      <p style="font-size:16px;color:var(--color-text-muted);margin-top:14px;max-width:460px;line-height:1.8">Each practitioner carries decades of ancestral knowledge, devoted entirely to the art of restoration.</p>
+    </div>
+    <div class="staff-grid">
+      <div class="staff-card reveal d1">
+        <div class="staff-portrait" role="img" aria-label="Seraphina Vael — Head Enchantress and botanical ritual specialist">
+          <img src="images/staff-luna.png" alt="Seraphina Vael, Head Enchantress" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy">
+        </div>
+        <h3 class="staff-name">Seraphina Vael</h3>
+        <p class="staff-role">Head Enchantress</p>
+        <p class="staff-bio">Twenty years in moon-charged botanical ritual and the deep restoration of the spirit. Seraphina opens the manor each evening at dusk.</p>
+      </div>
+      <div class="staff-card reveal d2">
+        <div class="staff-portrait" role="img" aria-label="Isolde Mourne — Botanical Potion Master">
+          <img src="images/staff-aurora.png" alt="Isolde Mourne, Potion Master" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy">
+        </div>
+        <h3 class="staff-name">Isolde Mourne</h3>
+        <p class="staff-role">Potion Master</p>
+        <p class="staff-bio">Sources every botanical from moonlit gardens across three continents. Her blends soften what no other medicine can reach.</p>
+      </div>
+      <div class="staff-card reveal d3">
+        <div class="staff-portrait" role="img" aria-label="Celeste Hawthorn — Sound and Resonance Healer">
+          <img src="images/staff-seraphine.png" alt="Celeste Hawthorn, Resonance Healer" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy">
+        </div>
+        <h3 class="staff-name">Celeste Hawthorn</h3>
+        <p class="staff-role">Resonance Healer</p>
+        <p class="staff-bio">Crystal singing bowls and ancient breathwork traditions guide guests into a state of profound, cellular stillness.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"></div>
+
+<!-- ══════════════════════════════════════ INGREDIENTS ══════════════════════════════════════ -->
+<section class="section" id="ingredients" aria-label="Our Botanical Ingredients">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Rare Botanicals</p>
+      <h2 class="h1" style="margin-top:12px">The botanicals<br>remember.</h2>
+      <p style="font-size:16px;color:var(--color-text-muted);margin-top:14px;max-width:500px;line-height:1.8">Every essence carries its own ancient memory. Sourced from moonlit gardens, wild-harvested forests, and sacred apothecary traditions.</p>
+    </div>
+    <div class="ingredients-grid">
+      <div class="ingredient-card reveal d1">
+        <div class="ingredient-icon" aria-hidden="true" style="color:#C4A8D4">✦</div>
+        <h3>Moonflower Essence</h3>
+        <p>Blooms only at night, charged by lunar cycles. Its essence calms the nervous system and brings a soft, luminous glow to skin.</p>
+      </div>
+      <div class="ingredient-card reveal d2">
+        <div class="ingredient-icon" aria-hidden="true" style="color:#D4A0A8">❋</div>
+        <h3>Rose Quartz Infusion</h3>
+        <p>Crystal-charged water vibrating at the frequency of restoration. Carried in all our signature oils for its deep calming resonance.</p>
+      </div>
+      <div class="ingredient-card reveal d3">
+        <div class="ingredient-icon" aria-hidden="true" style="color:#A8C4B8">⊕</div>
+        <h3>Highland Lavender</h3>
+        <p>Wild-harvested at first light from Scottish moorlands. Possesses a calming depth unavailable in cultivated varieties.</p>
+      </div>
+      <div class="ingredient-card reveal d1">
+        <div class="ingredient-icon" aria-hidden="true" style="color:#C4A8D4">◈</div>
+        <h3>Baltic Amber Oil</h3>
+        <p>Distilled over three months from ancient amber resin. Grounds the spirit and protects against the scattered energy of the world.</p>
+      </div>
+      <div class="ingredient-card reveal d2">
+        <div class="ingredient-icon" aria-hidden="true" style="color:#D4A0A8">✿</div>
+        <h3>Sacred Sage</h3>
+        <p>Ethically sourced from desert ceremonial growers. Clarifies, softens, and creates space for restoration to enter.</p>
+      </div>
+      <div class="ingredient-card reveal d3">
+        <div class="ingredient-icon" aria-hidden="true" style="color:#A8C4B8">⬡</div>
+        <h3>Atlantic Kelp</h3>
+        <p>From cold northern depths, rich in marine minerals. Replenishes what the skin has lost to time, wind, and the brightness of the world.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ ROOMS ══════════════════════════════════════ -->
+<section class="section" id="rooms" aria-label="Sanctuary Rooms">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">The Sanctuary</p>
+      <h2 class="h1" style="margin-top:12px">Rooms of restoration</h2>
+      <p style="font-size:16px;color:var(--color-text-muted);margin-top:14px;max-width:500px;line-height:1.8">Each space in our Victorian manor has been consecrated to a different facet of restoration. Where will you rest tonight?</p>
+      <a href="room.html" style="display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:13px 28px;border-radius:999px;background:rgba(196,168,212,0.1);border:1px solid rgba(196,168,212,0.35);color:var(--color-primary);font-size:14px;font-weight:500;text-decoration:none;letter-spacing:0.04em;transition:all .25s ease" onmouseenter="this.style.background='rgba(196,168,212,0.18)'" onmouseleave="this.style.background='rgba(196,168,212,0.1)'">
+        <span style="font-size:18px">✦</span> Enter the 3D sanctuary room
+      </a>
+    </div>
+    <div class="reveal">
+      <div class="tabs" role="tablist" aria-label="Sanctuary rooms">
+        <button class="tab-btn active" id="tab-1" role="tab" aria-selected="true" aria-controls="panel-1" onclick="switchTab(0)">The Moon Room</button>
+        <button class="tab-btn" id="tab-2" role="tab" aria-selected="false" aria-controls="panel-2" onclick="switchTab(1)">The Garden Suite</button>
+        <button class="tab-btn" id="tab-3" role="tab" aria-selected="false" aria-controls="panel-3" onclick="switchTab(2)">The Crystal Chamber</button>
+      </div>
+      <div class="tab-panel active" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+        <div class="room-card">
+          <div class="room-img" role="img" aria-label="The Moon Room — a domed glass ceiling opens to the night sky">
+            <img src="images/room-moon.png" alt="The Moon Room spa chamber with moonlight" style="width:100%;min-height:320px;height:100%;object-fit:cover;display:block" loading="lazy">
+          </div>
+          <div class="room-body">
+            <p class="eyebrow" style="margin-bottom:16px">Moon Room</p>
+            <h3>A chamber open to the sky</h3>
+            <p>A domed glass ceiling opens The Moon Room to the night sky. Your ritual unfolds beneath actual moonlight — the most ancient healer of all.</p>
+            <a href="#booking" class="btn btn-primary" style="align-self:flex-start" aria-label="Reserve the Moon Room">Reserve this room</a>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2">
+        <div class="room-card">
+          <div class="room-img" role="img" aria-label="The Garden Suite — surrounded by a private Victorian botanical garden">
+            <img src="images/treatment-forest.png" alt="Victorian botanical garden greenhouse suite" style="width:100%;min-height:320px;height:100%;object-fit:cover;display:block" loading="lazy">
+          </div>
+          <div class="room-body">
+            <p class="eyebrow" style="margin-bottom:16px">Garden Suite</p>
+            <h3>Immersed in living botanicals</h3>
+            <p>Step directly into our private Victorian botanical garden. Birdsong, wind through ancient oaks, and the scent of live herbs accompany every ritual.</p>
+            <a href="#booking" class="btn btn-primary" style="align-self:flex-start" aria-label="Reserve the Garden Suite">Reserve this room</a>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3">
+        <div class="room-card">
+          <div class="room-img" role="img" aria-label="The Crystal Chamber — walls lined with rose quartz and amethyst in a Victorian vault">
+            <img src="images/room-crystal.png" alt="The Crystal Chamber with amethyst and rose quartz" style="width:100%;min-height:320px;height:100%;object-fit:cover;display:block" loading="lazy">
+          </div>
+          <div class="room-body">
+            <p class="eyebrow" style="margin-bottom:16px">Crystal Chamber</p>
+            <h3>Surrounded by earth's memory</h3>
+            <p>Floor-to-ceiling rose quartz and amethyst line a Victorian vaulted chamber. The crystals remember every ritual performed within them.</p>
+            <a href="#booking" class="btn btn-primary" style="align-self:flex-start" aria-label="Reserve the Crystal Chamber">Reserve this room</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"></div>
+
+<!-- ══════════════════════════════════════ TESTIMONIALS ══════════════════════════════════════ -->
+<section class="section" id="testimonials" aria-label="Guest testimonials">
+  <div class="container">
+    <div class="section-header center reveal">
+      <p class="eyebrow">Voices of serenity</p>
+      <h2 class="h1" style="margin-top:12px">Reflections from those<br>who have rested here</h2>
+    </div>
+  </div>
+  <div class="carousel-outer" id="carouselOuter">
+    <div class="carousel-track" id="carouselTrack">
+      <div class="carousel-slide">
+        <div class="testimonial-card">
+          <p class="testimonial-quote">The Spellbound experience isn't just a spa. It is a profound reset for the senses. From the moment you cross the threshold, the world outside simply dissolves. The signature ritual was a masterpiece of restorative peace.</p>
+          <p class="testimonial-name">Isabella M.</p>
+          <p class="testimonial-role">Architectural Designer</p>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <div class="testimonial-card">
+          <p class="testimonial-quote">An absolute sanctuary. I left feeling completely realigned and weightless — as though years of accumulated tension had simply softened away. The botanicals remember, and so does my body.</p>
+          <p class="testimonial-name">Eleanor V.</p>
+          <p class="testimonial-role">Creative Director</p>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <div class="testimonial-card">
+          <p class="testimonial-quote">A transcendent experience. The attention to detail, the subtle aromas, the expertise of the practitioners — unmatched. I returned home not merely relaxed, but genuinely, deeply restored.</p>
+          <p class="testimonial-name">Julian R.</p>
+          <p class="testimonial-role">Author</p>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-dots" role="tablist" aria-label="Testimonial slides">
+      <button class="carousel-dot active" role="tab" aria-selected="true" aria-label="Testimonial 1" onclick="goToSlide(0)"></button>
+      <button class="carousel-dot" role="tab" aria-selected="false" aria-label="Testimonial 2" onclick="goToSlide(1)"></button>
+      <button class="carousel-dot" role="tab" aria-selected="false" aria-label="Testimonial 3" onclick="goToSlide(2)"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ SHOP ══════════════════════════════════════ -->
+<section class="section" id="shop" aria-label="The Apothecary — shop">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">The Apothecary</p>
+      <h2 class="h1" style="margin-top:12px">Bring the magic home</h2>
+      <p style="font-size:16px;color:var(--color-text-muted);margin-top:14px;max-width:460px;line-height:1.8">Crafted by the light of the moon, each product carries the same botanical intention as your treatment.</p>
+    </div>
+    <div class="shop-grid">
+      <div class="shop-card reveal d1">
+        <div class="shop-img" role="img" aria-label="Moonflower Facial Oil — 30ml lunar-charged restorative vial">
+          <img src="images/shop-moonmist.png" alt="Moonflower Oil — lunar-charged restorative vial" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy">
+        </div>
+        <div class="shop-body">
+          <h4>Moonflower Oil</h4>
+          <p>Lunar-charged facial restorative for deep night renewal.</p>
+          <div class="shop-footer">
+            <span class="shop-price">£68</span>
+            <button class="btn btn-primary" style="padding:8px 16px;font-size:12px" aria-label="Add Moonflower Oil to cart">Add to ritual</button>
+          </div>
+        </div>
+      </div>
+      <div class="shop-card reveal d2">
+        <div class="shop-img" role="img" aria-label="Rose Quartz Mist — 100ml crystal-infused toning mist">
+          <img src="images/shop-roseveil.png" alt="Rose Quartz Mist — crystal-infused toning mist" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy">
+        </div>
+        <div class="shop-body">
+          <h4>Rose Quartz Mist</h4>
+          <p>Crystal-charged toning mist for restoration throughout the day.</p>
+          <div class="shop-footer">
+            <span class="shop-price">£44</span>
+            <button class="btn btn-primary" style="padding:8px 16px;font-size:12px" aria-label="Add Rose Quartz Mist to cart">Add to ritual</button>
+          </div>
+        </div>
+      </div>
+      <div class="shop-card reveal d3">
+        <div class="shop-img" role="img" aria-label="Sacred Sage Bundle — hand-wrapped wild-harvested highland sage">
+          <img src="images/shop-forestdew.png" alt="Sacred Sage Bundle — wild-harvested highland sage" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy">
+        </div>
+        <div class="shop-body">
+          <h4>Sacred Sage Bundle</h4>
+          <p>Wild-harvested, hand-wrapped. For clearing and beginning again.</p>
+          <div class="shop-footer">
+            <span class="shop-price">£28</span>
+            <button class="btn btn-primary" style="padding:8px 16px;font-size:12px" aria-label="Add Sacred Sage Bundle to cart">Add to ritual</button>
+          </div>
+        </div>
+      </div>
+      <div class="shop-card reveal d4">
+        <div class="shop-img" role="img" aria-label="Amber Ritual Oil — 100ml full-body restorative for evening rituals">
+          <img src="images/shop-lunarbloom.png" alt="Amber Ritual Oil — full-body restorative" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy">
+        </div>
+        <div class="shop-body">
+          <h4>Amber Ritual Oil</h4>
+          <p>Full-body restorative for slow, intentional evening rituals at home.</p>
+          <div class="shop-footer">
+            <span class="shop-price">£82</span>
+            <button class="btn btn-primary" style="padding:8px 16px;font-size:12px" aria-label="Add Amber Ritual Oil to cart">Add to ritual</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"></div>
+
+<!-- ══════════════════════════════════════ FAQ ══════════════════════════════════════ -->
+<section class="section" id="faq" aria-label="Frequently asked questions">
+  <div class="container">
+    <div class="section-header center reveal">
+      <p class="eyebrow">Questions of serenity</p>
+      <h2 class="h1" style="margin-top:12px">A gentle guide</h2>
+      <p style="font-size:16px;color:var(--color-text-muted);margin-top:14px;max-width:440px;line-height:1.8">Preparing for your first visit to the sanctuary.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item reveal" open>
+        <summary class="faq-summary"><h3>What should I bring to my first visit?</h3><div class="faq-ico" aria-hidden="true"></div></summary>
+        <p class="faq-answer">Simply bring yourself. We provide all necessary linens, robes woven from organic bamboo, and specialized slippers. If you have chosen hydrotherapy, a subtle bathing garment is welcome — though private suites are available for those who prefer complete solitude.</p>
+      </details>
+      <details class="faq-item reveal d1">
+        <summary class="faq-summary"><h3>How early should I arrive?</h3><div class="faq-ico" aria-hidden="true"></div></summary>
+        <p class="faq-answer">We suggest arriving forty-five minutes before your first treatment. This allows time to soften into the space, receive a grounding botanical infusion, and let the world outside gently recede before your practitioner greets you.</p>
+      </details>
+      <details class="faq-item reveal d2">
+        <summary class="faq-summary"><h3>Are your botanical oils safe for sensitive skin?</h3><div class="faq-ico" aria-hidden="true"></div></summary>
+        <p class="faq-answer">Every essence we use is rigorously sourced and wild-harvested. Before any ritual, your practitioner will conduct a brief consultation to ensure the chosen botanicals harmonize with your particular physiology. Nothing is applied without consent and care.</p>
+      </details>
+      <details class="faq-item reveal d3">
+        <summary class="faq-summary"><h3>May I request silence throughout my experience?</h3><div class="faq-ico" aria-hidden="true"></div></summary>
+        <p class="faq-answer">Absolutely. The sanctuary honors deep quietude. You may select a Silent Journey preference upon booking. All necessary communication will occur beforehand, ensuring the remainder of your time is enveloped in profound stillness.</p>
+      </details>
+      <details class="faq-item reveal d1">
+        <summary class="faq-summary"><h3>Do you offer gift experiences?</h3><div class="faq-ico" aria-hidden="true"></div></summary>
+        <p class="faq-answer">Yes. Spellbound gift experiences are presented in hand-crafted botanical envelopes, each containing a moonflower sachet and a letter of welcome. Arranged through our concierge for any ritual, or as a fully custom-designed evening.</p>
+      </details>
+      <details class="faq-item reveal d2">
+        <summary class="faq-summary"><h3>What is your cancellation policy?</h3><div class="faq-ico" aria-hidden="true"></div></summary>
+        <p class="faq-answer">We understand life moves in its own rhythm. Full restoration of your reservation is honored with 48 hours' notice. For adjustments within 48 hours, we gladly offer a transfer to another evening at no additional cost.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ BOOKING ══════════════════════════════════════ -->
+<section class="booking-section" id="booking" aria-label="Reserve your evening — booking form">
+  <div class="booking-inner">
+    <div class="booking-header reveal">
+      <h2>Reserve your evening</h2>
+      <p>A sanctuary awaits. Share your intentions below.</p>
+    </div>
+    <form id="bookingForm" class="reveal d1" novalidate aria-label="Spa booking form">
+      <div id="formSuccess" class="form-success" role="status" aria-live="polite">
+        <h3>The ritual is reserved.</h3>
+        <p>We will send a confirmation as the moon rises.<br>Until then, rest.</p>
+      </div>
+      <div id="formFields" class="form-grid">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="guestName">Your name</label>
+            <input class="form-ctrl" id="guestName" type="text" name="name" placeholder="Full name" autocomplete="name" required aria-required="true" aria-describedby="nameErr">
+            <p class="form-error" id="nameErr" role="alert">Please share your name.</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="guestEmail">Email</label>
+            <input class="form-ctrl" id="guestEmail" type="email" name="email" placeholder="Your email" autocomplete="email" required aria-required="true" aria-describedby="emailErr">
+            <p class="form-error" id="emailErr" role="alert">A valid email is needed to reach you.</p>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="visitDate">Date of visit</label>
+            <input class="form-ctrl" id="visitDate" type="date" name="date" required aria-required="true" aria-describedby="dateErr">
+            <p class="form-error" id="dateErr" role="alert">Please select an evening.</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="treatment">Select your ritual</label>
+            <select class="form-ctrl" id="treatment" name="treatment" required aria-required="true" aria-describedby="treatmentErr">
+              <option value="" disabled selected>Choose a ritual</option>
+              <option value="deep-stillness">The Deep Stillness (90 min)</option>
+              <option value="botanical-awakening">Botanical Awakening (120 min)</option>
+              <option value="ethereal-breath">Ethereal Breath (60 min)</option>
+              <option value="signature">Signature Ritual (180 min)</option>
+              <option value="consultation">Ritual Consultation</option>
+            </select>
+            <p class="form-error" id="treatmentErr" role="alert">Please select a ritual.</p>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="requests">Special requests</label>
+          <textarea class="form-ctrl" id="requests" name="requests" placeholder="Any details to perfect your experience — intentions, preferences, sensitivities..." rows="4"></textarea>
+        </div>
+        <div style="display:flex;justify-content:center;margin-top:8px">
+          <button type="submit" class="btn-submit" id="submitBtn" aria-label="Submit booking — begin your ritual">Begin your ritual</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════════════════════════════ FOOTER ══════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <p class="footer-logo">Spellbound</p>
+        <p class="footer-tagline">Ancient spells, rare botanicals, and moon-charged rituals crafted to restore your spirit completely. Where magic meets serenity.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Rituals</h4>
+        <ul>
+          <li><a href="#treatments">Treatments</a></li>
+          <li><a href="#signature">Signature Ritual</a></li>
+          <li><a href="#rooms">The Sanctuary</a></li>
+          <li><a href="#booking">Reserve an Evening</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>The Manor</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#staff">Our Enchantresses</a></li>
+          <li><a href="#ingredients">Botanicals</a></li>
+          <li><a href="#shop">Apothecary</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#faq">Questions</a></li>
+          <li><a href="#">Gift Experiences</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Ritual Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Spellbound Spa &amp; Wellness. All rites reserved.</p>
+      <p class="footer-motto">Soften. Glow. Return.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ════════════════════════════════════════════════════
+   CURSOR GLOW
+   ════════════════════════════════════════════════════ */
+const cg=document.getElementById('cursorGlow');
+if(window.matchMedia('(pointer:fine)').matches){
+  document.addEventListener('mousemove',e=>{
+    cg.style.left=e.clientX+'px';
+    cg.style.top=e.clientY+'px';
+  },{passive:true});
+} else { cg.style.display='none'; }
+
+/* ════════════════════════════════════════════════════
+   NAV SCROLL
+   ════════════════════════════════════════════════════ */
+const siteNav=document.getElementById('siteNav');
+window.addEventListener('scroll',()=>{
+  siteNav.classList.toggle('scrolled',window.scrollY>60);
+},{passive:true});
+
+/* ════════════════════════════════════════════════════
+   MOBILE NAV
+   ════════════════════════════════════════════════════ */
+const hamburger=document.getElementById('hamburgerBtn');
+const drawer=document.getElementById('navDrawer');
+const scrim=document.getElementById('navScrim');
+
+function openNav(){
+  drawer.classList.add('open');
+  scrim.classList.add('open');
+  hamburger.classList.add('open');
+  hamburger.setAttribute('aria-expanded','true');
+  document.body.style.overflow='hidden';
+}
+function closeNav(){
+  drawer.classList.remove('open');
+  scrim.classList.remove('open');
+  hamburger.classList.remove('open');
+  hamburger.setAttribute('aria-expanded','false');
+  document.body.style.overflow='';
+}
+hamburger.addEventListener('click',()=>drawer.classList.contains('open')?closeNav():openNav());
+scrim.addEventListener('click',closeNav);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav();});
+
+/* ════════════════════════════════════════════════════
+   HERO PARALLAX
+   ════════════════════════════════════════════════════ */
+const heroBg=document.getElementById('heroBg');
+window.addEventListener('scroll',()=>{
+  if(heroBg&&window.scrollY<window.innerHeight*1.2){
+    heroBg.style.transform=`translateY(${window.scrollY*0.38}px)`;
+  }
+},{passive:true});
+
+/* ════════════════════════════════════════════════════
+   SCROLL REVEAL
+   ════════════════════════════════════════════════════ */
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}
+  });
+},{threshold:0.1,rootMargin:'0px 0px -44px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+/* ════════════════════════════════════════════════════
+   ROOM TABS
+   ════════════════════════════════════════════════════ */
+const tabBtns=document.querySelectorAll('.tab-btn');
+const tabPanels=document.querySelectorAll('.tab-panel');
+function switchTab(idx){
+  tabBtns.forEach((b,i)=>{b.classList.toggle('active',i===idx);b.setAttribute('aria-selected',i===idx);});
+  tabPanels.forEach((p,i)=>{p.classList.toggle('active',i===idx);});
+}
+
+/* ════════════════════════════════════════════════════
+   TESTIMONIAL CAROUSEL
+   ════════════════════════════════════════════════════ */
+let current=0;
+let autoplay;
+const track=document.getElementById('carouselTrack');
+const dots=document.querySelectorAll('.carousel-dot');
+const total=dots.length;
+
+function goToSlide(n){
+  current=n;
+  track.style.transform=`translateX(-${n*100}%)`;
+  dots.forEach((d,i)=>{d.classList.toggle('active',i===n);d.setAttribute('aria-selected',i===n);});
+}
+function next(){goToSlide((current+1)%total);}
+function startAuto(){autoplay=setInterval(next,5000);}
+function stopAuto(){clearInterval(autoplay);}
+startAuto();
+const co=document.getElementById('carouselOuter');
+co.addEventListener('mouseenter',stopAuto);
+co.addEventListener('mouseleave',startAuto);
+// Touch swipe
+let tx=0;
+track.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+track.addEventListener('touchend',e=>{
+  const d=tx-e.changedTouches[0].clientX;
+  if(Math.abs(d)>48)d>0?goToSlide((current+1)%total):goToSlide((current-1+total)%total);
+});
+
+/* ════════════════════════════════════════════════════
+   BOOKING FORM VALIDATION
+   ════════════════════════════════════════════════════ */
+const form=document.getElementById('bookingForm');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  let ok=true;
+  const name=document.getElementById('guestName'),nameErr=document.getElementById('nameErr');
+  const email=document.getElementById('guestEmail'),emailErr=document.getElementById('emailErr');
+  const date=document.getElementById('visitDate'),dateErr=document.getElementById('dateErr');
+  const treat=document.getElementById('treatment'),treatErr=document.getElementById('treatmentErr');
+
+  if(!name.value.trim()){name.classList.add('err');nameErr.classList.add('show');ok=false;}
+  else{name.classList.remove('err');nameErr.classList.remove('show');}
+
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)){email.classList.add('err');emailErr.classList.add('show');ok=false;}
+  else{email.classList.remove('err');emailErr.classList.remove('show');}
+
+  if(!date.value){date.classList.add('err');dateErr.classList.add('show');ok=false;}
+  else{date.classList.remove('err');dateErr.classList.remove('show');}
+
+  if(!treat.value){treat.classList.add('err');treatErr.classList.add('show');ok=false;}
+  else{treat.classList.remove('err');treatErr.classList.remove('show');}
+
+  if(ok){
+    const btn=document.getElementById('submitBtn');
+    btn.textContent='Reserving...';
+    btn.disabled=true;
+    setTimeout(()=>{
+      document.getElementById('formFields').style.display='none';
+      document.getElementById('formSuccess').classList.add('show');
+    },1200);
+  } else {
+    form.querySelector('.form-ctrl.err')?.focus();
+  }
+});
+form.querySelectorAll('.form-ctrl').forEach(f=>{
+  f.addEventListener('input',()=>{
+    f.classList.remove('err');
+    const id=f.getAttribute('aria-describedby');
+    if(id)document.getElementById(id)?.classList.remove('show');
+  });
+});
+
+/* ════════════════════════════════════════════════════
+   PARTICLE VARIATION
+   ════════════════════════════════════════════════════ */
+document.querySelectorAll('.p').forEach((p,i)=>{
+  p.style.animationDelay=`${(i*0.41)%3.2}s`;
+  p.style.animationDirection=i%2===0?'alternate':'alternate-reverse';
+});
+
+/* ════════════════════════════════════════════════════
+   SPELL SIGIL — drawn once, rotated on scroll
+   ════════════════════════════════════════════════════ */
+(function(){
+  const SZ=900,cx=450,cy=450;
+  function makeCanvas(id){
+    const c=document.createElement('canvas');
+    c.id=id;c.width=SZ;c.height=SZ;
+    document.body.insertBefore(c,document.body.firstChild);
+    return c;
+  }
+  const c1=makeCanvas('spellSigil'),k=c1.getContext('2d');
+  const c2=makeCanvas('spellSigil2'),k2=c2.getContext('2d');
+
+  const L='rgba(196,168,212,',R='rgba(212,160,168,',G='rgba(168,196,184,',D='rgba(232,220,160,';
+
+  function ring(k,r,col,a,w=1){
+    k.strokeStyle=col+a+')';k.lineWidth=w;
+    k.beginPath();k.arc(cx,cy,r,0,Math.PI*2);k.stroke();
+  }
+  function star(k,pts,ro,ri,off,col,a,w=1){
+    k.strokeStyle=col+a+')';k.lineWidth=w;
+    k.beginPath();
+    for(let i=0;i<pts*2;i++){
+      const ang=(i/(pts*2))*Math.PI*2+off-Math.PI/2;
+      const r=i%2?ri:ro;
+      i?k.lineTo(cx+Math.cos(ang)*r,cy+Math.sin(ang)*r):k.moveTo(cx+Math.cos(ang)*r,cy+Math.sin(ang)*r);
+    }
+    k.closePath();k.stroke();
+  }
+  function poly(k,n,r,off,col,a,w=1){
+    k.strokeStyle=col+a+')';k.lineWidth=w;
+    k.beginPath();
+    for(let i=0;i<=n;i++){
+      const ang=(i/n)*Math.PI*2+off;
+      i?k.lineTo(cx+Math.cos(ang)*r,cy+Math.sin(ang)*r):k.moveTo(cx+Math.cos(ang)*r,cy+Math.sin(ang)*r);
+    }
+    k.closePath();k.stroke();
+  }
+
+  /* ── OUTER SIGIL (c1) ─────────────────────── */
+  // Outermost decorative band with tick marks
+  ring(k,418,L,0.15,0.5); ring(k,420,G,0.3,1); ring(k,400,L,0.6,1.5); ring(k,398,L,0.2,0.5);
+  for(let i=0;i<72;i++){
+    const a=(i/72)*Math.PI*2;
+    const big=i%6===0,med=i%3===0;
+    const r1=big?392:med?394:396,r2=420;
+    k.strokeStyle=`rgba(196,168,212,${big?0.8:med?0.4:0.2})`;
+    k.lineWidth=big?1.5:0.8;
+    k.beginPath();k.moveTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);
+    k.lineTo(cx+Math.cos(a)*r2,cy+Math.sin(a)*r2);k.stroke();
+  }
+  // Concentric rings
+  [380,300,240,180,120,60].forEach((r,i)=>{
+    const cols=[L,R,L,D,L,R],as=[0.6,0.4,0.55,0.4,0.45,0.35];
+    ring(k,r,cols[i],as[i],1.5-i*0.1);
+  });
+  // 12 spokes with nodes
+  for(let i=0;i<12;i++){
+    const a=(i/12)*Math.PI*2;
+    k.strokeStyle=L+'0.18)';k.lineWidth=0.8;
+    k.beginPath();k.moveTo(cx+Math.cos(a)*62,cy+Math.sin(a)*62);
+    k.lineTo(cx+Math.cos(a)*378,cy+Math.sin(a)*378);k.stroke();
+    [120,180,240,300,380].forEach(r=>{
+      k.fillStyle='rgba(196,168,212,0.55)';
+      k.beginPath();k.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,3,0,Math.PI*2);k.fill();
+    });
+  }
+  // 24 minor spokes (between main)
+  for(let i=0;i<24;i++){
+    if(i%2===0)continue;
+    const a=(i/24)*Math.PI*2;
+    k.strokeStyle=L+'0.08)';k.lineWidth=0.5;
+    k.beginPath();k.moveTo(cx+Math.cos(a)*120,cy+Math.sin(a)*120);
+    k.lineTo(cx+Math.cos(a)*300,cy+Math.sin(a)*300);k.stroke();
+  }
+  // Geometric stars
+  star(k,6,360,170,0,L,0.38,1.2);
+  star(k,6,360,170,Math.PI/6,R,0.25,1);
+  star(k,8,300,230,0,G,0.3,1);
+  star(k,8,300,230,Math.PI/8,L,0.2,0.8);
+  star(k,5,240,95,-Math.PI/2,D,0.45,1.5);
+  // Up & down triangles
+  poly(k,3,155,-Math.PI/2,R,0.42,1.2);
+  poly(k,3,155,Math.PI/6,L,0.38,1.2);
+  // Cardinal cross
+  k.strokeStyle=D+'0.22)';k.lineWidth=1.2;
+  k.beginPath();k.moveTo(cx-385,cy);k.lineTo(cx+385,cy);
+  k.moveTo(cx,cy-385);k.lineTo(cx,cy+385);k.stroke();
+  // Diagonal
+  k.strokeStyle=G+'0.12)';k.lineWidth=0.8;
+  const dg=385/Math.SQRT2;
+  k.beginPath();k.moveTo(cx-dg,cy-dg);k.lineTo(cx+dg,cy+dg);
+  k.moveTo(cx+dg,cy-dg);k.lineTo(cx-dg,cy+dg);k.stroke();
+  // Rune ring (Elder Futhark)
+  const RN='ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ';
+  k.font='bold 17px serif';k.textAlign='center';k.textBaseline='middle';
+  for(let i=0;i<24;i++){
+    const a=(i/24)*Math.PI*2-Math.PI/2,r=335;
+    k.save();k.translate(cx+Math.cos(a)*r,cy+Math.sin(a)*r);k.rotate(a+Math.PI/2);
+    k.fillStyle='rgba(196,168,212,0.7)';k.fillText(RN[i],0,0);k.restore();
+  }
+  // Brand text ring
+  const TXT='✦ SPELLBOUND SPA & WELLNESS ✦ WHERE MAGIC MEETS SERENITY ✦ ';
+  k.font='9px serif';k.textAlign='center';k.textBaseline='middle';
+  for(let i=0;i<TXT.length;i++){
+    const a=(i/TXT.length)*Math.PI*2-Math.PI/2,r=200;
+    k.save();k.translate(cx+Math.cos(a)*r,cy+Math.sin(a)*r);k.rotate(a+Math.PI/2);
+    k.fillStyle='rgba(212,160,168,0.5)';k.fillText(TXT[i],0,0);k.restore();
+  }
+  // Centre orb
+  ring(k,28,D,0.55,1.5);ring(k,14,L,0.75,1.2);
+  k.fillStyle='rgba(196,168,212,0.45)';k.beginPath();k.arc(cx,cy,9,0,Math.PI*2);k.fill();
+  // Decorative arcs between spokes
+  for(let i=0;i<12;i++){
+    const a1=(i/12)*Math.PI*2,a2=((i+0.5)/12)*Math.PI*2;
+    k.strokeStyle=R+'0.18)';k.lineWidth=0.8;
+    k.beginPath();k.arc(cx,cy,362,a1,a2);k.stroke();
+  }
+
+  /* ── INNER COUNTER-SIGIL (c2) ─────────────── */
+  ring(k2,210,L,0.55,1.5);ring(k2,208,L,0.2,0.5);ring(k2,160,R,0.4,1);ring(k2,110,G,0.35,1);ring(k2,60,L,0.45,1.2);
+  star(k2,6,200,80,0,D,0.45,1.2);
+  star(k2,4,165,65,Math.PI/4,L,0.35,1);
+  poly(k2,3,130,-Math.PI/2,R,0.4,1.2);
+  for(let i=0;i<8;i++){
+    const a=(i/8)*Math.PI*2;
+    k2.strokeStyle=L+'0.2)';k2.lineWidth=0.8;
+    k2.beginPath();k2.moveTo(cx+Math.cos(a)*62,cy+Math.sin(a)*62);
+    k2.lineTo(cx+Math.cos(a)*205,cy+Math.sin(a)*205);k2.stroke();
+  }
+  const RN2='ᛟᛞᛜᛚᛗᛖᛒᛏ';
+  k2.font='bold 14px serif';k2.textAlign='center';k2.textBaseline='middle';
+  for(let i=0;i<8;i++){
+    const a=(i/8)*Math.PI*2-Math.PI/2,r=185;
+    k2.save();k2.translate(cx+Math.cos(a)*r,cy+Math.sin(a)*r);k2.rotate(a+Math.PI/2);
+    k2.fillStyle='rgba(196,168,212,0.65)';k2.fillText(RN2[i],0,0);k2.restore();
+  }
+  ring(k2,22,D,0.6,1.2);
+  k2.fillStyle='rgba(212,160,168,0.5)';k2.beginPath();k2.arc(cx,cy,8,0,Math.PI*2);k2.fill();
+
+  /* ── SCROLL-DRIVEN ROTATION ───────────────── */
+  let rot=0;
+  const totalH=()=>Math.max(1,document.body.scrollHeight-window.innerHeight);
+  window.addEventListener('scroll',()=>{
+    const p=window.scrollY/totalH();
+    rot=p*720; // 2 full turns
+    c1.style.transform=`translate(-50%,-50%) rotate(${rot}deg)`;
+    c2.style.transform=`translate(-50%,-50%) rotate(${-rot*1.6}deg)`;
+  },{passive:true});
+})();
+
+/* ════════════════════════════════════════════════════
+   GLOWING RUNES — scattered through every section
+   ════════════════════════════════════════════════════ */
+(function(){
+  const RUNES='ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ';
+  const placements=[
+    {sel:'#about',      t:'7%',  l:'5%',   s:30,d:4.2,dd:0},
+    {sel:'#about',      t:'72%', r:'5%',   s:22,d:5.8,dd:1.5},
+    {sel:'#about',      t:'38%', l:'92%',  s:18,d:6.5,dd:2.8},
+    {sel:'#treatments', t:'8%',  r:'3%',   s:34,d:4.8,dd:0.8},
+    {sel:'#treatments', t:'82%', l:'2%',   s:20,d:6.1,dd:2.2},
+    {sel:'#treatments', t:'45%', r:'1.5%', s:16,d:7.0,dd:3.5},
+    {sel:'#signature',  t:'12%', l:'3%',   s:38,d:3.9,dd:0.3,br:1},
+    {sel:'#signature',  t:'68%', r:'4%',   s:26,d:5.5,dd:1.8,br:1},
+    {sel:'#signature',  t:'35%', l:'96%',  s:20,d:6.2,dd:3.0,br:1},
+    {sel:'#staff',      t:'8%',  r:'4%',   s:28,d:4.4,dd:0.6},
+    {sel:'#staff',      t:'80%', l:'3%',   s:20,d:6.8,dd:2.8},
+    {sel:'#ingredients',t:'4%',  l:'1.5%', s:32,d:4.0,dd:1.0},
+    {sel:'#ingredients',t:'52%', r:'2%',   s:26,d:5.2,dd:0.2},
+    {sel:'#ingredients',t:'88%', l:'6%',   s:18,d:4.7,dd:2.5},
+    {sel:'#rooms',      t:'6%',  r:'6%',   s:36,d:3.6,dd:0.4},
+    {sel:'#rooms',      t:'78%', l:'4%',   s:22,d:6.3,dd:1.9},
+    {sel:'#testimonials',t:'14%',l:'4%',   s:28,d:4.5,dd:0.7},
+    {sel:'#testimonials',t:'78%',r:'5%',   s:24,d:5.0,dd:2.1},
+    {sel:'#shop',       t:'7%',  l:'2%',   s:26,d:4.2,dd:1.3},
+    {sel:'#shop',       t:'84%', r:'3%',   s:30,d:5.7,dd:0.5},
+    {sel:'#shop',       t:'45%', l:'97%',  s:16,d:7.2,dd:3.8},
+    {sel:'#faq',        t:'18%', r:'2.5%', s:24,d:6.0,dd:1.8},
+    {sel:'#faq',        t:'70%', l:'2%',   s:20,d:4.9,dd:0.9},
+    {sel:'#booking',    t:'12%', l:'3%',   s:38,d:3.8,dd:0.2,br:1},
+    {sel:'#booking',    t:'72%', r:'4%',   s:22,d:5.4,dd:2.8,br:1},
+  ];
+  placements.forEach((p,i)=>{
+    const sec=document.querySelector(p.sel);
+    if(!sec)return;
+    if(!sec.style.position||sec.style.position==='static')sec.style.position='relative';
+    const el=document.createElement('span');
+    el.className='site-rune'+(p.br?' bright':'');
+    el.textContent=RUNES[i%RUNES.length];
+    const css=[`top:${p.t}`,p.l?`left:${p.l}`:`right:${p.r}`,
+      `--rs:${p.s}px`,`--rd:${p.d}s`,`--rdd:${p.dd}s`,
+      'position:absolute','overflow:visible'].join(';');
+    el.style.cssText=css;
+    sec.appendChild(el);
+  });
+})();
+</script>
+</body>
+</html>

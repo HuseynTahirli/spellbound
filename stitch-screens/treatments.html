@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Spellbound Spa - Treatments</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;0,700;1,300&amp;family=Be+Vietnam+Pro:wght@300;400;500;600&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#6d557c",
+                      "on-secondary-fixed-variant": "#633c43",
+                      "on-primary": "#ffffff",
+                      "on-surface": "#241434",
+                      "on-secondary-container": "#7a5057",
+                      "on-primary-fixed": "#271235",
+                      "primary-fixed-dim": "#d9bce9",
+                      "outline-variant": "#cdc4cd",
+                      "on-tertiary-fixed-variant": "#47464f",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#e5e1ed",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-high": "#f4e2ff",
+                      "primary-container": "#c4a8d4",
+                      "on-secondary": "#ffffff",
+                      "inverse-on-surface": "#f9ecff",
+                      "tertiary": "#5f5d67",
+                      "tertiary-container": "#b3b0bc",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#c8c5d0",
+                      "secondary": "#7d535a",
+                      "inverse-primary": "#d9bce9",
+                      "on-error-container": "#93000a",
+                      "surface-variant": "#f0dbff",
+                      "secondary-fixed-dim": "#efb9c1",
+                      "on-surface-variant": "#4b454d",
+                      "on-primary-fixed-variant": "#543e63",
+                      "on-tertiary-fixed": "#1b1b23",
+                      "on-primary-container": "#523c61",
+                      "secondary-container": "#fec6ce",
+                      "error-container": "#ffdad6",
+                      "primary-fixed": "#f3daff",
+                      "surface-container": "#f8e9ff",
+                      "on-background": "#241434",
+                      "surface-container-highest": "#f0dbff",
+                      "surface-bright": "#fff7fe",
+                      "surface-container-low": "#fbf0ff",
+                      "outline": "#7c757d",
+                      "inverse-surface": "#3a294a",
+                      "on-secondary-fixed": "#311118",
+                      "surface": "#fff7fe",
+                      "surface-tint": "#6d557c",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-container": "#45434d",
+                      "background": "#fff7fe",
+                      "secondary-fixed": "#ffd9de",
+                      "surface-dim": "#e9d1fc"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px",
+                      "2xl": "1.5rem",
+                      "3xl": "2rem"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Noto Serif", "serif"
+                      ],
+                      "display": [
+                              "Noto Serif", "serif"
+                      ],
+                      "body": [
+                              "Be Vietnam Pro", "sans-serif"
+                      ],
+                      "label": [
+                              "Be Vietnam Pro", "sans-serif"
+                      ],
+                      "script": [
+                              "Great Vibes", "cursive"
+                      ]
+              },
+              "fontSize": {}
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col relative overflow-x-hidden">
+<!-- Decorative Ambient Light Layer -->
+<div class="fixed inset-0 pointer-events-none z-[-1] bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-surface-variant/40 via-surface to-surface"></div>
+<!-- TopAppBar Component -->
+<header class="w-full sticky top-0 z-50 border-none shadow-xl shadow-[#241434]/5 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl">
+<div class="flex justify-between items-center w-full px-8 py-6 max-w-7xl mx-auto">
+<!-- Brand -->
+<a class="text-2xl font-serif italic text-[#6d557c] dark:text-[#f3daff]" href="#">
+                Spellbound Spa
+            </a>
+<!-- Navigation -->
+<nav class="hidden md:flex gap-8 items-center font-serif tracking-tight text-xl font-light">
+<a class="text-[#4b454d] dark:text-slate-400 hover:text-[#6d557c] transition-colors duration-300 pb-1" href="#">
+                    Sanctuary
+                </a>
+<!-- Active Navigation Item based on intent -->
+<a class="text-[#6d557c] dark:text-[#f3daff] border-b border-[#6d557c]/20 hover:text-[#6d557c] transition-colors duration-300 pb-1" href="#">
+                    Treatments
+                </a>
+<a class="text-[#4b454d] dark:text-slate-400 hover:text-[#6d557c] transition-colors duration-300 pb-1" href="#">
+                    Rituals
+                </a>
+<a class="text-[#4b454d] dark:text-slate-400 hover:text-[#6d557c] transition-colors duration-300 pb-1" href="#">
+                    About
+                </a>
+</nav>
+<!-- Trailing Action -->
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary px-6 py-2.5 rounded-full font-label text-sm tracking-wide font-medium shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/30 transition-all duration-300 hover:scale-95">
+                Book Now
+            </button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full flex flex-col relative z-10">
+<!-- Hero Section -->
+<section class="relative pt-32 pb-24 px-6 lg:px-12 max-w-7xl mx-auto w-full flex flex-col items-center text-center z-10">
+<!-- Botanical Image Accent -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] opacity-30 pointer-events-none z-[-1]" data-alt="soft blurred abstract ethereal lavender mist watercolor texture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDzAz9ONS1Lt60RsNMUYb0vv8zB3QXPALXLIy6vH4xweB9mq0oqTQ32Z13POsOAW7Q2IxBKJsrNmdFGjM8MDxtxr-i0n6U8QCkKpW36iCk83FOlZH0adRk3Cnu3jl5IQgR3Eu8fDd3kXD6613_6m4sHGywyJ9QAAMbJAaVIHqK5EzM4swepRJ3uWXwR2BDzJIQSd9xxug6lBzvnM4bt9Tem903NYSj0wOVWWrHg6LhmrsLhfdC9nAbrJ-ajBDCqRVit7zwbGNBw8q4'); background-size: cover; background-position: center; mix-blend-mode: multiply; mask-image: radial-gradient(circle, black 0%, transparent 60%); -webkit-mask-image: radial-gradient(circle, black 0%, transparent 60%);"></div>
+<p class="font-script text-4xl text-primary mb-4 tracking-wider">Discover your essence</p>
+<h1 class="font-headline text-5xl md:text-7xl font-light text-on-surface tracking-[-0.02em] leading-tight mb-8">
+                Choose your ritual.
+            </h1>
+<p class="font-body text-on-surface-variant max-w-2xl text-lg md:text-xl font-light leading-relaxed">
+                Step into the moonlit conservatory. Each treatment is tailored to restore balance, blending ancient botanical wisdom with modern ethereal techniques.
+            </p>
+</section>
+<!-- Tabs Section -->
+<section class="w-full px-6 lg:px-12 max-w-7xl mx-auto mb-16 flex justify-center z-10">
+<div class="flex flex-wrap justify-center gap-4 p-2 bg-surface-container-low rounded-full shadow-inner shadow-on-surface/5 border border-outline-variant/15">
+<button class="px-8 py-3 rounded-full bg-primary-container text-on-primary-container font-label text-sm font-medium tracking-wide shadow-sm transition-all">
+                    Body Rituals
+                </button>
+<button class="px-8 py-3 rounded-full bg-surface-container-high text-on-surface font-label text-sm font-medium tracking-wide hover:bg-surface-variant transition-all">
+                    Face Enchantments
+                </button>
+<button class="px-8 py-3 rounded-full bg-surface-container-high text-on-surface font-label text-sm font-medium tracking-wide hover:bg-surface-variant transition-all">
+                    Potion Therapies
+                </button>
+</div>
+</section>
+<!-- Grid Section -->
+<section class="w-full px-6 lg:px-12 max-w-7xl mx-auto mb-32 z-10">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1 (Signature) -->
+<article class="relative flex flex-col bg-surface-variant/60 backdrop-blur-[16px] rounded-3xl p-8 border border-outline-variant/15 shadow-xl shadow-[#241434]/5 overflow-hidden group hover:-translate-y-1 transition-transform duration-500">
+<!-- Botanical Background Element inside card -->
+<div class="absolute -bottom-10 -right-10 w-48 h-48 opacity-20 transition-transform duration-700 group-hover:scale-110" data-alt="silhouette of delicate fern leaves against soft light" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAkIVohgk3-7Z4KiXvtvgkznr2fLWThIu3R624tiImU3XOAvO9_1_PR1yZfFwPIArs0YxIHVFa5H3pAZBonW38t5JfLgcG0PnQMdlirG3qVQCKg9UyQUTQmvQWpultqXF9lPX5k2SksDWy4pDEgK1JX6uJmG23k7wPd9UzOxnWueFhsXAfc_KQsJGOGEhR0xD0i0LMJMjhKC-_T-altG8QR2zhe_plco6bPDtF5lxRi_Cm-Slg_zlzkDP0c-TyFQaijyLFBhJNpzls'); background-size: cover; mix-blend-mode: multiply; mask-image: radial-gradient(circle, black 30%, transparent 70%); -webkit-mask-image: radial-gradient(circle, black 30%, transparent 70%);"></div>
+<div class="absolute top-0 right-8 px-4 py-1.5 bg-secondary text-on-secondary rounded-b-lg font-label text-xs font-bold tracking-widest uppercase shadow-md">
+                        Signature
+                    </div>
+<div class="flex justify-between items-start mb-6 mt-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest text-primary text-xs font-label font-medium border border-outline-variant/10 shadow-sm shadow-[#241434]/5">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+                            90 min
+                        </span>
+<span class="font-headline text-2xl font-light text-on-surface">$240</span>
+</div>
+<h3 class="font-headline text-3xl font-light text-on-surface tracking-tight mb-4 group-hover:text-primary transition-colors">Moonlit Aura Massage</h3>
+<p class="font-body text-on-surface-variant text-sm leading-relaxed mb-8 flex-grow">
+                        A rhythmic flow using warmed lavender oils and moonstone spheres to release deep tension and align the physical form with the ethereal spirit.
+                    </p>
+<button class="w-full py-3.5 rounded-full bg-primary-container text-on-primary-container font-label text-sm tracking-widest uppercase font-semibold shadow-sm hover:shadow-md hover:bg-primary hover:text-on-primary transition-all duration-300">
+                        Reserve Ritual
+                    </button>
+</article>
+<!-- Card 2 -->
+<article class="relative flex flex-col bg-surface-variant/60 backdrop-blur-[16px] rounded-3xl p-8 border border-outline-variant/15 shadow-xl shadow-[#241434]/5 overflow-hidden group hover:-translate-y-1 transition-transform duration-500">
+<div class="flex justify-between items-start mb-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest text-primary text-xs font-label font-medium border border-outline-variant/10 shadow-sm shadow-[#241434]/5">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+                            60 min
+                        </span>
+<span class="font-headline text-2xl font-light text-on-surface">$160</span>
+</div>
+<h3 class="font-headline text-3xl font-light text-on-surface tracking-tight mb-4 group-hover:text-primary transition-colors">Botanical Cocoon</h3>
+<p class="font-body text-on-surface-variant text-sm leading-relaxed mb-8 flex-grow">
+                        Envelop your body in a warm wrap of wildcrafted mud and crushed botanicals. Designed to draw out impurities while infusing deep hydration.
+                    </p>
+<button class="w-full py-3.5 rounded-full bg-surface-container-high text-primary font-label text-sm tracking-widest uppercase font-semibold border border-outline-variant/20 hover:bg-primary-container hover:text-on-primary-container transition-all duration-300">
+                        Reserve Ritual
+                    </button>
+</article>
+<!-- Card 3 -->
+<article class="relative flex flex-col bg-surface-variant/60 backdrop-blur-[16px] rounded-3xl p-8 border border-outline-variant/15 shadow-xl shadow-[#241434]/5 overflow-hidden group hover:-translate-y-1 transition-transform duration-500">
+<div class="flex justify-between items-start mb-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest text-primary text-xs font-label font-medium border border-outline-variant/10 shadow-sm shadow-[#241434]/5">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+                            120 min
+                        </span>
+<span class="font-headline text-2xl font-light text-on-surface">$310</span>
+</div>
+<h3 class="font-headline text-3xl font-light text-on-surface tracking-tight mb-4 group-hover:text-primary transition-colors">Ethereal Awakening</h3>
+<p class="font-body text-on-surface-variant text-sm leading-relaxed mb-8 flex-grow">
+                        The ultimate sensory journey. Combines a full-body dry brush exfoliation, a botanical soak, and a restorative massage using twilight-infused serums.
+                    </p>
+<button class="w-full py-3.5 rounded-full bg-surface-container-high text-primary font-label text-sm tracking-widest uppercase font-semibold border border-outline-variant/20 hover:bg-primary-container hover:text-on-primary-container transition-all duration-300">
+                        Reserve Ritual
+                    </button>
+</article>
+</div>
+</section>
+</main>
+<!-- Footer Component -->
+<footer class="w-full py-12 border-none shadow-none bg-[#e9d1fc] dark:bg-slate-950 mt-auto z-10 relative">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 w-full border-t border-[#6d557c]/10 max-w-7xl mx-auto pt-8">
+<!-- Brand Logo -->
+<div class="font-serif text-lg italic text-[#6d557c] mb-6 md:mb-0">
+                Spellbound Spa
+            </div>
+<!-- Links -->
+<nav class="flex flex-wrap justify-center gap-6 md:gap-8 font-sans text-sm tracking-widest uppercase mb-6 md:mb-0">
+<a class="text-[#4b454d] opacity-70 hover:opacity-100 hover:text-[#6d557c] transition-opacity" href="#">
+                    Privacy
+                </a>
+<a class="text-[#4b454d] opacity-70 hover:opacity-100 hover:text-[#6d557c] transition-opacity" href="#">
+                    Terms
+                </a>
+<a class="text-[#4b454d] opacity-70 hover:opacity-100 hover:text-[#6d557c] transition-opacity" href="#">
+                    Wellness Portal
+                </a>
+<a class="text-[#4b454d] opacity-70 hover:opacity-100 hover:text-[#6d557c] transition-opacity" href="#">
+                    Contact
+                </a>
+</nav>
+<!-- Copyright -->
+<div class="text-[#6d557c] dark:text-[#c4a8d4] font-sans text-sm tracking-widest uppercase text-center md:text-right">
+                © 2024 Spellbound Spa. Crafted in Moonlight.
+            </div>
+</div>
+</footer>
+</body></html>

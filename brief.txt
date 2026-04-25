@@ -1,0 +1,236 @@
+SPELLBOUND SPA & WELLNESS — FULL BUILD BRIEF (NO SVG + PART-BY-PART GENERATION)
+
+==============================================================
+CRITICAL GLOBAL RULES (READ FIRST)
+==================================
+
+1. DO NOT USE SVG ANYWHERE
+
+* No SVG icons
+* No SVG illustrations
+* No SVG particles
+* No SVG logos
+* No inline SVG code
+* No vector fallback art
+
+2. USE ONLY:
+
+* HTML
+* CSS (for ALL visuals, glow, mist, particles)
+* JavaScript (for animation and interaction)
+* Raster images (PNG / WebP / JPG)
+
+3. ANIMATION IS REQUIRED EVERYWHERE
+   The site must feel alive, cinematic, slow, and atmospheric like Nano Banana Pro style.
+
+4. GENERATE IN PARTS (VERY IMPORTANT)
+   DO NOT generate the full website at once.
+
+Split output into parts:
+
+PART 1 → Layout + Hero + Header + Footer
+PART 2 → About + Treatments
+PART 3 → Signature + Staff
+PART 4 → Ingredients + Rooms
+PART 5 → Testimonials + Shop
+PART 6 → FAQ + Booking
+PART 7 → Animations + polish + JS
+
+Each part must be COMPLETE but NOT include other parts.
+
+==============================================================
+ROLE / CONTEXT
+==============
+
+You are Chief Creative Director for a high-end mystical wellness brand.
+
+Brand: Spellbound Spa & Wellness
+Concept: A luxury spa run by witches, enchantresses, and potion masters inside a Victorian manor.
+
+Tone:
+
+* Elegant
+* Mystical
+* Calm
+* Never goofy or cartoonish
+
+==============================================================
+BRAND VOICE
+===========
+
+Tagline:
+"Where magic meets serenity."
+
+Value:
+"Ancient spells, rare botanicals, and moon-charged rituals crafted to restore your spirit completely."
+
+Voice style:
+
+* Soft
+* Sensory
+* Calm
+* Slightly poetic
+
+Use words like:
+mist, glow, bloom, soften, restore, ritual
+
+Avoid:
+premium, holistic, solution, journey
+
+==============================================================
+DESIGN SYSTEM
+=============
+
+STYLE:
+Soft glassmorphism + dreamy + painterly
+
+COLORS:
+Primary: #C4A8D4 (lavender)
+Secondary: #D4A0A8 (rose)
+Tertiary: #A8C4B8 (sage)
+Accent: #E8E4F0 (silver glow)
+Background: #FAF8FC
+Text: #2A1A3A
+
+TYPOGRAPHY:
+Display: Cormorant Garamond
+Body: DM Sans
+
+ROUNDED:
+Cards: 32px
+Buttons: pill
+
+==============================================================
+IMAGERY (NO SVG)
+================
+
+ALL images must be:
+
+* Painterly
+* Soft lighting
+* Cinematic
+* Dreamy
+
+Style:
+Studio Ghibli + high fashion editorial
+
+Use raster only:
+PNG / WebP
+
+NO vector art
+NO icons from SVG packs
+
+==============================================================
+SECTIONS
+========
+
+1. Hero
+2. About
+3. Treatments
+4. Signature Ritual
+5. Staff
+6. Ingredients
+7. Rooms
+8. Testimonials
+9. Shop
+10. FAQ
+11. Booking
+
+==============================================================
+ANIMATION SYSTEM (VERY IMPORTANT)
+=================================
+
+Animate EVERYTHING using CSS + JS only.
+
+Required animations:
+
+* Hero text fade + rise (1200ms)
+* Floating particles (CSS only, no SVG)
+* Scroll reveal (fade + scale)
+* Card hover lift
+* Glow pulse
+* Parallax background
+* Carousel sliding
+* Accordion expand
+* Button shimmer
+* Cursor glow
+
+Particles:
+Use CSS or small PNG sprites ONLY
+
+==============================================================
+INTERACTIONS
+============
+
+Use:
+
+* Tabs
+* Accordion
+* Cards
+* Carousel
+* Modal
+* Form validation
+
+States:
+hover, active, focus, disabled
+
+==============================================================
+ACCESSIBILITY
+=============
+
+* Use semantic HTML
+* alt text on images
+* prefers-reduced-motion support
+* keyboard navigation
+
+==============================================================
+PERFORMANCE
+===========
+
+* Lazy load images
+* Preload hero image
+* Keep animations smooth
+
+==============================================================
+IMPORTANT FINAL RULE
+====================
+
+The entire site must feel:
+
+* alive
+* slow
+* cinematic
+* magical
+* soft
+* premium
+
+WITHOUT using SVG at all.
+
+==============================================================
+GENERATION INSTRUCTIONS (VERY IMPORTANT)
+========================================
+
+When generating code:
+
+1. DO NOT output full site at once
+2. Generate ONLY the requested part
+3. Each part must be clean and complete
+4. Maintain consistent styles across parts
+5. Do not repeat previously generated sections
+
+Example workflow:
+
+User:
+"Generate PART 1"
+
+You:
+Generate ONLY Hero + Header + base layout
+
+Then continue:
+
+"Generate PART 2"
+"Generate PART 3"
+
+==============================================================
+
+END OF BRIEF

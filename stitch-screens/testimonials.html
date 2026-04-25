@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Whispers from Our Guests - The Ethereal Sanctuary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&amp;family=Great+Vibes&amp;family=Manrope:wght@200;300;400;500;600&amp;family=Noto+Serif:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#1c1b1f",
+                        "surface-container": "#201f23",
+                        "on-primary-fixed-variant": "#513f62",
+                        "on-surface": "#e5e1e7",
+                        "secondary-fixed": "#f3daff",
+                        "primary-fixed": "#f0dbff",
+                        "tertiary-fixed": "#f0dfdf",
+                        "on-tertiary-fixed-variant": "#4f4444",
+                        "outline-variant": "#4a454d",
+                        "tertiary": "#d3c3c3",
+                        "surface-dim": "#141317",
+                        "error": "#ffb4ab",
+                        "surface-variant": "#353438",
+                        "primary-fixed-dim": "#d5bee7",
+                        "on-primary-fixed": "#241434",
+                        "on-secondary-fixed": "#271235",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary": "#382e2e",
+                        "tertiary-fixed-dim": "#d3c3c3",
+                        "surface-bright": "#3a383d",
+                        "surface": "#141317",
+                        "on-secondary-container": "#caaedb",
+                        "secondary-container": "#574066",
+                        "primary-container": "#2a1a3a",
+                        "on-error": "#690005",
+                        "background": "#141317",
+                        "on-surface-variant": "#ccc4cd",
+                        "on-primary": "#3a294a",
+                        "tertiary-container": "#281f1f",
+                        "outline": "#958e97",
+                        "on-background": "#e5e1e7",
+                        "primary": "#d5bee7",
+                        "surface-container-lowest": "#0e0e11",
+                        "secondary": "#d9bce9",
+                        "on-primary-container": "#9581a7",
+                        "secondary-fixed-dim": "#d9bce9",
+                        "inverse-surface": "#e5e1e7",
+                        "inverse-primary": "#6a577b",
+                        "on-tertiary-fixed": "#22191a",
+                        "surface-container-highest": "#353438",
+                        "surface-container-high": "#2b292d",
+                        "error-container": "#93000a",
+                        "surface-tint": "#d5bee7",
+                        "on-secondary-fixed-variant": "#543e63",
+                        "on-tertiary-container": "#938585",
+                        "inverse-on-surface": "#313034",
+                        "on-secondary": "#3d284b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Noto Serif", "Cormorant Garamond", "serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "label": ["Manrope", "sans-serif"],
+                        "script": ["Great Vibes", "cursive"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(53, 52, 56, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            background-image: radial-gradient(circle at top left, rgba(42, 26, 58, 0.6), transparent 70%);
+        }
+        .plum-shadow {
+            box-shadow: 0 20px 60px -10px rgba(213, 190, 231, 0.05);
+        }
+        .glow-active {
+            box-shadow: 0 0 40px rgba(213, 190, 231, 0.15);
+            border: 1px solid rgba(74, 69, 77, 0.15);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased min-h-screen flex flex-col relative overflow-x-hidden selection:bg-primary-container selection:text-primary">
+<!-- Ambient Background Effects -->
+<div class="fixed inset-0 pointer-events-none z-0">
+<div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top_left,rgba(42,26,58,0.3),transparent_50%)]"></div>
+<div class="absolute bottom-0 right-0 w-full h-full bg-[radial-gradient(ellipse_at_bottom_right,rgba(53,52,56,0.2),transparent_50%)]"></div>
+<!-- Decorative Botanical Silhouettes (Abstracted via CSS gradients for mood) -->
+<div class="absolute -left-32 top-1/4 w-96 h-96 bg-primary-fixed-dim/5 rounded-full blur-[100px]"></div>
+<div class="absolute -right-32 bottom-1/4 w-[30rem] h-[30rem] bg-secondary-container/10 rounded-full blur-[120px]"></div>
+</div>
+<!-- TopNavBar -->
+<nav class="hidden md:flex justify-between items-center w-full px-8 py-6 max-w-screen-2xl mx-auto bg-surface/40 dark:bg-[#141317]/60 backdrop-blur-2xl docked full-width top-0 shadow-xl shadow-[#2A1A3A]/10 sticky z-50 transition-all duration-500">
+<div class="text-2xl font-serif italic tracking-widest text-[#D5BEE7]">
+            The Ethereal Sanctuary
+        </div>
+<ul class="flex space-x-8 items-center">
+<li><a class="text-on-surface-variant/70 hover:text-[#D5BEE7] transition-colors font-serif italic tracking-wide hover:bg-primary/10 transition-all duration-500 px-4 py-2 rounded-full" href="#">Rituals</a></li>
+<li><a class="text-on-surface-variant/70 hover:text-[#D5BEE7] transition-colors font-serif italic tracking-wide hover:bg-primary/10 transition-all duration-500 px-4 py-2 rounded-full" href="#">Sanctuary</a></li>
+<li><a class="text-on-surface-variant/70 hover:text-[#D5BEE7] transition-colors font-serif italic tracking-wide hover:bg-primary/10 transition-all duration-500 px-4 py-2 rounded-full" href="#">Journeys</a></li>
+<li><a class="text-[#D5BEE7] border-b border-[#D5BEE7]/30 pb-1 font-serif italic tracking-wide hover:bg-primary/10 transition-all duration-500 px-4 py-2 rounded-full" href="#">Whispers</a></li>
+</ul>
+<div class="flex items-center space-x-6">
+<button class="text-on-surface-variant/70 hover:text-[#D5BEE7] transition-colors scale-95 duration-300">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+<button class="bg-primary text-on-primary rounded-full px-6 py-2 font-label text-sm uppercase tracking-widest hover:shadow-[0_0_20px_rgba(213,190,231,0.3)] transition-all duration-500">
+                Book Ritual
+            </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center relative z-10 py-24 px-4 md:px-12 w-full max-w-screen-2xl mx-auto">
+<!-- Header Section -->
+<header class="text-center mb-24 max-w-3xl">
+<span class="font-script text-primary-fixed-dim text-3xl md:text-4xl block mb-4 opacity-80">Reflections</span>
+<h1 class="font-headline text-5xl md:text-7xl tracking-wide text-on-surface mb-6 leading-tight">
+                Whispers from <br/> <span class="italic text-primary-fixed-dim">Our Guests</span>
+</h1>
+<p class="font-body text-on-surface-variant text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto">
+                Echoes of transformation. Hear the stories of those who have stepped through the mist and found their center within the sanctuary.
+            </p>
+</header>
+<!-- Carousel Container -->
+<div class="relative w-full max-w-6xl mx-auto flex items-center justify-center">
+<!-- Navigation Arrow Prev -->
+<button aria-label="Previous testimonial" class="hidden md:flex absolute left-0 z-20 w-14 h-14 items-center justify-center rounded-full glass-panel text-primary-fixed-dim hover:text-white hover:bg-surface-bright transition-all duration-500 group focus:outline-none">
+<span class="material-symbols-outlined text-3xl group-hover:-translate-x-1 transition-transform">arrow_left_alt</span>
+</button>
+<!-- Testimonial Cards Wrapper -->
+<div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-4 lg:gap-8 w-full px-12">
+<!-- Card 1: Side (Dimmed/Scaled Down) -->
+<article class="glass-panel rounded-[2rem] p-8 md:p-10 w-full max-w-sm flex flex-col justify-between min-h-[400px] opacity-60 scale-95 transition-all duration-700 hidden md:flex">
+<div class="flex space-x-1 mb-8 text-[#D9BCE9]/50">
+<span class="material-symbols-outlined filled-icon text-lg">star</span>
+<span class="material-symbols-outlined filled-icon text-lg">star</span>
+<span class="material-symbols-outlined filled-icon text-lg">star</span>
+<span class="material-symbols-outlined filled-icon text-lg">star</span>
+<span class="material-symbols-outlined filled-icon text-lg">star</span>
+</div>
+<blockquote class="flex-grow">
+<p class="font-headline italic text-xl leading-relaxed text-on-surface-variant mb-6">
+                            "A profound sense of stillness. The world outside simply dissolved, leaving only peace and the scent of crushed herbs."
+                        </p>
+</blockquote>
+<div class="mt-8 border-t border-white/5 pt-6">
+<p class="font-label text-xs uppercase tracking-[0.2em] text-on-surface/70">
+                            ELARA V.
+                        </p>
+<p class="font-label text-xs uppercase tracking-widest text-primary-fixed-dim/60 mt-1">
+                            LUMINOUS DAWN RITUAL
+                        </p>
+</div>
+</article>
+<!-- Card 2: Center (Active/Elevated) -->
+<article class="glass-panel glow-active rounded-[2rem] p-10 md:p-12 w-full max-w-lg flex flex-col justify-between min-h-[450px] z-10 scale-100 plum-shadow transition-all duration-700 bg-surface-variant/60">
+<div class="absolute top-0 left-0 w-full h-full rounded-[2rem] bg-gradient-to-br from-primary-container/20 to-transparent pointer-events-none"></div>
+<div class="flex justify-between items-start mb-10 relative z-10">
+<div class="flex space-x-1 text-[#d4af37]"> <!-- Warm Gold for active -->
+<span class="material-symbols-outlined filled-icon text-xl">star</span>
+<span class="material-symbols-outlined filled-icon text-xl">star</span>
+<span class="material-symbols-outlined filled-icon text-xl">star</span>
+<span class="material-symbols-outlined filled-icon text-xl">star</span>
+<span class="material-symbols-outlined filled-icon text-xl">star</span>
+</div>
+<span class="material-symbols-outlined text-4xl text-primary-fixed-dim/20 font-light">format_quote</span>
+</div>
+<blockquote class="flex-grow relative z-10">
+<p class="font-headline italic text-2xl md:text-3xl leading-relaxed text-on-surface mb-8">
+                            "The Obsidian Awakening was a journey into another realm entirely. I left feeling utterly renewed, as if carrying a piece of the sanctuary within me."
+                        </p>
+</blockquote>
+<div class="mt-auto border-t border-white/10 pt-8 relative z-10">
+<p class="font-label text-sm uppercase tracking-[0.25em] text-on-surface font-medium">
+                            SERAPHINA M.
+                        </p>
+<p class="font-label text-xs uppercase tracking-widest text-primary-fixed-dim mt-2">
+                            OBSIDIAN AWAKENING
+                        </p>
+</div>
+</article>
+<!-- Card 3: Side (Dimmed/Scaled Down) -->
+<article class="glass-panel rounded-[2rem] p-8 md:p-10 w-full max-w-sm flex flex-col justify-between min-h-[400px] opacity-60 scale-95 transition-all duration-700 hidden md:flex">
+<div class="flex space-x-1 mb-8 text-[#D9BCE9]/50">
+<span class="material-symbols-outlined filled-icon text-lg">star</span>
+<span class="material-symbols-outlined filled-icon text-lg">star</span>
+<span class="material-symbols-outlined filled-icon text-lg">star</span>
+<span class="material-symbols-outlined filled-icon text-lg">star</span>
+<span class="material-symbols-outlined filled-icon text-lg">star</span>
+</div>
+<blockquote class="flex-grow">
+<p class="font-headline italic text-xl leading-relaxed text-on-surface-variant mb-6">
+                            "An unparalleled experience. The attention to detail, the atmospheric depth... it is more than a treatment; it is a profound reset."
+                        </p>
+</blockquote>
+<div class="mt-8 border-t border-white/5 pt-6">
+<p class="font-label text-xs uppercase tracking-[0.2em] text-on-surface/70">
+                            JULIAN T.
+                        </p>
+<p class="font-label text-xs uppercase tracking-widest text-primary-fixed-dim/60 mt-1">
+                            CELESTIAL HARMONY
+                        </p>
+</div>
+</article>
+</div>
+<!-- Navigation Arrow Next -->
+<button aria-label="Next testimonial" class="hidden md:flex absolute right-0 z-20 w-14 h-14 items-center justify-center rounded-full glass-panel text-primary-fixed-dim hover:text-white hover:bg-surface-bright transition-all duration-500 group focus:outline-none">
+<span class="material-symbols-outlined text-3xl group-hover:translate-x-1 transition-transform">arrow_right_alt</span>
+</button>
+</div>
+<!-- Mobile Navigation Dots -->
+<div class="flex md:hidden space-x-3 mt-12 justify-center w-full">
+<div class="w-2 h-2 rounded-full bg-outline-variant/30"></div>
+<div class="w-2 h-2 rounded-full bg-primary-fixed-dim shadow-[0_0_10px_rgba(213,190,231,0.5)]"></div>
+<div class="w-2 h-2 rounded-full bg-outline-variant/30"></div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-4 bg-[#353438]/40 dark:bg-[#141317]/80 backdrop-blur-3xl docked full-width bottom-0 rounded-t-[2rem] shadow-[0_-10px_40px_rgba(42,26,58,0.2)]">
+<a class="flex flex-col items-center justify-center text-[#E5E1E7]/60 hover:text-[#D5BEE7] transition-opacity tap-highlight-transparent animate-pulse-slow" href="#">
+<span class="material-symbols-outlined mb-1">spa</span>
+<span class="font-sans uppercase tracking-tighter text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#E5E1E7]/60 hover:text-[#D5BEE7] transition-opacity tap-highlight-transparent animate-pulse-slow" href="#">
+<span class="material-symbols-outlined mb-1">auto_awesome</span>
+<span class="font-sans uppercase tracking-tighter text-[10px]">Rituals</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#2A1A3A] text-[#D5BEE7] rounded-full px-6 py-2 tap-highlight-transparent animate-pulse-slow" href="#">
+<span class="material-symbols-outlined mb-1">chat_bubble</span>
+<span class="font-sans uppercase tracking-tighter text-[10px]">Whispers</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#E5E1E7]/60 hover:text-[#D5BEE7] transition-opacity tap-highlight-transparent animate-pulse-slow" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-sans uppercase tracking-tighter text-[10px]">Account</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center border-t border-white/5 bg-[#0E0E11] mt-auto relative z-10 mb-20 md:mb-0">
+<div class="font-serif text-lg text-[#D5BEE7] mb-6 md:mb-0">
+            The Ethereal Sanctuary
+        </div>
+<div class="flex space-x-8 mb-6 md:mb-0">
+<a class="font-sans text-xs tracking-widest opacity-60 text-on-surface-variant hover:opacity-100 transition-opacity" href="#">Privacy</a>
+<a class="font-sans text-xs tracking-widest opacity-60 text-on-surface-variant hover:opacity-100 transition-opacity" href="#">Terms</a>
+<a class="font-sans text-xs tracking-widest opacity-60 text-on-surface-variant hover:opacity-100 transition-opacity" href="#">Wellness Journal</a>
+</div>
+<div class="font-sans text-xs tracking-widest opacity-60 text-[#D5BEE7]">
+            © 2024 The Ethereal Sanctuary. All rights reserved.
+        </div>
+</footer>
+</body></html>

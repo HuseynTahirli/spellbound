@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sanctuary Room — Spellbound Spa & Wellness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --lavender:#C4A8D4;--rose:#D4A0A8;--sage:#A8C4B8;
+  --deep:#2A1A3A;--deeper:#1A0B28;--darkest:#0D0008;
+  --font-heading:'Cormorant Garamond',serif;--font-body:'DM Sans',sans-serif;
+}
+html,body{width:100%;height:100%;overflow:hidden;background:#0D0008;color:#F0DBFF;font-family:var(--font-body)}
+
+/* ── ENTRY SCREEN ─────────────────────────────── */
+#entry{
+  position:fixed;inset:0;z-index:100;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 40%,rgba(196,168,212,.12) 0%,rgba(26,11,40,.97) 60%,#0D0008 100%);
+  backdrop-filter:blur(2px);
+}
+.entry-inner{text-align:center;max-width:560px;padding:40px 32px}
+.entry-eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(196,168,212,.55);margin-bottom:20px}
+.entry-title{font-family:var(--font-heading);font-size:clamp(44px,7vw,72px);font-weight:400;line-height:1.08;margin-bottom:20px;color:#F0DBFF}
+.entry-title em{font-style:italic;color:var(--lavender)}
+.entry-sub{font-size:16px;color:rgba(240,219,255,.55);line-height:1.75;margin-bottom:40px}
+.controls-grid{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+.ctrl{display:flex;flex-direction:column;align-items:center;gap:7px}
+.ctrl kbd{
+  display:inline-block;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:500;font-family:var(--font-body);
+  background:rgba(196,168,212,.12);border:1px solid rgba(196,168,212,.3);color:#F0DBFF;letter-spacing:.05em;
+}
+.ctrl span{font-size:11px;color:rgba(240,219,255,.45);letter-spacing:.08em}
+#enterBtn{
+  display:inline-block;padding:15px 44px;border-radius:999px;border:none;cursor:pointer;font-family:var(--font-body);
+  font-size:15px;font-weight:500;letter-spacing:.05em;
+  background:linear-gradient(135deg,var(--lavender) 0%,#8A6A9C 100%);
+  color:#1A0B28;transition:all .3s ease;box-shadow:0 0 28px rgba(196,168,212,.35);
+}
+#enterBtn:hover{transform:translateY(-2px);box-shadow:0 0 44px rgba(196,168,212,.55)}
+.back-link{display:block;margin-top:20px;font-size:13px;color:rgba(196,168,212,.45);text-decoration:none;transition:color .25s}
+.back-link:hover{color:var(--lavender)}
+
+/* ── CANVAS ────────────────────────────────────── */
+#app{position:fixed;inset:0;display:none}
+canvas{display:block;width:100%;height:100%}
+
+/* ── CROSSHAIR ─────────────────────────────────── */
+.crosshair{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;z-index:10;transition:transform .15s ease;
+}
+.crosshair-ring{
+  width:28px;height:28px;border-radius:50%;
+  border:1.5px solid rgba(196,168,212,.5);
+  transition:all .2s ease;
+}
+.crosshair-dot{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:4px;height:4px;border-radius:50%;background:rgba(196,168,212,.8);
+}
+.crosshair.active .crosshair-ring{
+  border-color:var(--lavender);transform:scale(1.4);
+  box-shadow:0 0 12px rgba(196,168,212,.6);
+}
+.crosshair.active .crosshair-dot{background:var(--lavender);box-shadow:0 0 6px rgba(196,168,212,.8)}
+
+/* ── THERAPY LABEL ─────────────────────────────── */
+#therapyLabel{
+  position:fixed;bottom:calc(50% + 32px);left:50%;transform:translateX(-50%);
+  background:rgba(26,11,40,.9);backdrop-filter:blur(12px);
+  border:1px solid rgba(196,168,212,.3);border-radius:999px;
+  padding:8px 20px;font-size:13px;font-weight:500;letter-spacing:.06em;
+  color:var(--lavender);pointer-events:none;z-index:10;
+  opacity:0;transition:opacity .2s ease;white-space:nowrap;
+}
+#therapyLabel.visible{opacity:1}
+#therapyHint{
+  position:fixed;bottom:calc(50% + 8px);left:50%;transform:translateX(-50%);
+  font-size:11px;color:rgba(196,168,212,.4);letter-spacing:.1em;
+  pointer-events:none;z-index:10;opacity:0;transition:opacity .2s ease;
+}
+#therapyHint.visible{opacity:1}
+
+/* ── HUD HINT ──────────────────────────────────── */
+#hud{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%);
+  font-size:11px;color:rgba(240,219,255,.3);letter-spacing:.1em;
+  pointer-events:none;z-index:10;transition:opacity .6s ease;
+}
+#hud.fade{opacity:0}
+
+/* ── MINI MAP COMPASS ──────────────────────────── */
+#compass{
+  position:fixed;top:24px;right:24px;
+  width:56px;height:56px;border-radius:50%;
+  background:rgba(26,11,40,.7);backdrop-filter:blur(12px);
+  border:1px solid rgba(196,168,212,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:rgba(196,168,212,.5);letter-spacing:.05em;
+  z-index:10;pointer-events:none;
+}
+#compassNeedle{
+  position:absolute;width:2px;height:18px;background:var(--lavender);
+  border-radius:1px;transform-origin:bottom center;bottom:50%;left:50%;margin-left:-1px;
+  filter:drop-shadow(0 0 4px rgba(196,168,212,.6));
+}
+
+/* ── PAUSE ─────────────────────────────────────── */
+#pause{
+  position:fixed;inset:0;z-index:50;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(13,0,8,.8);backdrop-filter:blur(8px);
+}
+.pause-inner{text-align:center}
+.pause-inner h2{font-family:var(--font-heading);font-size:48px;font-weight:400;margin-bottom:28px;color:#F0DBFF}
+.pause-inner button,.pause-inner a{
+  display:block;margin:10px auto;width:200px;padding:13px 0;border-radius:999px;
+  font-family:var(--font-body);font-size:14px;font-weight:500;cursor:pointer;text-align:center;
+  text-decoration:none;transition:all .25s ease;
+}
+.pause-inner button{background:var(--lavender);border:none;color:#1A0B28}
+.pause-inner button:hover{box-shadow:0 0 24px rgba(196,168,212,.5)}
+.pause-inner a{background:transparent;border:1px solid rgba(196,168,212,.35);color:var(--lavender)}
+.pause-inner a:hover{background:rgba(196,168,212,.1)}
+
+/* ── MODAL ─────────────────────────────────────── */
+#modalOverlay{
+  position:fixed;inset:0;z-index:200;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(13,0,8,.85);backdrop-filter:blur(16px);
+  opacity:0;pointer-events:none;transition:opacity .4s ease;
+}
+#modalOverlay.open{opacity:1;pointer-events:all}
+.modal{
+  display:grid;grid-template-columns:1fr 1fr;
+  width:min(860px,92vw);max-height:90vh;overflow:hidden;
+  border-radius:28px;border:1px solid rgba(196,168,212,.2);
+  background:rgba(26,11,40,.95);backdrop-filter:blur(24px);
+  box-shadow:0 32px 80px rgba(0,0,0,.7),0 0 60px rgba(196,168,212,.08);
+  transform:translateY(24px) scale(.97);transition:transform .4s ease;
+}
+#modalOverlay.open .modal{transform:translateY(0) scale(1)}
+.modal-img-wrap{position:relative;overflow:hidden;min-height:340px}
+.modal-img{width:100%;height:100%;object-fit:cover;display:block}
+.modal-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,transparent 60%,rgba(26,11,40,.6) 100%);
+}
+.modal-body{padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.modal-eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--lavender);opacity:.7}
+.modal-title{font-family:var(--font-heading);font-size:clamp(26px,3.5vw,38px);font-weight:400;line-height:1.15;color:#F0DBFF}
+.modal-desc{font-size:15px;color:rgba(240,219,255,.65);line-height:1.8}
+.modal-meta{display:flex;gap:16px;flex-wrap:wrap}
+.modal-duration,.modal-price{
+  display:inline-block;padding:6px 16px;border-radius:999px;font-size:13px;font-weight:500;
+  background:rgba(196,168,212,.1);border:1px solid rgba(196,168,212,.2);color:var(--lavender);
+}
+.modal-price{color:var(--rose);border-color:rgba(212,160,168,.2);background:rgba(212,160,168,.08)}
+.modal-btn{
+  display:inline-block;align-self:flex-start;padding:13px 32px;border-radius:999px;
+  background:linear-gradient(135deg,var(--lavender) 0%,#8A6A9C 100%);
+  color:#1A0B28;font-size:14px;font-weight:600;text-decoration:none;letter-spacing:.04em;
+  transition:all .25s ease;box-shadow:0 0 20px rgba(196,168,212,.3);margin-top:4px;
+}
+.modal-btn:hover{transform:translateY(-2px);box-shadow:0 0 36px rgba(196,168,212,.5)}
+.modal-close{
+  position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;
+  background:rgba(26,11,40,.8);border:1px solid rgba(196,168,212,.25);
+  color:rgba(196,168,212,.6);font-size:16px;cursor:pointer;z-index:10;
+  display:flex;align-items:center;justify-content:center;transition:all .2s ease;
+}
+.modal-close:hover{background:rgba(196,168,212,.15);color:#F0DBFF}
+
+/* ── BACK BTN ──────────────────────────────────── */
+#backBtn{
+  position:fixed;top:24px;left:24px;z-index:10;
+  padding:8px 18px;border-radius:999px;text-decoration:none;
+  background:rgba(26,11,40,.7);backdrop-filter:blur(12px);
+  border:1px solid rgba(196,168,212,.25);color:rgba(196,168,212,.65);
+  font-size:12px;font-weight:500;letter-spacing:.05em;transition:all .25s ease;
+}
+#backBtn:hover{color:var(--lavender);border-color:rgba(196,168,212,.5)}
+
+/* ── LOADING ───────────────────────────────────── */
+#loader{
+  position:fixed;inset:0;z-index:300;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
+  background:#0D0008;
+}
+.loader-ring{
+  width:48px;height:48px;border-radius:50%;
+  border:2px solid rgba(196,168,212,.15);border-top-color:var(--lavender);
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader-text{font-size:13px;color:rgba(196,168,212,.4);letter-spacing:.15em}
+
+@media(max-width:640px){
+  .modal{grid-template-columns:1fr}
+  .modal-img-wrap{display:none}
+  .entry-title{font-size:clamp(34px,10vw,54px)}
+}
+</style>
+</head>
+<body>
+
+<!-- Loading -->
+<div id="loader">
+  <div class="loader-ring"></div>
+  <p class="loader-text">Preparing the sanctuary…</p>
+</div>
+
+<!-- Entry screen -->
+<div id="entry" style="display:none">
+  <div class="entry-inner">
+    <p class="entry-eyebrow">Spellbound Spa &amp; Wellness</p>
+    <h1 class="entry-title">The <em>Sanctuary</em><br>awaits you</h1>
+    <p class="entry-sub">Walk through a candlelit Victorian ritual room. Discover five ancient treatments. Begin your restoration.</p>
+    <div class="controls-grid">
+      <div class="ctrl"><kbd>W A S D</kbd><span>Move</span></div>
+      <div class="ctrl"><kbd>Mouse</kbd><span>Look</span></div>
+      <div class="ctrl"><kbd>Click</kbd><span>Interact</span></div>
+      <div class="ctrl"><kbd>ESC</kbd><span>Pause</span></div>
+    </div>
+    <button id="enterBtn">Enter the sanctuary</button>
+    <a href="index.html" class="back-link">← Return to Spellbound</a>
+  </div>
+</div>
+
+<!-- 3D App -->
+<div id="app">
+  <canvas id="canvas"></canvas>
+  <a href="index.html" id="backBtn">← Spellbound</a>
+  <div class="crosshair" id="crosshair"><div class="crosshair-ring"></div><div class="crosshair-dot"></div></div>
+  <div id="therapyLabel"></div>
+  <div id="therapyHint">Click to enter</div>
+  <div id="hud">W A S D — Move &nbsp;·&nbsp; Mouse — Look &nbsp;·&nbsp; Click on glow — Interact</div>
+  <div id="compass"><div id="compassNeedle"></div></div>
+</div>
+
+<!-- Pause -->
+<div id="pause" style="display:none">
+  <div class="pause-inner">
+    <h2>Paused</h2>
+    <button id="resumeBtn">Resume</button>
+    <a href="index.html">Exit Sanctuary</a>
+  </div>
+</div>
+
+<!-- Therapy Modal -->
+<div id="modalOverlay">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-img-wrap">
+      <img class="modal-img" id="modalImg" src="" alt="">
+      <div class="modal-img-overlay"></div>
+    </div>
+    <div class="modal-body">
+      <p class="modal-eyebrow" id="modalEyebrow"></p>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-meta">
+        <span class="modal-duration" id="modalDuration"></span>
+        <span class="modal-price" id="modalPrice"></span>
+      </div>
+      <a href="index.html#booking" class="modal-btn">Reserve this ritual</a>
+    </div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.157.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.157.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three'
+import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js'
+
+/* ════════════════════════════════════════════════════
+   THERAPY DATA
+════════════════════════════════════════════════════ */
+const THERAPIES = [
+  {
+    id:'massage', name:'Moonstone Massage', eyebrow:'Deep Restoration',
+    desc:'Warm moonstone crystals and lunar-charged oils trace ancient meridian pathways across the body. This ceremony dissolves what muscles have held for years, restoring a softness you may have forgotten.',
+    duration:'90 min', price:'£185', image:'images/therapy-massage.png',
+    pos: new THREE.Vector3(-3.8, 0, 1.5), color:0xC4A8D4, lightColor:0xC8A8E0
+  },
+  {
+    id:'bath', name:'Rose Petal Ritual Bath', eyebrow:'Floral Immersion',
+    desc:'A marble clawfoot bath drawn with fresh rose petals, rare botanical oils, and water charged beneath the full moon. One hour of absolute floral immersion, attended in silence.',
+    duration:'60 min', price:'£120', image:'images/therapy-bath.png',
+    pos: new THREE.Vector3(3.8, 0, 1.5), color:0xD4A0A8, lightColor:0xE0A0B0
+  },
+  {
+    id:'hottub', name:'Crystal Hot Spring', eyebrow:'Thermal Hydrotherapy',
+    desc:'A circular thermal pool lined with amethyst and selenite crystals. The mineral-rich waters draw tension from bone and sinew with slow, patient heat. You will emerge changed.',
+    duration:'75 min', price:'£155', image:'images/therapy-hottub.png',
+    pos: new THREE.Vector3(0, 0, -4.8), color:0xA8C4B8, lightColor:0x80C0B8
+  },
+  {
+    id:'aroma', name:'Botanical Aromatherapy', eyebrow:'Sensory Ritual',
+    desc:'Wild-harvested botanical vapors guide your senses into a state of profound calm. Each blend is hand-composed for your particular state of being — never the same combination twice.',
+    duration:'45 min', price:'£85', image:'images/therapy-aroma.png',
+    pos: new THREE.Vector3(-4.5, 0, -4.2), color:0xE8D4A0, lightColor:0xE8C080
+  },
+  {
+    id:'sound', name:'Crystal Sound Healing', eyebrow:'Resonance Therapy',
+    desc:'Quartz singing bowls, tuned to your body\'s natural frequency, fill the chamber with healing vibration. The sound moves through tissue and bone. Cellular harmony is restored in stillness.',
+    duration:'60 min', price:'£135', image:'images/therapy-sound.png',
+    pos: new THREE.Vector3(4.5, 0, -4.2), color:0xE8E4F0, lightColor:0xC0C0E8
+  }
+]
+
+/* ════════════════════════════════════════════════════
+   SCENE SETUP
+════════════════════════════════════════════════════ */
+const W = window.innerWidth, H = window.innerHeight
+const scene = new THREE.Scene()
+scene.fog = new THREE.FogExp2(0x0D0008, 0.055)
+scene.background = new THREE.Color(0x0D0008)
+
+const camera = new THREE.PerspectiveCamera(72, W/H, 0.1, 60)
+camera.position.set(0, 1.72, 5.5)
+
+const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('canvas'), antialias:false, powerPreference:'high-performance'})
+renderer.setSize(W, H)
+renderer.setPixelRatio(1)                  // never upscale — biggest single win
+renderer.shadowMap.enabled = false         // no shadows = massive GPU saving
+renderer.toneMapping = THREE.ReinhardToneMapping
+renderer.toneMappingExposure = 1.8
+
+const loader = new THREE.TextureLoader()
+const controls = new PointerLockControls(camera, renderer.domElement)
+scene.add(controls.getObject())
+
+/* ════════════════════════════════════════════════════
+   LOAD TEXTURES
+════════════════════════════════════════════════════ */
+function loadTex(path, repeat=1) {
+  const t = loader.load(path)
+  t.wrapS = t.wrapT = THREE.RepeatWrapping
+  t.repeat.set(repeat, repeat)
+  t.colorSpace = THREE.SRGBColorSpace
+  return t
+}
+
+const floorTex   = loadTex('images/texture-floor.png', 4)
+const wallTex    = loadTex('images/texture-wall.png', 3)
+const ceilTex    = loadTex('images/texture-ceiling.png', 2)
+
+/* ════════════════════════════════════════════════════
+   ROOM GEOMETRY
+════════════════════════════════════════════════════ */
+const ROOM = {W:14, H:4.8, D:14}
+
+// Floor
+const floorMat = new THREE.MeshStandardMaterial({map:floorTex, roughness:.35, metalness:.15})
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.W, ROOM.D), floorMat)
+floor.rotation.x = -Math.PI/2
+floor
+scene.add(floor)
+
+// Ceiling
+const ceilMat = new THREE.MeshStandardMaterial({map:ceilTex, roughness:.9, metalness:.05, side:THREE.FrontSide})
+const ceil = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.W, ROOM.D), ceilMat)
+ceil.rotation.x = Math.PI/2
+ceil.position.y = ROOM.H
+ceil
+scene.add(ceil)
+
+// Walls
+function makeWall(w, h, pos, rotY, tex) {
+  const t = tex.clone()
+  t.wrapS = t.wrapT = THREE.RepeatWrapping
+  const aspect = w / h
+  t.repeat.set(aspect * 1.5, 1.5)
+  t.needsUpdate = true
+  const mat = new THREE.MeshStandardMaterial({map:t, roughness:.85, metalness:.05, side:THREE.FrontSide})
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat)
+  mesh.position.copy(pos)
+  mesh.rotation.y = rotY
+  mesh
+  scene.add(mesh)
+}
+
+const hy = ROOM.H/2
+makeWall(ROOM.W, ROOM.H, new THREE.Vector3(0, hy, -ROOM.D/2), 0, wallTex)          // back
+makeWall(ROOM.W, ROOM.H, new THREE.Vector3(0, hy,  ROOM.D/2), Math.PI, wallTex)    // front
+makeWall(ROOM.D, ROOM.H, new THREE.Vector3(-ROOM.W/2, hy, 0), Math.PI/2, wallTex)  // left
+makeWall(ROOM.D, ROOM.H, new THREE.Vector3( ROOM.W/2, hy, 0), -Math.PI/2, wallTex) // right
+
+// Skirting boards
+function skirtingBoard(len, pos, rotY) {
+  const mat = new THREE.MeshStandardMaterial({color:0x1A0B28, roughness:.8})
+  const m = new THREE.Mesh(new THREE.BoxGeometry(len, 0.18, 0.04), mat)
+  m.position.copy(pos); m.rotation.y = rotY; scene.add(m)
+}
+skirtingBoard(ROOM.W, new THREE.Vector3(0,.09,-ROOM.D/2+.02), 0)
+skirtingBoard(ROOM.W, new THREE.Vector3(0,.09, ROOM.D/2-.02), Math.PI)
+skirtingBoard(ROOM.D, new THREE.Vector3(-ROOM.W/2+.02,.09,0), Math.PI/2)
+skirtingBoard(ROOM.D, new THREE.Vector3( ROOM.W/2-.02,.09,0), -Math.PI/2)
+
+// Ornate carpet
+const carpetMat = new THREE.MeshStandardMaterial({color:0x3D1A5A, roughness:.95, metalness:.02})
+const carpet = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), carpetMat)
+carpet.rotation.x = -Math.PI/2; carpet.position.y = 0.004; carpet
+scene.add(carpet)
+
+// Carpet border
+const borderMat = new THREE.MeshStandardMaterial({color:0xC4A8D4, roughness:.9, metalness:.05})
+;[[-3,0],[ 3,0],[0,-3],[0, 3]].forEach(([x,z]) => {
+  const isVert = x === 0
+  const b = new THREE.Mesh(new THREE.PlaneGeometry(isVert?6:.12, isVert?.12:6), borderMat)
+  b.rotation.x = -Math.PI/2; b.position.set(x, 0.005, z); scene.add(b)
+})
+
+/* ════════════════════════════════════════════════════
+   LIGHTING  (no shadows — all baked via ambient+hemi)
+════════════════════════════════════════════════════ */
+scene.add(new THREE.AmbientLight(0x3A2040, 3.5))
+scene.add(new THREE.HemisphereLight(0x6A4870, 0x1A0B28, 1.8))
+
+// Single no-shadow directional (moonlight)
+const moon = new THREE.DirectionalLight(0xB0A0E0, 1.0)
+moon.position.set(0, 4, -7)
+scene.add(moon)
+
+// 4 corner candelabra lights — NO shadows
+const candlePositions = [[-5,2,-5],[ 5,2,-5],[-5,2, 5],[ 5,2, 5]]
+const candleLights = []
+candlePositions.forEach(([x,y,z]) => {
+  const pl = new THREE.PointLight(0xF0A030, 4.0, 16, 1.6)
+  pl.position.set(x, y, z)
+  scene.add(pl); candleLights.push(pl)
+})
+
+// Central chandelier — no shadow
+const chandLight = new THREE.PointLight(0xE8C090, 4.5, 22, 1.5)
+chandLight.position.set(0, 4.0, 0)
+scene.add(chandLight)
+
+// 5 therapy accent lights — one per zone, no shadow
+THERAPIES.forEach(t => {
+  const pl = new THREE.PointLight(t.lightColor, 2.0, 6, 1.8)
+  pl.position.set(t.pos.x, 1.6, t.pos.z)
+  scene.add(pl)
+})
+
+/* ── WALL SCONCE LAMPS ─────────────────────────── */
+const sconcePositions = [
+  // Back wall
+  { pos:[-3.5, 2.4, -6.88], dir: 0 },
+  { pos:[ 3.5, 2.4, -6.88], dir: 0 },
+  // Front wall
+  { pos:[-3.5, 2.4,  6.88], dir: Math.PI },
+  { pos:[ 3.5, 2.4,  6.88], dir: Math.PI },
+  // Left wall
+  { pos:[-6.88, 2.4, -2.5], dir:  Math.PI/2 },
+  { pos:[-6.88, 2.4,  2.5], dir:  Math.PI/2 },
+  // Right wall
+  { pos:[ 6.88, 2.4, -2.5], dir: -Math.PI/2 },
+  { pos:[ 6.88, 2.4,  2.5], dir: -Math.PI/2 },
+]
+
+sconcePositions.forEach(({ pos, dir }) => {
+  const g = new THREE.Group()
+
+  // Backplate
+  const bpMat = new THREE.MeshStandardMaterial({ color:0x2A1A3A, roughness:.6, metalness:.8 })
+  g.add(makeMesh(new THREE.BoxGeometry(.22, .35, .04), bpMat, 0, 0, 0))
+
+  // Arm
+  const armMat = new THREE.MeshStandardMaterial({ color:0x5A3A10, roughness:.3, metalness:.9 })
+  g.add(makeMesh(new THREE.CylinderGeometry(.02,.02,.28,8), armMat, 0,-.08,.13))
+
+  // Cup/holder
+  g.add(makeMesh(new THREE.CylinderGeometry(.06,.04,.1,12), armMat, 0,-.24,.26))
+
+  // Candle
+  const candleBodyMat = new THREE.MeshStandardMaterial({ color:0xF0E8D8, roughness:.9 })
+  g.add(makeMesh(new THREE.CylinderGeometry(.04,.04,.18,8), candleBodyMat, 0,-.13,.26))
+
+  // Flame
+  const flameMat = new THREE.MeshStandardMaterial({ color:0xFFEE77, emissive:0xFFAA00, emissiveIntensity:5, roughness:0 })
+  g.add(makeMesh(new THREE.SphereGeometry(.025,8,8), flameMat, 0,-.025,.26))
+
+  // Glass shade (cone shape)
+  const shadeMat = new THREE.MeshStandardMaterial({ color:0xE8D0A0, roughness:.1, metalness:.05, transparent:true, opacity:.35, side:THREE.DoubleSide, emissive:0xE8A040, emissiveIntensity:.4 })
+  g.add(makeMesh(new THREE.CylinderGeometry(.11,.06,.22,12,1,true), shadeMat, 0,-.05,.26))
+
+  g.position.set(...pos)
+  g.rotation.y = dir
+  scene.add(g)
+
+  // Shared sconce light — only 4 actual lights (one per wall pair, not per sconce)
+})
+
+// 4 wall fill lights (shared, one per wall) — no per-sconce lights
+const sconceLights = []
+;[
+  [0, 2.4, -6.2],   // back wall
+  [0, 2.4,  6.2],   // front wall
+  [-6.2, 2.4, 0],   // left wall
+  [ 6.2, 2.4, 0],   // right wall
+].forEach(([x,y,z]) => {
+  const pl = new THREE.PointLight(0xF0A830, 3.2, 12, 1.8)
+  pl.position.set(x,y,z)
+  scene.add(pl); sconceLights.push(pl)
+})
+
+/* ════════════════════════════════════════════════════
+   PROPS — CANDELABRAS
+════════════════════════════════════════════════════ */
+/* ════════════════════════════════════════════════════
+   SHARED PBR MATERIALS
+════════════════════════════════════════════════════ */
+function makeMesh(geo, mat, x, y, z) {
+  const m = new THREE.Mesh(geo, mat)
+  m.position.set(x, y, z)
+  return m
+}
+
+// Gold/brass — fully metallic
+const MAT_GOLD = new THREE.MeshStandardMaterial({ color:0xC89830, metalness:1.0, roughness:0.18 })
+const MAT_DARK_IRON = new THREE.MeshStandardMaterial({ color:0x1C1018, metalness:0.9, roughness:0.45 })
+
+// Porcelain / white marble — clearcoated
+const MAT_PORCELAIN = new THREE.MeshPhysicalMaterial({
+  color:0xF0ECF8, roughness:0.06, metalness:0,
+  clearcoat:1.0, clearcoatRoughness:0.08
+})
+
+// Dark polished marble
+const MAT_DARK_MARBLE = new THREE.MeshPhysicalMaterial({
+  color:0x251535, roughness:0.12, metalness:0.05,
+  clearcoat:0.9, clearcoatRoughness:0.05
+})
+
+// Rose water — transmission for realism
+const MAT_ROSE_WATER = new THREE.MeshPhysicalMaterial({
+  color:0xE8B0B8, roughness:0, metalness:0,
+  transmission:0.88, thickness:0.35, ior:1.33,
+  transparent:true, opacity:0.96,
+  emissive:0x300010, emissiveIntensity:0.08
+})
+
+// Crystal pool water — blue-green
+const MAT_HOT_WATER = new THREE.MeshPhysicalMaterial({
+  color:0x80C8D8, roughness:0, metalness:0,
+  transmission:0.82, thickness:0.5, ior:1.33,
+  transparent:true, opacity:0.96,
+  emissive:0x103040, emissiveIntensity:0.2
+})
+
+// Amethyst crystal — transmission + purple
+const MAT_CRYSTAL = new THREE.MeshPhysicalMaterial({
+  color:0x9060C0, roughness:0.02, metalness:0,
+  transmission:0.75, thickness:0.6, ior:1.65,
+  emissive:0x401080, emissiveIntensity:0.35
+})
+
+// Velvet — sheen for fabric micro-fibers
+const MAT_VELVET = new THREE.MeshPhysicalMaterial({
+  color:0x4A1F70, roughness:0.92, metalness:0,
+  sheen:0.9, sheenColor:new THREE.Color(0xA070D0), sheenRoughness:0.4
+})
+
+// Wax candle body
+const MAT_WAX = new THREE.MeshStandardMaterial({ color:0xF5EDE0, roughness:0.88, metalness:0 })
+
+// Glass diffuser — clear transmission
+const MAT_GLASS = new THREE.MeshPhysicalMaterial({
+  color:0xD8EEF8, roughness:0.0, metalness:0,
+  transmission:0.92, thickness:0.25, ior:1.52,
+  transparent:true, emissive:0x306080, emissiveIntensity:0.25
+})
+
+// Singing bowl brass
+const MAT_BRASS = new THREE.MeshStandardMaterial({ color:0xC8A030, metalness:1.0, roughness:0.12 })
+const MAT_BRASS_INNER = new THREE.MeshStandardMaterial({
+  color:0xE8D060, metalness:0.9, roughness:0.05,
+  emissive:0xA06010, emissiveIntensity:0.5
+})
+
+// Herb / botanical green
+const MAT_HERB = new THREE.MeshStandardMaterial({ color:0x3A6030, roughness:0.95, metalness:0 })
+
+/* ════════════════════════════════════════════════════
+   CANDELABRAS
+════════════════════════════════════════════════════ */
+function makeCandelabra(x, z) {
+  const g = new THREE.Group()
+
+  // Wide stepped base — 3 discs stacked
+  g.add(makeMesh(new THREE.CylinderGeometry(.28,.32,.04,32), MAT_GOLD, 0,.02,0))
+  g.add(makeMesh(new THREE.CylinderGeometry(.20,.28,.03,32), MAT_GOLD, 0,.06,0))
+  g.add(makeMesh(new THREE.CylinderGeometry(.08,.20,.05,32), MAT_GOLD, 0,.10,0))
+
+  // Tapered stem with mid-knop
+  g.add(makeMesh(new THREE.CylinderGeometry(.03,.06,.7,20), MAT_DARK_IRON, 0,.45,0))
+  g.add(makeMesh(new THREE.SphereGeometry(.07,20,16),        MAT_GOLD,      0,.82,0)) // knop
+  g.add(makeMesh(new THREE.CylinderGeometry(.025,.03,.65,20), MAT_DARK_IRON, 0,1.15,0))
+
+  // Crown ring
+  g.add(makeMesh(new THREE.TorusGeometry(.18,.018,10,32), MAT_GOLD, 0,1.5,0))
+
+  // 3 arms
+  ;[-1,0,1].forEach((side,i) => {
+    const arm = new THREE.Group()
+    // Curved arm — approximate with tapered cylinder
+    const armGeo = new THREE.CylinderGeometry(.014,.022,.42,12)
+    const armMesh = new THREE.Mesh(armGeo, MAT_GOLD)
+    armMesh.position.set(0,.21,0)
+    arm.add(armMesh)
+    // Bobeche (drip cup)
+    arm.add(makeMesh(new THREE.CylinderGeometry(.065,.045,.04,20), MAT_GOLD, 0,.43,0))
+    arm.add(makeMesh(new THREE.TorusGeometry(.055,.008,8,20),      MAT_GOLD, 0,.46,0))
+    // Candle
+    arm.add(makeMesh(new THREE.CylinderGeometry(.030,.034,.26,16), MAT_WAX, 0,.57,0))
+    // Flame — elongated sphere
+    const flameGeo = new THREE.SphereGeometry(.022,12,10)
+    flameGeo.scale(1,1.8,1)
+    arm.add(makeMesh(flameGeo, new THREE.MeshStandardMaterial({
+      color:0xFFEE88, emissive:0xFFAA00, emissiveIntensity:6, roughness:0
+    }), 0,.73,0))
+
+    if (side === 0) {
+      arm.position.set(0, 1.5, 0)
+    } else {
+      arm.rotation.z = side * 0.42
+      arm.position.set(side * .28, 1.5, 0)
+    }
+    g.add(arm)
+  })
+
+  g.position.set(x, 0, z)
+  scene.add(g)
+}
+candlePositions.forEach(([x,,z]) => makeCandelabra(x-.5*Math.sign(x), z-.5*Math.sign(z)||z))
+
+/* ════════════════════════════════════════════════════
+   CHANDELIER
+════════════════════════════════════════════════════ */
+function makeChandelier() {
+  const g = new THREE.Group()
+
+  // Ceiling rose
+  g.add(makeMesh(new THREE.CylinderGeometry(.38,.42,.06,32), MAT_GOLD, 0,.04,0))
+  g.add(makeMesh(new THREE.CylinderGeometry(.12,.38,.04,32), MAT_GOLD, 0,0,0))
+
+  // Drop rod
+  g.add(makeMesh(new THREE.CylinderGeometry(.02,.02,.35,10), MAT_DARK_IRON, 0,-.2,0))
+
+  // Main body — layered rings
+  g.add(makeMesh(new THREE.CylinderGeometry(.42,.38,.08,32), MAT_GOLD, 0,-.42,0))
+  g.add(makeMesh(new THREE.TorusGeometry(.40,.022,10,40),    MAT_GOLD, 0,-.46,0))
+  g.add(makeMesh(new THREE.TorusGeometry(.32,.016,10,36),    MAT_GOLD, 0,-.56,0))
+
+  // Crystal pendants — 16 hanging prisms
+  const crystalDropMat = new THREE.MeshPhysicalMaterial({
+    color:0xF0EEFF, roughness:0, metalness:0,
+    transmission:0.95, thickness:0.1, ior:1.7,
+    emissive:0xC4A8D4, emissiveIntensity:0.4
+  })
+  for (let i = 0; i < 16; i++) {
+    const angle = (i/16) * Math.PI*2
+    const tier  = i % 3
+    const r     = 0.28 + tier * 0.08
+    const drop  = 0.10 + tier * 0.14
+    const h     = tier * .08 + .04
+    const cGeo  = new THREE.CylinderGeometry(.009,.022, h+.08, 6)
+    const c     = makeMesh(cGeo, crystalDropMat, Math.cos(angle)*r, -.62-drop, Math.sin(angle)*r)
+    g.add(c)
+    // Fine chain link
+    const chain = makeMesh(new THREE.CylinderGeometry(.003,.003,.12,5), MAT_GOLD,
+      Math.cos(angle)*r, -.52-drop*.5, Math.sin(angle)*r)
+    g.add(chain)
+  }
+
+  // Central pendant — large faceted drop
+  g.add(makeMesh(new THREE.OctahedronGeometry(.09,0), crystalDropMat, 0,-.82,0))
+
+  g.position.set(0, ROOM.H-.02, 0)
+  scene.add(g)
+}
+makeChandelier()
+
+/* ════════════════════════════════════════════════════
+   THERAPY OBJECTS — smooth PBR
+════════════════════════════════════════════════════ */
+
+// ── 1. Moonstone Massage Table ──────────────────
+function makeMassageTable(x, z) {
+  const g = new THREE.Group()
+
+  // Chrome leg frame — 4 legs + 2 side rails
+  const legMat = new THREE.MeshStandardMaterial({ color:0xC0C0C8, metalness:1.0, roughness:0.12 })
+  ;[[-0.82,-0.33],[0.82,-0.33],[-0.82,0.33],[0.82,0.33]].forEach(([lx,lz]) => {
+    // Tapered leg
+    g.add(makeMesh(new THREE.CylinderGeometry(.018,.025,.72,16), legMat, lx,.36,lz))
+    // Foot pad
+    g.add(makeMesh(new THREE.CylinderGeometry(.04,.05,.025,16), legMat, lx,.012,lz))
+  })
+  // Side rails
+  ;[-0.33,0.33].forEach(rz =>
+    g.add(makeMesh(new THREE.CylinderGeometry(.012,.012,1.65,10), legMat, 0,.68,rz))
+  )
+
+  // Table body — dark lacquered wood
+  const woodMat = new THREE.MeshPhysicalMaterial({
+    color:0x1E0E2A, roughness:0.25, metalness:0,
+    clearcoat:0.7, clearcoatRoughness:0.12
+  })
+  g.add(makeMesh(new THREE.BoxGeometry(1.88,.58,.80), woodMat, 0,.40,0))
+
+  // Velvet cushion — sheen
+  g.add(makeMesh(new THREE.BoxGeometry(1.84,.08,.76), MAT_VELVET, 0,.72,0))
+
+  // Headrest bolster — capsule-like (sphere + cylinder)
+  const bolsterMat = new THREE.MeshPhysicalMaterial({ color:0x6A2A9A, roughness:0.88, sheen:0.7, sheenColor:new THREE.Color(0xB080E0), sheenRoughness:0.45 })
+  g.add(makeMesh(new THREE.CylinderGeometry(.09,.09,.32,20), bolsterMat, -.76,.77,0))
+  g.add(makeMesh(new THREE.SphereGeometry(.09,20,16), bolsterMat, -.60,.77,0))
+  g.add(makeMesh(new THREE.SphereGeometry(.09,20,16), bolsterMat, -.92,.77,0))
+
+  // Moonstone crystals on cushion
+  const moonstoneMat = new THREE.MeshPhysicalMaterial({
+    color:0xD8D0F0, roughness:0.05, metalness:0,
+    transmission:0.5, thickness:0.1, ior:1.55,
+    emissive:0xC4A8D4, emissiveIntensity:0.5
+  })
+  ;[[.3,.77,-.2],[.0,.77,.1],[-.2,.77,-.1],[.5,.77,.15]].forEach(([sx,sy,sz]) =>
+    g.add(makeMesh(new THREE.SphereGeometry(.03+Math.random()*.015,12,10), moonstoneMat, sx,sy,sz))
+  )
+
+  // Rose petals (ellipse discs)
+  const petalMat = new THREE.MeshStandardMaterial({ color:0xE0A0B8, side:THREE.DoubleSide, roughness:0.9 })
+  for (let i=0; i<10; i++) {
+    const pg = new THREE.CircleGeometry(.042,8)
+    pg.scale(.7,1,1)
+    const p = new THREE.Mesh(pg, petalMat)
+    p.position.set((Math.random()-.5)*.9, .77, (Math.random()-.5)*.33)
+    p.rotation.x = -Math.PI/2 + (Math.random()-.5)*.5
+    p.rotation.z = Math.random()*Math.PI*2
+    g.add(p)
+  }
+
+  g.position.set(x, 0, z); scene.add(g)
+}
+
+// ── 2. Rose Petal Clawfoot Bath ─────────────────
+function makeBath(x, z) {
+  const g = new THREE.Group()
+
+  // Main tub body — oval cylinder (scale X) with clearcoat porcelain
+  const outerGeo = new THREE.CylinderGeometry(.50,.52,.70,40)
+  const outer = new THREE.Mesh(outerGeo, MAT_PORCELAIN)
+  outer.scale.set(1.55,1,1); outer.position.set(0,.35,0); g.add(outer)
+
+  // Rim lip
+  const rimGeo = new THREE.TorusGeometry(.50,.030,14,40)
+  const rim = new THREE.Mesh(rimGeo, MAT_PORCELAIN)
+  rim.scale.set(1.55,1,1); rim.position.set(0,.71,0); rim.rotation.x = Math.PI/2; g.add(rim)
+
+  // Interior dark shell
+  const innerGeo = new THREE.CylinderGeometry(.44,.45,.5,40)
+  const inner = new THREE.Mesh(innerGeo, new THREE.MeshPhysicalMaterial({ color:0x0D0008, roughness:0.08, clearcoat:0.5 }))
+  inner.scale.set(1.53,1,1); inner.position.set(0,.50,0); g.add(inner)
+
+  // Water surface — rose-pink transmission
+  const wGeo = new THREE.CylinderGeometry(.43,.43,.04,36)
+  const water = new THREE.Mesh(wGeo, MAT_ROSE_WATER)
+  water.scale.set(1.5,1,1); water.position.set(0,.72,0); g.add(water)
+
+  // 4 ornate claw feet — ball + talon
+  ;[[-0.62,-0.30],[0.62,-0.30],[-0.62,0.30],[0.62,0.30]].forEach(([fx,fz]) => {
+    g.add(makeMesh(new THREE.SphereGeometry(.065,16,14),     MAT_PORCELAIN, fx,.065,fz))
+    g.add(makeMesh(new THREE.CylinderGeometry(.018,.014,.12,10), MAT_DARK_IRON, fx,.13,fz))
+  })
+
+  // Faucet & tap handles
+  g.add(makeMesh(new THREE.CylinderGeometry(.018,.018,.22,12), MAT_GOLD, .05,.82,-.44))
+  ;[-.06,.16].forEach(hx => {
+    g.add(makeMesh(new THREE.CylinderGeometry(.03,.03,.06,12), MAT_GOLD, hx,.82,-.44))
+    const hGeo = new THREE.TorusGeometry(.04,.008,8,16)
+    const h = new THREE.Mesh(hGeo, MAT_GOLD)
+    h.position.set(hx,.82,-.44); h.rotation.x = Math.PI/2; g.add(h)
+  })
+
+  // Rose petals floating — varied orientations
+  const petalMat = new THREE.MeshStandardMaterial({ color:0xE8A8B0, side:THREE.DoubleSide, roughness:0.92, transparent:true, opacity:.88 })
+  for (let i=0; i<18; i++) {
+    const angle = Math.random()*Math.PI*2
+    const r = Math.random()*.38
+    const pg = new THREE.CircleGeometry(.048,8); pg.scale(.65,1,1)
+    const p = new THREE.Mesh(pg, petalMat)
+    p.position.set(Math.cos(angle)*r*.9, .74, Math.sin(angle)*r*.55)
+    p.rotation.x = -Math.PI/2 + (Math.random()-.5)*.4
+    p.rotation.z = Math.random()*Math.PI*2
+    g.add(p)
+  }
+
+  g.position.set(x, 0, z); scene.add(g)
+}
+
+// ── 3. Crystal Hot Spring Pool ──────────────────
+function makeHotTub(x, z) {
+  const g = new THREE.Group()
+
+  // Outer stone rim — beveled cylinder
+  g.add(makeMesh(new THREE.CylinderGeometry(1.68,1.72,.14,48), MAT_DARK_MARBLE, 0,.56,0)) // top rim
+  g.add(makeMesh(new THREE.CylinderGeometry(1.70,1.68,.52,48), MAT_DARK_MARBLE, 0,.26,0)) // body
+  g.add(makeMesh(new THREE.CylinderGeometry(1.72,1.74,.06,48), MAT_DARK_MARBLE, 0,.03,0)) // base
+
+  // Torus rim detail — gold band
+  g.add(makeMesh(new THREE.TorusGeometry(1.70,.018,10,48), MAT_GOLD, 0,.62,0))
+  g.add(makeMesh(new THREE.TorusGeometry(1.70,.010,8,48),  MAT_GOLD, 0,.02,0))
+
+  // Pool interior
+  g.add(makeMesh(new THREE.CylinderGeometry(1.45,1.45,.44,48),
+    new THREE.MeshPhysicalMaterial({ color:0x0A1018, roughness:0.3 }), 0,.28,0))
+
+  // Water — blue-teal transmission
+  g.add(makeMesh(new THREE.CylinderGeometry(1.44,1.44,.05,40), MAT_HOT_WATER, 0,.59,0))
+
+  // Amethyst crystal cluster — around rim
+  for (let i=0; i<24; i++) {
+    const angle = (i/24)*Math.PI*2
+    const r = 1.62 + (Math.random()-.5)*.08
+    const h = .10 + Math.random()*.38
+    const sides = 4 + Math.floor(Math.random()*3)
+    const cGeo = new THREE.CylinderGeometry(.012+Math.random()*.03, .04+Math.random()*.04, h, sides)
+    const c = makeMesh(cGeo, MAT_CRYSTAL, Math.cos(angle)*r, .56+h*.5, Math.sin(angle)*r)
+    c.rotation.z = (Math.random()-.5)*.35
+    c.rotation.y = Math.random()*Math.PI
+    g.add(c)
+  }
+
+  // Step into tub — 2 stone steps on one side
+  ;[.16,.08].forEach((yOff,i) => {
+    const sGeo = new THREE.BoxGeometry(.55,.09+i*.04,.38)
+    g.add(makeMesh(sGeo, MAT_DARK_MARBLE, 1.62-i*.18, .045+yOff, 0))
+  })
+
+  g.position.set(x, 0, z); scene.add(g)
+}
+
+// ── 4. Botanical Aromatherapy Station ──────────
+function makeAromatherapy(x, z) {
+  const g = new THREE.Group()
+
+  // Pedestal table — fluted column style
+  const tableMat = new THREE.MeshPhysicalMaterial({ color:0x1C0E28, roughness:0.2, clearcoat:0.8, clearcoatRoughness:0.08 })
+  g.add(makeMesh(new THREE.CylinderGeometry(.30,.34,.04,32), tableMat, 0,.02,0))  // base
+  g.add(makeMesh(new THREE.CylinderGeometry(.06,.08,.70,20), tableMat, 0,.38,0))  // stem
+  g.add(makeMesh(new THREE.CylinderGeometry(.34,.30,.05,32), tableMat, 0,.75,0))  // top
+  // Table surface — dark marble top
+  g.add(makeMesh(new THREE.CylinderGeometry(.32,.32,.025,32), MAT_DARK_MARBLE, 0,.78,0))
+
+  // Glass diffuser orbs — transmission glass
+  ;[[-0.18,0,-0.10,.085],[0.14,.14,.16,.10],[-0.06,.10,-.20,.075]].forEach(([dx,dy,dz,r]) => {
+    const orb = makeMesh(new THREE.SphereGeometry(r,24,20), MAT_GLASS, dx,.82+dy,dz)
+    g.add(orb)
+    // Stopper top
+    g.add(makeMesh(new THREE.CylinderGeometry(.018,.022,.04,10), MAT_GOLD, dx,.82+dy+r+.01,dz))
+  })
+
+  // Tall taper candles
+  const flameMat = new THREE.MeshStandardMaterial({ color:0xFFEE88, emissive:0xFFAA00, emissiveIntensity:5, roughness:0 })
+  ;[[.22,.20],[-.20,.26],[.28,-.18]].forEach(([cx,cz],i) => {
+    const h = .24 + i*.06
+    g.add(makeMesh(new THREE.CylinderGeometry(.026,.030, h,16), MAT_WAX, cx,.82+h*.5,cz))
+    // Wax drip detail
+    g.add(makeMesh(new THREE.SphereGeometry(.030,12,10), MAT_WAX, cx,.82+h-.01,cz))
+    // Flame
+    const fGeo = new THREE.SphereGeometry(.018,10,8); fGeo.scale(1,1.9,1)
+    g.add(makeMesh(fGeo, flameMat, cx,.82+h+.026,cz))
+    // Candle holder cup
+    g.add(makeMesh(new THREE.CylinderGeometry(.040,.032,.04,16), MAT_GOLD, cx,.80,cz))
+  })
+
+  // Dried herb bundles
+  ;[[-0.25,.79,.20],[.10,.79,-.25]].forEach(([hx,hy,hz]) => {
+    for (let j=0;j<5;j++) {
+      g.add(makeMesh(new THREE.CylinderGeometry(.005,.006,.16,6), MAT_HERB,
+        hx+(Math.random()-.5)*.05, hy, hz+(Math.random()-.5)*.05))
+    }
+  })
+
+  // Small botanicals (berries/buds)
+  for (let i=0;i<8;i++)
+    g.add(makeMesh(new THREE.SphereGeometry(.015,8,6), MAT_HERB, (Math.random()-.5)*.4,.795,(Math.random()-.5)*.4))
+
+  g.position.set(x, 0, z); scene.add(g)
+}
+
+// ── 5. Crystal Singing Bowls ────────────────────
+function makeSoundBowls(x, z) {
+  const g = new THREE.Group()
+
+  // Low meditation platform — dark wood
+  const platformMat = new THREE.MeshPhysicalMaterial({ color:0x1A0E22, roughness:0.35, metalness:0, clearcoat:0.5 })
+  g.add(makeMesh(new THREE.BoxGeometry(1.5,.05,1.1), platformMat, 0,.025,0))
+  // Legs
+  ;[[-0.64,-0.46],[0.64,-0.46],[-0.64,0.46],[0.64,0.46]].forEach(([lx,lz]) =>
+    g.add(makeMesh(new THREE.CylinderGeometry(.024,.028,.05,12), MAT_DARK_IRON, lx,0,lz))
+  )
+
+  // Woven mat
+  g.add(makeMesh(new THREE.BoxGeometry(1.38,.012,0.98),
+    new THREE.MeshStandardMaterial({ color:0x6A4820, roughness:.98 }), 0,.055,0))
+
+  // Singing bowls — lathe-like profiles using CylinderGeometry variants
+  const BOWLS = [
+    { bx:0,   bz:.12,  r:.120, h:.065 },  // large center
+    { bx:-.32,bz:.30,  r:.090, h:.050 },  // mid left
+    { bx: .35,bz:.28,  r:.080, h:.045 },  // mid right
+    { bx: .05,bz:-.28, r:.105, h:.058 },  // mid back
+    { bx:-.30,bz:-.22, r:.065, h:.038 },  // small back-left
+  ]
+  BOWLS.forEach(({ bx, bz, r, h }) => {
+    const by = .065
+    // Outer bowl wall
+    g.add(makeMesh(new THREE.CylinderGeometry(r, r*.88, h, 32, 1, true),  MAT_BRASS, bx, by+h*.5, bz))
+    // Base disc
+    g.add(makeMesh(new THREE.CylinderGeometry(r*.88, r*.88, .01, 32),     MAT_BRASS, bx, by, bz))
+    // Inner gleam — emissive gold disc
+    g.add(makeMesh(new THREE.CylinderGeometry(r*.8, r*.8, .008, 28), MAT_BRASS_INNER, bx, by+h-.002, bz))
+    // Rim torus
+    g.add(makeMesh(new THREE.TorusGeometry(r, .009, 8, 32), MAT_BRASS, bx, by+h, bz))
+  })
+
+  // Striker mallet — wood handle + suede tip
+  g.add(makeMesh(new THREE.CylinderGeometry(.012,.014,.40,14),
+    new THREE.MeshStandardMaterial({ color:0x5A3518, roughness:0.82 }), .56,.09,.18))
+  g.add(makeMesh(new THREE.SphereGeometry(.038,14,12),
+    new THREE.MeshStandardMaterial({ color:0x7A5840, roughness:0.9 }), .56,.31,.18))
+
+  // Decorative crystals beside bowls
+  ;[[-.55,.07,-.15],[.50,.07,-.20]].forEach(([cx,cy,cz]) => {
+    g.add(makeMesh(new THREE.OctahedronGeometry(.055,0), MAT_CRYSTAL, cx,cy,cz))
+  })
+
+  g.position.set(x, 0, z); scene.add(g)
+}
+
+makeMassageTable(-3.8, 1.5)
+makeBath(3.8, 1.5)
+makeHotTub(0, -4.8)
+makeAromatherapy(-4.5, -4.2)
+makeSoundBowls(4.5, -4.2)
+
+/* ════════════════════════════════════════════════════
+   HOTSPOT ORBS
+════════════════════════════════════════════════════ */
+const hotspotMeshes = []
+THERAPIES.forEach(t => {
+  const mat = new THREE.MeshStandardMaterial({
+    color:t.color, emissive:t.color, emissiveIntensity:1.2,
+    transparent:true, opacity:.85, roughness:0
+  })
+  const orb = new THREE.Mesh(new THREE.SphereGeometry(.14,16,16), mat)
+  orb.position.set(t.pos.x, 1.35, t.pos.z)
+  orb.userData.therapy = t
+  // Outer glow ring
+  const ringMat = new THREE.MeshBasicMaterial({color:t.color, transparent:true, opacity:.25, side:THREE.FrontSide})
+  const ring = new THREE.Mesh(new THREE.RingGeometry(.22,.32,32), ringMat)
+  ring.rotation.x = -Math.PI/2; ring.position.set(t.pos.x, .02, t.pos.z)
+  scene.add(ring); orb.userData.ring = ring
+  scene.add(orb); hotspotMeshes.push(orb)
+})
+
+/* ════════════════════════════════════════════════════
+   SMOKE & MIST — single unified system, GPU-friendly
+════════════════════════════════════════════════════ */
+const TOTAL_PARTICLES = 220
+const smokePos    = new Float32Array(TOTAL_PARTICLES * 3)
+const smokeSpd    = new Float32Array(TOTAL_PARTICLES)
+const smokeOffset = new Float32Array(TOTAL_PARTICLES)  // phase offset for drift
+for (let i = 0; i < TOTAL_PARTICLES; i++) {
+  smokePos[i*3]   = (Math.random()-.5) * 13
+  smokePos[i*3+1] = Math.random() * 3.8
+  smokePos[i*3+2] = (Math.random()-.5) * 13
+  smokeSpd[i]     = .0008 + Math.random() * .0025
+  smokeOffset[i]  = Math.random() * Math.PI * 2
+}
+const smokeGeo = new THREE.BufferGeometry()
+smokeGeo.setAttribute('position', new THREE.BufferAttribute(smokePos, 3))
+const smokeMat = new THREE.PointsMaterial({ color:0x8060A0, size:.22, transparent:true, opacity:.2, sizeAttenuation:true, depthWrite:false })
+const smokeSystem = new THREE.Points(smokeGeo, smokeMat)
+scene.add(smokeSystem)
+
+/* ── STEAM over hot tub — small dedicated pool ── */
+const steamCount = 60
+const steamPos   = new Float32Array(steamCount * 3)
+const steamSpds  = new Float32Array(steamCount)
+for (let i = 0; i < steamCount; i++) {
+  const angle = Math.random() * Math.PI * 2, r = Math.random() * 1.3
+  steamPos[i*3]   = Math.cos(angle) * r
+  steamPos[i*3+1] = .65 + Math.random() * .8
+  steamPos[i*3+2] = Math.sin(angle) * r - 4.8
+  steamSpds[i]    = .006 + Math.random() * .008
+}
+const steamGeo = new THREE.BufferGeometry()
+steamGeo.setAttribute('position', new THREE.BufferAttribute(steamPos, 3))
+const steamMat = new THREE.PointsMaterial({ color:0xA8C8D8, size:.16, transparent:true, opacity:.3, sizeAttenuation:true, depthWrite:false })
+const steam = new THREE.Points(steamGeo, steamMat)
+scene.add(steam)
+
+/* ════════════════════════════════════════════════════
+   CONTROLS & INPUT
+════════════════════════════════════════════════════ */
+const keys = {}
+document.addEventListener('keydown', e => {
+  keys[e.code] = true
+  if (e.code === 'Escape') showPause()
+})
+document.addEventListener('keyup', e => keys[e.code] = false)
+
+function showPause() {
+  if (controls.isLocked) controls.unlock()
+  document.getElementById('pause').style.display = 'flex'
+}
+function hidePause() {
+  document.getElementById('pause').style.display = 'none'
+  controls.lock()
+}
+
+document.getElementById('resumeBtn').addEventListener('click', hidePause)
+
+controls.addEventListener('unlock', () => {
+  if (!modalOpen) showPause()
+})
+
+/* ════════════════════════════════════════════════════
+   INTERACTION
+════════════════════════════════════════════════════ */
+const raycaster = new THREE.Raycaster()
+const CENTER = new THREE.Vector2(0, 0)
+const crosshairEl  = document.getElementById('crosshair')
+const labelEl      = document.getElementById('therapyLabel')
+const hintEl       = document.getElementById('therapyHint')
+let activeTherapy  = null
+let modalOpen      = false
+
+let hudFaded = false
+setTimeout(() => { document.getElementById('hud').classList.add('fade'); hudFaded=true }, 6000)
+
+function checkHotspot() {
+  if (!controls.isLocked) return
+  raycaster.setFromCamera(CENTER, camera)
+  const hits = raycaster.intersectObjects(hotspotMeshes)
+  if (hits.length && hits[0].distance < 5) {
+    const t = hits[0].object.userData.therapy
+    activeTherapy = t
+    labelEl.textContent = t.name
+    labelEl.classList.add('visible')
+    hintEl.classList.add('visible')
+    crosshairEl.classList.add('active')
+    hits[0].object.material.emissiveIntensity = 2.5
+  } else {
+    activeTherapy = null
+    labelEl.classList.remove('visible')
+    hintEl.classList.remove('visible')
+    crosshairEl.classList.remove('active')
+    hotspotMeshes.forEach(m => m.material.emissiveIntensity = 1.2)
+  }
+}
+
+renderer.domElement.addEventListener('click', () => {
+  if (!controls.isLocked) return
+  if (activeTherapy) openModal(activeTherapy)
+})
+
+function openModal(t) {
+  modalOpen = true
+  controls.unlock()
+  document.getElementById('pause').style.display = 'none'
+  document.getElementById('modalImg').src = t.image
+  document.getElementById('modalEyebrow').textContent = t.eyebrow
+  document.getElementById('modalTitle').textContent = t.name
+  document.getElementById('modalDesc').textContent = t.desc
+  document.getElementById('modalDuration').textContent = '⏱ ' + t.duration
+  document.getElementById('modalPrice').textContent = t.price
+  document.getElementById('modalOverlay').classList.add('open')
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open')
+  setTimeout(() => {
+    modalOpen = false
+    document.getElementById('pause').style.display = 'none'
+    controls.lock()
+  }, 300)
+}
+
+document.getElementById('modalClose').addEventListener('click', closeModal)
+document.getElementById('modalOverlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('modalOverlay')) closeModal()
+})
+document.addEventListener('keydown', e => { if (e.code === 'Escape' && modalOpen) closeModal() })
+
+/* ════════════════════════════════════════════════════
+   MOVEMENT
+════════════════════════════════════════════════════ */
+const moveDir = new THREE.Vector3()
+const moveVec = new THREE.Vector3()
+const SPEED = 0.055
+const BOUNDS = { xMin:-6, xMax:6, zMin:-6.3, zMax:6.3 }
+
+function updateMovement() {
+  if (!controls.isLocked) return
+  moveDir.set(0, 0, 0)
+  if (keys['KeyW'] || keys['ArrowUp'])    moveDir.z -= 1
+  if (keys['KeyS'] || keys['ArrowDown'])  moveDir.z += 1
+  if (keys['KeyA'] || keys['ArrowLeft'])  moveDir.x -= 1
+  if (keys['KeyD'] || keys['ArrowRight']) moveDir.x += 1
+  if (moveDir.length() === 0) return
+  moveDir.normalize()
+  const obj = controls.getObject()
+  moveVec.copy(moveDir).applyQuaternion(obj.quaternion)
+  moveVec.y = 0
+  obj.position.addScaledVector(moveVec, SPEED)
+  obj.position.x = Math.max(BOUNDS.xMin, Math.min(BOUNDS.xMax, obj.position.x))
+  obj.position.z = Math.max(BOUNDS.zMin, Math.min(BOUNDS.zMax, obj.position.z))
+  obj.position.y = 1.72
+}
+
+/* ════════════════════════════════════════════════════
+   ENTRY & APP FLOW
+════════════════════════════════════════════════════ */
+const manager = new THREE.LoadingManager()
+manager.onLoad = () => {
+  document.getElementById('loader').style.display = 'none'
+  document.getElementById('entry').style.display = 'flex'
+}
+// Trigger load check (textures use global loader, reuse manager)
+setTimeout(() => {
+  if (document.getElementById('loader').style.display !== 'none') {
+    document.getElementById('loader').style.display = 'none'
+    document.getElementById('entry').style.display = 'flex'
+  }
+}, 3500)
+
+document.getElementById('enterBtn').addEventListener('click', () => {
+  document.getElementById('entry').style.display = 'none'
+  document.getElementById('app').style.display = 'block'
+  controls.lock()
+})
+
+/* ════════════════════════════════════════════════════
+   COMPASS
+════════════════════════════════════════════════════ */
+function updateCompass() {
+  const euler = new THREE.Euler().setFromQuaternion(camera.quaternion, 'YXZ')
+  const deg = THREE.MathUtils.radToDeg(euler.y) * -1
+  document.getElementById('compassNeedle').style.transform = `rotate(${deg}deg)`
+}
+
+/* ════════════════════════════════════════════════════
+   ANIMATE
+════════════════════════════════════════════════════ */
+const clock = new THREE.Clock()
+
+function animate() {
+  requestAnimationFrame(animate)
+  const t = clock.getElapsedTime()
+
+  // Candle flicker — only update every other frame for perf
+  if (Math.round(t*60) % 2 === 0) {
+    candleLights.forEach((pl, i) => {
+      pl.intensity = 4.0 + Math.sin(t*3.7 + i*1.3)*.7
+    })
+    chandLight.intensity = 4.5 + Math.sin(t*2.1)*.5
+    sconceLights.forEach((pl, i) => {
+      pl.intensity = 3.2 + Math.sin(t*4.0 + i*.9)*.6
+    })
+  }
+
+  // Hotspot pulse
+  hotspotMeshes.forEach((m, i) => {
+    const pulse = .85 + Math.sin(t*2 + i*1.2)*.15
+    m.scale.setScalar(pulse)
+    m.userData.ring.material.opacity = .12 + Math.sin(t*1.8+i)*.1
+  })
+
+  // Unified smoke — single cheap loop
+  const smArr = smokeSystem.geometry.attributes.position.array
+  for (let i = 0; i < TOTAL_PARTICLES; i++) {
+    smArr[i*3+1] += smokeSpd[i]
+    // Gentle sideways drift using pre-baked offset (no trig per particle)
+    smArr[i*3]   += Math.sin(smokeOffset[i] + t * .3) * .0005
+    if (smArr[i*3+1] > 4.0) {
+      smArr[i*3+1] = 0
+      smArr[i*3]   = (Math.random()-.5) * 13
+      smArr[i*3+2] = (Math.random()-.5) * 13
+    }
+  }
+  smokeSystem.geometry.attributes.position.needsUpdate = true
+
+  // Steam over hot tub
+  const spArr = steam.geometry.attributes.position.array
+  for (let i = 0; i < steamCount; i++) {
+    spArr[i*3+1] += steamSpds[i]
+    if (spArr[i*3+1] > 3.5) {
+      const a = Math.random()*Math.PI*2, r = Math.random()*1.3
+      spArr[i*3] = Math.cos(a)*r; spArr[i*3+1] = .65; spArr[i*3+2] = Math.sin(a)*r - 4.8
+    }
+  }
+  steam.geometry.attributes.position.needsUpdate = true
+
+  updateMovement()
+  checkHotspot()
+  updateCompass()
+  renderer.render(scene, camera)
+}
+
+animate()
+
+/* ════════════════════════════════════════════════════
+   RESIZE
+════════════════════════════════════════════════════ */
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight
+  camera.updateProjectionMatrix()
+  renderer.setSize(window.innerWidth, window.innerHeight)
+})
+</script>
+</body>
+</html>

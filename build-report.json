@@ -1,0 +1,53 @@
+{
+  "pipeline": "/animated-website",
+  "generatedAt": "2026-04-23T12:00:00Z",
+  "briefSource": "brief.txt",
+  "mcp": {
+    "stitch": "fired",
+    "firecrawl": "skipped",
+    "magic": "skipped"
+  },
+  "skills": {
+    "brand": "fired",
+    "ui-ux-pro-max": "fired",
+    "design-system": "fired",
+    "design": "fired",
+    "ui-styling": "fired",
+    "nano-banana-2": "fell-back"
+  },
+  "images": {
+    "hero": "css-gradient",
+    "about": "css-gradient",
+    "treatments-deep-stillness": "css-gradient",
+    "treatments-botanical-awakening": "css-gradient",
+    "treatments-ethereal-breath": "css-gradient",
+    "signature-ritual": "css-gradient",
+    "staff-seraphina": "css-gradient",
+    "staff-isolde": "css-gradient",
+    "staff-celeste": "css-gradient",
+    "ingredients": "css-gradient",
+    "rooms-moon": "css-gradient",
+    "rooms-garden": "css-gradient",
+    "rooms-crystal": "css-gradient",
+    "shop-moonflower": "css-gradient",
+    "shop-rose-quartz": "css-gradient",
+    "shop-sage": "css-gradient",
+    "shop-amber": "css-gradient"
+  },
+  "stitch": {
+    "projectId": "17001609398942211361",
+    "screens": {
+      "hero": "dc053720337a4e71a474da6355d8b3d1",
+      "about-treatments": "2db7369500564ebfbf04fc87a9184558",
+      "testimonials": "4a1bda77cb4444a6a1cdbbef53cd9278",
+      "booking-footer": "e26485fade6e464fbcbbfa2b7f78fe6c",
+      "faq": "b6a5465691ad4252b329d2f7223f41d8"
+    }
+  },
+  "notes": {
+    "nano-banana-2": "infsh CLI installed at v1.8.8 but insufficient account balance; fell back to CSS gradient image placeholders. SVG explicitly prohibited by brief constraint.",
+    "firecrawl": "No reference URL provided in brief; skipped.",
+    "magic": "No 21st.dev component explicitly requested in brief; skipped.",
+    "design-brief-constraint": "Brief prohibits all SVG (icons, logos, illustrations, inline). Step 7 logo uses CSS text; section icons use Unicode characters. All images are CSS gradients."
+  }
+}

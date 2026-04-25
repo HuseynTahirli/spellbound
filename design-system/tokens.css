@@ -1,0 +1,275 @@
+/* ============================================================
+   SPELLBOUND SPA & WELLNESS — DESIGN TOKENS
+   Three-layer token architecture: Primitive → Semantic → Component
+   DO NOT use raw hex values outside this file.
+   ============================================================ */
+
+:root {
+
+  /* ── LAYER 1: PRIMITIVE ────────────────────────────────── */
+
+  /* Color primitives */
+  --primitive-lavender:     #C4A8D4;
+  --primitive-lavender-dark:#A888BF;
+  --primitive-lavender-light:#DDD0E8;
+  --primitive-rose:         #D4A0A8;
+  --primitive-rose-dark:    #BC8088;
+  --primitive-rose-light:   #E8C4C8;
+  --primitive-sage:         #A8C4B8;
+  --primitive-sage-dark:    #88A89C;
+  --primitive-sage-light:   #C8DDD4;
+  --primitive-silver:       #E8E4F0;
+  --primitive-silver-dark:  #C8C0D8;
+  --primitive-bg:           #FAF8FC;
+  --primitive-bg-deep:      #F0EBF7;
+  --primitive-text:         #2A1A3A;
+  --primitive-text-muted:   #5A4A6A;
+  --primitive-text-subtle:  #8A7A9A;
+  --primitive-white:        #FFFFFF;
+  --primitive-black:        #0D0008;
+  --primitive-overlay:      rgba(42, 26, 58, 0.45);
+  --primitive-glass:        rgba(250, 248, 252, 0.72);
+  --primitive-glass-border: rgba(232, 228, 240, 0.60);
+
+  /* Font primitives */
+  --primitive-font-display: 'Cormorant Garamond', Georgia, serif;
+  --primitive-font-body:    'DM Sans', system-ui, sans-serif;
+
+  /* Size primitives */
+  --primitive-size-4:    4px;
+  --primitive-size-8:    8px;
+  --primitive-size-12:   12px;
+  --primitive-size-16:   16px;
+  --primitive-size-20:   20px;
+  --primitive-size-24:   24px;
+  --primitive-size-32:   32px;
+  --primitive-size-40:   40px;
+  --primitive-size-48:   48px;
+  --primitive-size-56:   56px;
+  --primitive-size-64:   64px;
+  --primitive-size-80:   80px;
+  --primitive-size-96:   96px;
+  --primitive-size-128:  128px;
+
+  /* Radius primitives */
+  --primitive-radius-none:  0px;
+  --primitive-radius-sm:    8px;
+  --primitive-radius-md:    16px;
+  --primitive-radius-lg:    24px;
+  --primitive-radius-xl:    32px;
+  --primitive-radius-pill:  9999px;
+
+  /* Motion primitives */
+  --primitive-duration-fast:    150ms;
+  --primitive-duration-micro:   300ms;
+  --primitive-duration-reveal:  600ms;
+  --primitive-duration-hero:    1200ms;
+  --primitive-duration-float:   4000ms;
+  --primitive-easing-out:       cubic-bezier(0.22, 0.61, 0.36, 1);
+  --primitive-easing-in:        cubic-bezier(0.55, 0, 0.55, 0.2);
+  --primitive-easing-spring:    cubic-bezier(0.34, 1.56, 0.64, 1);
+  --primitive-easing-smooth:    cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Shadow primitives */
+  --primitive-shadow-xs:  0 1px 3px rgba(42,26,58,0.06), 0 1px 2px rgba(42,26,58,0.04);
+  --primitive-shadow-sm:  0 4px 12px rgba(42,26,58,0.08), 0 2px 4px rgba(42,26,58,0.04);
+  --primitive-shadow-md:  0 8px 24px rgba(42,26,58,0.10), 0 4px 8px rgba(42,26,58,0.06);
+  --primitive-shadow-lg:  0 16px 48px rgba(42,26,58,0.14), 0 8px 16px rgba(42,26,58,0.08);
+  --primitive-shadow-glow:0 0 32px rgba(196,168,212,0.40), 0 0 64px rgba(196,168,212,0.20);
+  --primitive-shadow-rose:0 0 24px rgba(212,160,168,0.35);
+
+  /* ── LAYER 2: SEMANTIC ─────────────────────────────────── */
+
+  /* Color semantic */
+  --color-primary:          var(--primitive-lavender);
+  --color-primary-dark:     var(--primitive-lavender-dark);
+  --color-primary-light:    var(--primitive-lavender-light);
+  --color-secondary:        var(--primitive-rose);
+  --color-secondary-dark:   var(--primitive-rose-dark);
+  --color-secondary-light:  var(--primitive-rose-light);
+  --color-tertiary:         var(--primitive-sage);
+  --color-accent:           var(--primitive-silver);
+  --color-accent-dark:      var(--primitive-silver-dark);
+  --color-surface:          var(--primitive-bg);
+  --color-surface-raised:   var(--primitive-white);
+  --color-surface-deep:     var(--primitive-bg-deep);
+  --color-muted:            var(--primitive-silver);
+  --color-overlay:          var(--primitive-overlay);
+  --color-glass:            var(--primitive-glass);
+  --color-glass-border:     var(--primitive-glass-border);
+  --color-text:             var(--primitive-text);
+  --color-text-muted:       var(--primitive-text-muted);
+  --color-text-subtle:      var(--primitive-text-subtle);
+  --color-text-inverse:     var(--primitive-white);
+  --color-border:           var(--primitive-glass-border);
+  --color-focus-ring:       var(--primitive-lavender);
+
+  /* Typography semantic */
+  --font-heading:           var(--primitive-font-display);
+  --font-body:              var(--primitive-font-body);
+
+  /* Type scale semantic */
+  --text-xs:     12px;
+  --text-sm:     14px;
+  --text-base:   16px;
+  --text-lg:     18px;
+  --text-xl:     20px;
+  --text-2xl:    24px;
+  --text-3xl:    30px;
+  --text-4xl:    36px;
+  --text-5xl:    48px;
+  --text-6xl:    60px;
+  --text-7xl:    72px;
+  --text-8xl:    96px;
+
+  /* Spacing semantic */
+  --space-1:   var(--primitive-size-4);
+  --space-2:   var(--primitive-size-8);
+  --space-3:   var(--primitive-size-12);
+  --space-4:   var(--primitive-size-16);
+  --space-5:   var(--primitive-size-20);
+  --space-6:   var(--primitive-size-24);
+  --space-8:   var(--primitive-size-32);
+  --space-10:  var(--primitive-size-40);
+  --space-12:  var(--primitive-size-48);
+  --space-14:  var(--primitive-size-56);
+  --space-16:  var(--primitive-size-64);
+  --space-20:  var(--primitive-size-80);
+  --space-24:  var(--primitive-size-96);
+  --space-32:  var(--primitive-size-128);
+  --space-section: clamp(64px, 10vw, 128px);
+  --space-container: clamp(16px, 5vw, 96px);
+
+  /* Radius semantic */
+  --radius-sm:     var(--primitive-radius-sm);
+  --radius-md:     var(--primitive-radius-md);
+  --radius-lg:     var(--primitive-radius-lg);
+  --radius-card:   var(--primitive-radius-xl);
+  --radius-button: var(--primitive-radius-pill);
+  --radius-modal:  var(--primitive-radius-lg);
+  --radius-input:  var(--primitive-radius-md);
+
+  /* Motion semantic */
+  --duration-fast:    var(--primitive-duration-fast);
+  --duration-default: var(--primitive-duration-micro);
+  --duration-reveal:  var(--primitive-duration-reveal);
+  --duration-hero:    var(--primitive-duration-hero);
+  --duration-float:   var(--primitive-duration-float);
+  --easing-default:   var(--primitive-easing-smooth);
+  --easing-enter:     var(--primitive-easing-out);
+  --easing-exit:      var(--primitive-easing-in);
+  --easing-spring:    var(--primitive-easing-spring);
+
+  /* Shadow semantic */
+  --shadow-xs:   var(--primitive-shadow-xs);
+  --shadow-sm:   var(--primitive-shadow-sm);
+  --shadow-md:   var(--primitive-shadow-md);
+  --shadow-lg:   var(--primitive-shadow-lg);
+  --shadow-glow: var(--primitive-shadow-glow);
+  --shadow-rose: var(--primitive-shadow-rose);
+
+  /* ── LAYER 3: COMPONENT ────────────────────────────────── */
+
+  /* Button */
+  --button-bg:            var(--color-primary);
+  --button-bg-hover:      var(--color-primary-dark);
+  --button-text:          var(--color-text);
+  --button-border:        var(--color-glass-border);
+  --button-radius:        var(--radius-button);
+  --button-padding-x:     var(--space-8);
+  --button-padding-y:     var(--space-4);
+  --button-font:          var(--font-body);
+  --button-weight:        500;
+  --button-shadow:        var(--shadow-sm);
+  --button-shadow-hover:  var(--shadow-glow);
+  --button-duration:      var(--duration-default);
+
+  /* Button secondary (ghost/outline) */
+  --button-ghost-bg:      transparent;
+  --button-ghost-bg-hover:var(--color-glass);
+  --button-ghost-border:  var(--color-primary);
+  --button-ghost-text:    var(--color-text);
+
+  /* Card */
+  --card-bg:              var(--color-glass);
+  --card-bg-hover:        rgba(250, 248, 252, 0.88);
+  --card-border:          var(--color-glass-border);
+  --card-radius:          var(--radius-card);
+  --card-padding:         var(--space-8);
+  --card-shadow:          var(--shadow-md);
+  --card-shadow-hover:    var(--shadow-lg);
+  --card-backdrop:        blur(16px);
+  --card-duration:        var(--duration-default);
+  --card-lift:            translateY(-4px);
+
+  /* Hero */
+  --hero-title-size:      clamp(48px, 7vw, 96px);
+  --hero-subtitle-size:   clamp(18px, 2.5vw, 28px);
+  --hero-bg:              var(--color-surface);
+  --hero-overlay:         var(--color-overlay);
+
+  /* Nav */
+  --nav-bg:               rgba(250, 248, 252, 0.85);
+  --nav-bg-scrolled:      rgba(250, 248, 252, 0.95);
+  --nav-border:           var(--color-glass-border);
+  --nav-backdrop:         blur(20px);
+  --nav-height:           72px;
+  --nav-text:             var(--color-text-muted);
+  --nav-text-active:      var(--color-text);
+
+  /* Section */
+  --section-padding-y:    var(--space-section);
+  --section-max-width:    1280px;
+
+  /* Input / Form */
+  --input-bg:             var(--color-glass);
+  --input-border:         var(--color-glass-border);
+  --input-border-focus:   var(--color-primary);
+  --input-radius:         var(--radius-input);
+  --input-padding-x:      var(--space-6);
+  --input-padding-y:      var(--space-4);
+  --input-text:           var(--color-text);
+  --input-placeholder:    var(--color-text-subtle);
+  --input-shadow-focus:   0 0 0 3px rgba(196, 168, 212, 0.30);
+
+  /* Modal */
+  --modal-bg:             var(--color-glass);
+  --modal-backdrop:       blur(24px);
+  --modal-border:         var(--color-glass-border);
+  --modal-radius:         var(--radius-modal);
+  --modal-shadow:         var(--shadow-lg);
+  --modal-scrim:          rgba(42, 26, 58, 0.55);
+
+  /* Accordion */
+  --accordion-border:     var(--color-border);
+  --accordion-bg-open:    var(--color-glass);
+  --accordion-duration:   var(--duration-default);
+
+  /* Carousel */
+  --carousel-dot-active:  var(--color-primary);
+  --carousel-dot:         var(--color-accent-dark);
+  --carousel-duration:    600ms;
+
+  /* Particle */
+  --particle-color-1:     var(--primitive-lavender);
+  --particle-color-2:     var(--primitive-rose);
+  --particle-color-3:     var(--primitive-sage);
+  --particle-duration:    var(--duration-float);
+
+  /* Footer */
+  --footer-bg:            #1A0B28;
+  --footer-text:          rgba(232, 228, 240, 0.75);
+  --footer-text-bright:   var(--primitive-silver);
+  --footer-border:        rgba(232, 228, 240, 0.15);
+}
+
+/* ── Reduced motion overrides ─────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast:    0ms;
+    --duration-default: 0ms;
+    --duration-reveal:  0ms;
+    --duration-hero:    0ms;
+    --duration-float:   0ms;
+  }
+}

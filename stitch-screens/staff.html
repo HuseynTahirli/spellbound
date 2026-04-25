@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Spellbound Spa - The Coven</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&amp;family=Great+Vibes&amp;family=Be+Vietnam+Pro:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#93000a",
+                    "on-background": "#241434",
+                    "inverse-primary": "#d9bce9",
+                    "surface-container-high": "#f4e2ff",
+                    "tertiary-container": "#b3b0bc",
+                    "primary-container": "#c4a8d4",
+                    "surface-container-highest": "#f0dbff",
+                    "surface-bright": "#fff7fe",
+                    "on-tertiary-fixed-variant": "#47464f",
+                    "on-primary-fixed-variant": "#543e63",
+                    "surface-tint": "#6d557c",
+                    "secondary-container": "#fec6ce",
+                    "secondary-fixed": "#ffd9de",
+                    "on-secondary": "#ffffff",
+                    "on-surface": "#241434",
+                    "on-secondary-fixed-variant": "#633c43",
+                    "on-primary-container": "#523c61",
+                    "on-tertiary-fixed": "#1b1b23",
+                    "tertiary-fixed": "#e5e1ed",
+                    "surface-dim": "#e9d1fc",
+                    "secondary": "#7d535a",
+                    "tertiary": "#5f5d67",
+                    "secondary-fixed-dim": "#efb9c1",
+                    "error-container": "#ffdad6",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#fbf0ff",
+                    "on-surface-variant": "#4b454d",
+                    "surface-container": "#f8e9ff",
+                    "on-secondary-fixed": "#311118",
+                    "inverse-on-surface": "#f9ecff",
+                    "primary-fixed-dim": "#d9bce9",
+                    "outline": "#7c757d",
+                    "tertiary-fixed-dim": "#c8c5d0",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#6d557c",
+                    "on-secondary-container": "#7a5057",
+                    "background": "#fff7fe",
+                    "inverse-surface": "#3a294a",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#f0dbff",
+                    "outline-variant": "#cdc4cd",
+                    "surface": "#fff7fe",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#271235",
+                    "primary-fixed": "#f3daff",
+                    "on-tertiary-container": "#45434d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px",
+                    "32": "32px"
+            },
+            "spacing": {},
+            "fontFamily": {
+                    "headline": [
+                            "Noto Serif"
+                    ],
+                    "display": [
+                            "Noto Serif"
+                    ],
+                    "body": [
+                            "Be Vietnam Pro"
+                    ],
+                    "label": [
+                            "Be Vietnam Pro"
+                    ],
+                    "accent": [
+                            "Great Vibes"
+                    ]
+            },
+            "fontSize": {}
+    },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-surface');
+            font-family: theme('fontFamily.body');
+        }
+        .mist-bg {
+            background: radial-gradient(circle at top right, theme('colors.primary-container') 0%, theme('colors.surface') 60%),
+                        radial-gradient(circle at bottom left, theme('colors.surface-container-high') 0%, theme('colors.surface') 60%);
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col relative overflow-x-hidden">
+<!-- Decorative Mist Background -->
+<div aria-hidden="true" class="fixed inset-0 mist-bg -z-10"></div>
+<div aria-hidden="true" class="fixed inset-0 -z-10 opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg width=\'100\' height=\'100\' viewBox=\'0 0 100 100\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z\' fill=\'%23c4a8d4\' fill-opacity=\'0.2\' fill-rule=\'evenodd\'/%3E%3C/svg%3E');"></div>
+<!-- TopNavBar -->
+<nav class="bg-[#fff7fe]/80 dark:bg-[#241434]/80 backdrop-blur-2xl docked full-width top-0 shadow-[0_8px_32px_0_rgba(109,85,124,0.08)] flex justify-between items-center w-full px-12 py-6 sticky z-50">
+<div class="text-2xl font-serif font-light tracking-[0.2em] text-[#6d557c] dark:text-[#c4a8d4]">
+            Spellbound Spa
+        </div>
+<div class="hidden md:flex gap-8 items-center font-body text-sm tracking-wide">
+<a class="text-[#4b454d] dark:text-[#cdc4cd] hover:text-[#6d557c] transition-colors hover:bg-[#fbf0ff]/50 dark:hover:bg-[#4b454d]/20 transition-all duration-500 px-4 py-2 rounded-full scale-95 duration-300 ease-in-out" href="#">Sanctuary</a>
+<a class="text-[#4b454d] dark:text-[#cdc4cd] hover:text-[#6d557c] transition-colors hover:bg-[#fbf0ff]/50 dark:hover:bg-[#4b454d]/20 transition-all duration-500 px-4 py-2 rounded-full scale-95 duration-300 ease-in-out" href="#">Rituals</a>
+<a class="text-[#6d557c] dark:text-[#f3daff] border-b border-[#6d557c]/20 pb-1 font-medium hover:bg-[#fbf0ff]/50 dark:hover:bg-[#4b454d]/20 transition-all duration-500 px-4 py-2 scale-95 duration-300 ease-in-out" href="#">The Coven</a>
+<a class="text-[#4b454d] dark:text-[#cdc4cd] hover:text-[#6d557c] transition-colors hover:bg-[#fbf0ff]/50 dark:hover:bg-[#4b454d]/20 transition-all duration-500 px-4 py-2 rounded-full scale-95 duration-300 ease-in-out" href="#">Altar</a>
+</div>
+<div class="flex gap-4 items-center">
+<button class="text-[#6d557c] dark:text-[#f3daff] hover:bg-[#fbf0ff]/50 dark:hover:bg-[#4b454d]/20 transition-all duration-500 p-2 rounded-full scale-95 duration-300 ease-in-out">
+<span class="material-symbols-outlined">auto_fix</span>
+</button>
+<button class="text-[#6d557c] dark:text-[#f3daff] hover:bg-[#fbf0ff]/50 dark:hover:bg-[#4b454d]/20 transition-all duration-500 p-2 rounded-full scale-95 duration-300 ease-in-out">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow flex flex-col items-center py-24 px-6 md:px-12 max-w-7xl mx-auto w-full">
+<!-- Section Header -->
+<header class="text-center mb-24 max-w-3xl">
+<h2 class="font-accent text-3xl md:text-4xl text-primary mb-4">Meet the Coven</h2>
+<h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-light text-on-surface tracking-[-0.02em] leading-tight">
+                They have practiced their craft for longer than most can imagine.
+            </h1>
+</header>
+<!-- Staff Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-16 w-full">
+<!-- Card 1 -->
+<article class="relative group rounded-32 overflow-hidden bg-surface-container-low shadow-[0_8px_32px_0_rgba(36,20,52,0.04)] isolate">
+<div class="aspect-[3/4] w-full overflow-hidden bg-gradient-to-br from-primary-container/40 to-surface-container-high relative">
+<!-- Placeholder for image -->
+<div class="absolute inset-0 bg-surface-variant/20 backdrop-blur-sm mix-blend-overlay"></div>
+<img alt="Elara Moonshadow" class="w-full h-full object-cover object-center opacity-80" data-alt="Portrait of an elegant woman with silver hair in a softly lit, mist-filled conservatory, wearing ethereal dark silk, high end editorial style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDn1fUfflbFB8W5w6MnYuxxcFbcK8IpL3eFFNKzqXmSBo0Q45DxrYa2xL9twBjCIZumufjh5veGVzVXBskTtWpBiToN_12INjAwkntp_E9-QfUETn6pIiQ-vudnt18KBaEtyEKxhcJx3idWE7imJvN5wR9vtV-krV0f6aubKy9OnpwpC2jF2ZAVl_YaMbfvqoeVq3WSlNpOi0rB3QCzUWyCm5DBTyzdT2oxd9FC-3fQ1CJWdhvnTTX99qND2D-FAKJttLjzztQC7Ug"/>
+</div>
+<div class="p-8 relative z-10 bg-surface-container-low border-t border-outline-variant/15">
+<h3 class="font-display text-2xl font-light text-primary mb-1">Elara Moonshadow</h3>
+<p class="font-body text-xs font-semibold uppercase tracking-widest text-on-surface-variant mb-4">High Priestess of Botany</p>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed mb-4">
+                        Tending to the moon-blooms in the eastern glasshouse, Elara's herbal poultices are legendary. She speaks to the ferns.
+                    </p>
+</div>
+<!-- Hover Overlay -->
+<div class="absolute inset-0 bg-surface/80 backdrop-blur-xl translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-in-out flex items-center justify-center p-8 z-20">
+<p class="font-display italic text-2xl text-primary font-light text-center leading-snug">
+                        "The root remembers the rain long after the leaves have fallen."
+                    </p>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="relative group rounded-32 overflow-hidden bg-surface-container-low shadow-[0_8px_32px_0_rgba(36,20,52,0.04)] isolate translate-y-8">
+<div class="aspect-[3/4] w-full overflow-hidden bg-gradient-to-br from-primary-container/40 to-surface-container-high relative">
+<div class="absolute inset-0 bg-surface-variant/20 backdrop-blur-sm mix-blend-overlay"></div>
+<img alt="Seraphina Vance" class="w-full h-full object-cover object-center opacity-80" data-alt="Close up portrait of a serene woman with dark hair in a dim, candlelit room, soft focus lavender shadows, luxurious and calm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsfcLZbLe_Itq99vOsdho-ZfyoA88sHKV7ATk8_4e6HcM8O8y9bgoWtAI9UcLZlg_h_gKtLObc4wFD1IwKUem1ENHpHZolUT-xcLsEIK1oEzg3C3CJOAwwrDrw9I0B6oOD2sOmgJD8LA2uWTu2G3a98HGLN5W9us1TaRAVlQVbmdtovXkPjuC42fmvTD6C0QODNNTeU-HYyGvplG8BHxWl-NJSOcvaw6JChuBg5Dvt20n67m7eJBW3TEolunyPeFMRqyE-KAENCk4"/>
+</div>
+<div class="p-8 relative z-10 bg-surface-container-low border-t border-outline-variant/15">
+<h3 class="font-display text-2xl font-light text-primary mb-1">Seraphina Vance</h3>
+<p class="font-body text-xs font-semibold uppercase tracking-widest text-on-surface-variant mb-4">Master of Tides</p>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed mb-4">
+                        Overseeing the subterranean thermal pools, Seraphina intuitively adjusts the water's essence to match your sorrow's depth.
+                    </p>
+</div>
+<div class="absolute inset-0 bg-surface/80 backdrop-blur-xl translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-in-out flex items-center justify-center p-8 z-20">
+<p class="font-display italic text-2xl text-primary font-light text-center leading-snug">
+                        "Still waters run deep, but warm waters heal."
+                    </p>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="relative group rounded-32 overflow-hidden bg-surface-container-low shadow-[0_8px_32px_0_rgba(36,20,52,0.04)] isolate">
+<div class="aspect-[3/4] w-full overflow-hidden bg-gradient-to-br from-primary-container/40 to-surface-container-high relative">
+<div class="absolute inset-0 bg-surface-variant/20 backdrop-blur-sm mix-blend-overlay"></div>
+<img alt="Lucius Thorne" class="w-full h-full object-cover object-center opacity-80" data-alt="Portrait of an older distinguished man with a short beard in a velvet jacket, standing near ancient books, moody atmospheric lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkdWehLQV6JkTyXjLoA49aJSm-R6hniQJ1uGTh7-HoPhvq1gUDRc4EhNP1vo15X0fa3svh2JaVu1T_qnVDemlrSs7OpmgGgOR-K_yDaV1Gy_5diaqGgP0n503K9EwvUqC6MP2pvAYMtuqHBoJT4o4LqRQZ1_5xwljepRV8hVTv79yTwaqbJjaZv_3AGzypM-QXuWvEEmymasFnOqL4hdfeXdrc7ntFLYS-aTnvzK0S2MC7iNeC-EaZ9P-6J1ANLoUO18H9xM_ESjE"/>
+</div>
+<div class="p-8 relative z-10 bg-surface-container-low border-t border-outline-variant/15">
+<h3 class="font-display text-2xl font-light text-primary mb-1">Lucius Thorne</h3>
+<p class="font-body text-xs font-semibold uppercase tracking-widest text-on-surface-variant mb-4">Keeper of the Salts</p>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed mb-4">
+                        Lucius blends minerals sourced from subterranean caves that haven't seen sunlight since the first age.
+                    </p>
+</div>
+<div class="absolute inset-0 bg-surface/80 backdrop-blur-xl translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-in-out flex items-center justify-center p-8 z-20">
+<p class="font-display italic text-2xl text-primary font-light text-center leading-snug">
+                        "The earth holds onto tension; let the salt draw it out."
+                    </p>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="relative group rounded-32 overflow-hidden bg-surface-container-low shadow-[0_8px_32px_0_rgba(36,20,52,0.04)] isolate">
+<div class="aspect-[3/4] w-full overflow-hidden bg-gradient-to-br from-primary-container/40 to-surface-container-high relative">
+<div class="absolute inset-0 bg-surface-variant/20 backdrop-blur-sm mix-blend-overlay"></div>
+<img alt="Isolde Vane" class="w-full h-full object-cover object-center opacity-80" data-alt="Portrait of a young ethereal woman with pale skin and light eyes, surrounded by soft purple smoke and dried lavender, cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQTl3p83v7EYYVLyUDbrnWN0p_ferG0sKorKVAF8fDHDcmbZu0WA6dlgSVf4_Zui4kDVImDS2ata2hjxVosIdLGwLXwAtF-PNRHbWyPjN0ToCt8WiRp5Iys8hbr1BeTab-KLkjPx_87G97i-uxeL0asO0bcKtTPDOS5-8vIyYuJ9do7wnBQsRf2wBalAx8xA9HPefo2AsNvq7GDig8nx1osFutDj0wVq9-cQ0GEAtwejNfs9i6V6M3oKT7tIdBOXpGIkkoR3DwLS8"/>
+</div>
+<div class="p-8 relative z-10 bg-surface-container-low border-t border-outline-variant/15">
+<h3 class="font-display text-2xl font-light text-primary mb-1">Isolde Vane</h3>
+<p class="font-body text-xs font-semibold uppercase tracking-widest text-on-surface-variant mb-4">Whisperer of Oils</p>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed mb-4">
+                        Isolde distills rare midnight-blooming jasmine to create anointments that soothe the troubled mind.
+                    </p>
+</div>
+<div class="absolute inset-0 bg-surface/80 backdrop-blur-xl translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-in-out flex items-center justify-center p-8 z-20">
+<p class="font-display italic text-2xl text-primary font-light text-center leading-snug">
+                        "Fragrance is the spirit of the flower, lingering in the dark."
+                    </p>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="relative group rounded-32 overflow-hidden bg-surface-container-low shadow-[0_8px_32px_0_rgba(36,20,52,0.04)] isolate translate-y-8">
+<div class="aspect-[3/4] w-full overflow-hidden bg-gradient-to-br from-primary-container/40 to-surface-container-high relative">
+<div class="absolute inset-0 bg-surface-variant/20 backdrop-blur-sm mix-blend-overlay"></div>
+<img alt="Maeve Sterling" class="w-full h-full object-cover object-center opacity-80" data-alt="Portrait of a mature woman with wise eyes, soft natural curls, sitting in a velvet chair in a shadowed room, rich plum tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrYr7kyi7S6ztbMJ2SkoYYvk3KJsf7XOVEjo1uZVyqAODYL2BDYN4IyIv8_oNY7JvgRCHo1JkEGVdf1-W5_JwovC1xiFBtRZc8LAMyLAtLdvaDll6bvc7dDrunetND5axFvsxyOQIFasWwzeMyXpHZGbDOfQtDZWq7vpkNue5FF0gDErWfnWc1C9KLghZQchgSknJB_PN9we-Dvm-f7RDelJ-UfcKitxcYENacjYtX2iV0uU7x7EcQWcoLx35IOE4l0vqj9B5EG1o"/>
+</div>
+<div class="p-8 relative z-10 bg-surface-container-low border-t border-outline-variant/15">
+<h3 class="font-display text-2xl font-light text-primary mb-1">Maeve Sterling</h3>
+<p class="font-body text-xs font-semibold uppercase tracking-widest text-on-surface-variant mb-4">Weaver of Silence</p>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed mb-4">
+                        Guiding the meditation rituals, Maeve's voice is rarely heard, yet her presence instills immediate, profound calm.
+                    </p>
+</div>
+<div class="absolute inset-0 bg-surface/80 backdrop-blur-xl translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-in-out flex items-center justify-center p-8 z-20">
+<p class="font-display italic text-2xl text-primary font-light text-center leading-snug">
+                        "In the space between breaths, magic happens."
+                    </p>
+</div>
+</article>
+<!-- Card 6 -->
+<article class="relative group rounded-32 overflow-hidden bg-surface-container-low shadow-[0_8px_32px_0_rgba(36,20,52,0.04)] isolate">
+<div class="aspect-[3/4] w-full overflow-hidden bg-gradient-to-br from-primary-container/40 to-surface-container-high relative">
+<div class="absolute inset-0 bg-surface-variant/20 backdrop-blur-sm mix-blend-overlay"></div>
+<img alt="Silas Blackwood" class="w-full h-full object-cover object-center opacity-80" data-alt="Portrait of a young man with intense eyes, dark clothing, standing amidst shadowed foliage, moody and gothic aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ8lHxRZOIRZ0Y1-MVJ7s-89wRe9vT38Nla9Me80iBBIrIRZoZzQ58XU7DGbhP_biRXBK1gFjgVCwInZgg0A1P2IRsIi1ywJ7tQJBJzwCORcDBqmW-AT4kjpzpq6mqjDMewirZsR1qA4c2MAfUZ6N7yGgX3gNGdwq5S8DodgUpR1AJXASuK2x0qj7gv4j4jCDjFn1EYDi3cQ--Mkoqffu7jGlTK3uvQKSuzmCo2mAg7d7AqqSdF6dhyOlj-jYSfpmnhpxRN8rUUtg"/>
+</div>
+<div class="p-8 relative z-10 bg-surface-container-low border-t border-outline-variant/15">
+<h3 class="font-display text-2xl font-light text-primary mb-1">Silas Blackwood</h3>
+<p class="font-body text-xs font-semibold uppercase tracking-widest text-on-surface-variant mb-4">Sculptor of Stone</p>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed mb-4">
+                        A master of hot stone therapy, Silas selects and heats basalt gathered from ancient, forgotten volcanic ridges.
+                    </p>
+</div>
+<div class="absolute inset-0 bg-surface/80 backdrop-blur-xl translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-in-out flex items-center justify-center p-8 z-20">
+<p class="font-display italic text-2xl text-primary font-light text-center leading-snug">
+                        "The rock remembers the fire; we just wake it up."
+                    </p>
+</div>
+</article>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-[#e9d1fc] dark:bg-[#1a0f26] full-width rounded-t-[80px] mt-24">
+<div class="w-full py-20 px-8 flex flex-col items-center text-center gap-8">
+<div class="text-xl font-serif text-[#6d557c]">
+                Spellbound Spa
+            </div>
+<div class="flex flex-col md:flex-row gap-6 font-serif italic text-sm tracking-widest">
+<a class="text-[#4b454d] dark:text-[#cdc4cd] opacity-70 hover:opacity-100 hover:tracking-widest transition-all duration-700 faint glow on hover using primary_fixed" href="#">Privacy Rituals</a>
+<a class="text-[#4b454d] dark:text-[#cdc4cd] opacity-70 hover:opacity-100 hover:tracking-widest transition-all duration-700 faint glow on hover using primary_fixed" href="#">Terms of Enchantment</a>
+<a class="text-[#4b454d] dark:text-[#cdc4cd] opacity-70 hover:opacity-100 hover:tracking-widest transition-all duration-700 faint glow on hover using primary_fixed" href="#">Contact the Manor</a>
+</div>
+<div class="font-serif italic text-sm tracking-widest text-[#6d557c] dark:text-[#c4a8d4] mt-8">
+                © 2024 Spellbound Spa. Woven in moonlight and mist.
+            </div>
+</div>
+</footer>
+</body></html>

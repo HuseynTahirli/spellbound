@@ -1,0 +1,326 @@
+/* ============================================================
+   SPELLBOUND SPA & WELLNESS — DESIGN TOKENS
+   Three-layer token architecture (Primitive → Semantic → Component)
+   DO NOT use raw hex values outside this file.
+   ============================================================ */
+
+:root {
+
+  /* ══════════════════════════════════════════════════════════
+     LAYER 1 — PRIMITIVE TOKENS (raw values, never use directly)
+     ══════════════════════════════════════════════════════════ */
+
+  /* Color Primitives */
+  --primitive-lavender-300: #C4A8D4;
+  --primitive-lavender-200: #D8C8E6;
+  --primitive-lavender-100: #EDE4F4;
+  --primitive-lavender-50:  #F2EEF8;
+  --primitive-rose-300:     #D4A0A8;
+  --primitive-rose-200:     #E4C0C8;
+  --primitive-rose-100:     #F0D8DC;
+  --primitive-sage-500:     #7AB08A;
+  --primitive-sage-300:     #A8C4B8;
+  --primitive-sage-100:     #D4E8E0;
+  --primitive-silver-100:   #E8E4F0;
+  --primitive-blush-100:    #F0D4C8;
+  --primitive-white-mist:   #FAF8FC;
+  --primitive-plum-900:     #2A1A3A;
+  --primitive-plum-800:     #3D2550;
+  --primitive-plum-700:     #523566;
+  --primitive-mauve-500:    #8A6A8A;
+  --primitive-mauve-300:    #B89AB8;
+  --primitive-blue-400:     #8AAAC8;
+  --primitive-gold-300:     #D4B896;
+  --primitive-white:        #FFFFFF;
+  --primitive-black:        #000000;
+
+  /* Typography Primitives */
+  --primitive-font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --primitive-font-body:    'DM Sans', system-ui, -apple-system, sans-serif;
+  --primitive-font-accent:  'Great Vibes', cursive;
+  --primitive-font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Type Scale — Major Third (×1.250) from 18px base */
+  --primitive-text-xs:    11.52px;  /* 18 ÷ 1.25² */
+  --primitive-text-sm:    14.4px;   /* 18 ÷ 1.25  */
+  --primitive-text-base:  18px;     /* base        */
+  --primitive-text-lg:    22.5px;   /* 18 × 1.25  */
+  --primitive-text-xl:    28.125px; /* 18 × 1.25² */
+  --primitive-text-2xl:   35.156px; /* 18 × 1.25³ */
+  --primitive-text-3xl:   43.945px; /* 18 × 1.25⁴ */
+  --primitive-text-4xl:   54.932px; /* 18 × 1.25⁵ */
+  --primitive-text-5xl:   68.665px; /* 18 × 1.25⁶ */
+  --primitive-text-6xl:   85.831px; /* 18 × 1.25⁷ */
+
+  /* Spacing Primitives — 4px base */
+  --primitive-space-1:   4px;
+  --primitive-space-2:   8px;
+  --primitive-space-3:   12px;
+  --primitive-space-4:   16px;
+  --primitive-space-5:   20px;
+  --primitive-space-6:   24px;
+  --primitive-space-8:   32px;
+  --primitive-space-10:  40px;
+  --primitive-space-12:  48px;
+  --primitive-space-16:  64px;
+  --primitive-space-20:  80px;
+  --primitive-space-24:  96px;
+  --primitive-space-32:  128px;
+
+  /* Radius Primitives */
+  --primitive-radius-sm:   12px;
+  --primitive-radius-md:   20px;
+  --primitive-radius-lg:   32px;
+  --primitive-radius-xl:   48px;
+  --primitive-radius-pill: 9999px;
+
+  /* Motion Primitives */
+  --primitive-ease-dreamy:  cubic-bezier(0.16, 1, 0.3, 1);
+  --primitive-ease-out:     cubic-bezier(0.0, 0.0, 0.2, 1);
+  --primitive-ease-in:      cubic-bezier(0.4, 0.0, 1, 1);
+  --primitive-ease-inout:   cubic-bezier(0.4, 0.0, 0.2, 1);
+
+  --primitive-duration-micro:      200ms;
+  --primitive-duration-standard:   400ms;
+  --primitive-duration-expressive: 800ms;
+  --primitive-duration-hero:       1200ms;
+
+  /* ══════════════════════════════════════════════════════════
+     LAYER 2 — SEMANTIC TOKENS (purpose-named aliases)
+     ══════════════════════════════════════════════════════════ */
+
+  /* Color — Surface */
+  --color-surface:        var(--primitive-white-mist);
+  --color-surface-raised: var(--primitive-lavender-50);
+  --color-surface-glass:  rgba(242, 238, 248, 0.72);
+  --color-surface-hero:   rgba(250, 248, 252, 0.60);
+  --color-overlay:        rgba(42, 26, 58, 0.50);
+
+  /* Color — Brand */
+  --color-primary:      var(--primitive-lavender-300);
+  --color-primary-soft: var(--primitive-lavender-100);
+  --color-secondary:    var(--primitive-rose-300);
+  --color-secondary-soft: var(--primitive-rose-100);
+  --color-tertiary:     var(--primitive-sage-300);
+  --color-accent:       var(--primitive-silver-100);
+  --color-accent-warm:  var(--primitive-blush-100);
+
+  /* Color — Text */
+  --color-ink:           var(--primitive-plum-900);
+  --color-ink-muted:     var(--primitive-mauve-500);
+  --color-ink-subtle:    var(--primitive-mauve-300);
+  --color-ink-inverse:   var(--primitive-white-mist);
+
+  /* Color — Feedback */
+  --color-success:       var(--primitive-sage-500);
+  --color-info:          var(--primitive-blue-400);
+  --color-error:         #C0556A;
+  --color-warning:       var(--primitive-gold-300);
+
+  /* Color — Border */
+  --color-border:        rgba(196, 168, 212, 0.30);
+  --color-border-strong: rgba(196, 168, 212, 0.60);
+  --color-focus-ring:    var(--primitive-lavender-300);
+
+  /* Typography — Semantic */
+  --font-display: var(--primitive-font-display);
+  --font-body:    var(--primitive-font-body);
+  --font-accent:  var(--primitive-font-accent);
+
+  --text-display-1: var(--primitive-text-6xl);
+  --text-display-2: var(--primitive-text-5xl);
+  --text-display-3: var(--primitive-text-4xl);
+  --text-heading-1: var(--primitive-text-3xl);
+  --text-heading-2: var(--primitive-text-2xl);
+  --text-heading-3: var(--primitive-text-xl);
+  --text-body-lg:   var(--primitive-text-lg);
+  --text-body:      var(--primitive-text-base);
+  --text-body-sm:   var(--primitive-text-sm);
+  --text-caption:   var(--primitive-text-xs);
+
+  --leading-display: 1.15;
+  --leading-body:    1.6;
+  --leading-tight:   1.2;
+
+  /* Spacing — Semantic */
+  --space-section:   var(--primitive-space-24);  /* 96px */
+  --space-block:     var(--primitive-space-12);  /* 48px */
+  --space-component: var(--primitive-space-8);   /* 32px */
+  --space-element:   var(--primitive-space-4);   /* 16px */
+  --space-gap:       var(--primitive-space-6);   /* 24px */
+
+  /* Layout */
+  --container-max:   1280px;
+  --container-pad-x: var(--primitive-space-8);
+
+  /* Radius — Semantic */
+  --radius-card:   var(--primitive-radius-lg);
+  --radius-button: var(--primitive-radius-pill);
+  --radius-input:  var(--primitive-radius-md);
+  --radius-badge:  var(--primitive-radius-pill);
+  --radius-modal:  var(--primitive-radius-xl);
+  --radius-chip:   var(--primitive-radius-sm);
+
+  /* Elevation — Soft Glassmorphism */
+  --shadow-sm:  0 2px 12px rgba(42,26,58,0.06);
+  --shadow-md:  0 8px 32px rgba(42,26,58,0.08);
+  --shadow-lg:  0 20px 60px rgba(42,26,58,0.10);
+  --shadow-xl:  0 32px 80px rgba(42,26,58,0.12);
+  --shadow-glow-sm: 0 0 12px rgba(196,168,212,0.40);
+  --shadow-glow-md: 0 0 24px rgba(196,168,212,0.50);
+  --shadow-glow-lg: 0 0 48px rgba(196,168,212,0.60);
+
+  --backdrop-sm:  blur(8px);
+  --backdrop-md:  blur(16px);
+  --backdrop-lg:  blur(24px);
+  --backdrop-nav: blur(20px);
+
+  /* Motion — Semantic */
+  --ease:           var(--primitive-ease-dreamy);
+  --ease-out:       var(--primitive-ease-out);
+  --duration-micro: var(--primitive-duration-micro);
+  --duration-std:   var(--primitive-duration-standard);
+  --duration-exp:   var(--primitive-duration-expressive);
+  --duration-hero:  var(--primitive-duration-hero);
+  --stagger:        120ms;
+
+  /* ══════════════════════════════════════════════════════════
+     LAYER 3 — COMPONENT TOKENS (per-component decisions)
+     ══════════════════════════════════════════════════════════ */
+
+  /* Navigation */
+  --nav-bg:          rgba(250, 248, 252, 0.85);
+  --nav-backdrop:    var(--backdrop-nav);
+  --nav-border:      var(--color-border);
+  --nav-shadow:      var(--shadow-sm);
+  --nav-link-color:  var(--color-ink-muted);
+  --nav-link-hover:  var(--color-ink);
+  --nav-height:      72px;
+  --nav-logo-size:   var(--primitive-text-xl);
+
+  /* Hero */
+  --hero-title-font:   var(--font-display);
+  --hero-title-size:   clamp(3rem, 6vw, 5.5rem);
+  --hero-title-color:  var(--color-ink);
+  --hero-sub-font:     var(--font-body);
+  --hero-sub-size:     var(--text-body-lg);
+  --hero-sub-color:    var(--color-ink-muted);
+  --hero-min-height:   100vh;
+  --hero-overlay:      var(--color-surface-hero);
+
+  /* CTA Button — Primary */
+  --btn-primary-bg:      var(--color-primary);
+  --btn-primary-text:    var(--color-ink);
+  --btn-primary-radius:  var(--radius-button);
+  --btn-primary-pad:     var(--primitive-space-4) var(--primitive-space-8);
+  --btn-primary-shadow:  var(--shadow-glow-sm);
+  --btn-primary-hover-bg: var(--color-secondary);
+  --btn-primary-hover-shadow: var(--shadow-glow-md);
+
+  /* CTA Button — Ghost */
+  --btn-ghost-bg:        transparent;
+  --btn-ghost-text:      var(--color-ink);
+  --btn-ghost-border:    var(--color-border-strong);
+  --btn-ghost-radius:    var(--radius-button);
+  --btn-ghost-hover-bg:  var(--color-surface-glass);
+
+  /* Card — Treatment */
+  --card-treatment-bg:       var(--color-surface-glass);
+  --card-treatment-radius:   var(--radius-card);
+  --card-treatment-shadow:   var(--shadow-md);
+  --card-treatment-backdrop: var(--backdrop-md);
+  --card-treatment-border:   1px solid var(--color-border);
+  --card-treatment-hover-shadow: var(--shadow-lg), var(--shadow-glow-sm);
+  --card-treatment-hover-lift: -4px;
+
+  /* Card — Staff */
+  --card-staff-bg:       var(--color-surface-raised);
+  --card-staff-radius:   var(--radius-card);
+  --card-staff-shadow:   var(--shadow-md);
+  --card-staff-overlay:  rgba(42, 26, 58, 0.75);
+  --card-staff-overlay-backdrop: var(--backdrop-sm);
+
+  /* Card — Product/Gift */
+  --card-product-bg:     var(--color-surface-glass);
+  --card-product-radius: var(--radius-card);
+  --card-product-shadow: var(--shadow-sm);
+
+  /* Input / Form */
+  --input-bg:          var(--color-surface-raised);
+  --input-border:      var(--color-border);
+  --input-border-focus: var(--color-primary);
+  --input-radius:      var(--radius-input);
+  --input-text:        var(--color-ink);
+  --input-placeholder: var(--color-ink-subtle);
+  --input-focus-ring:  0 0 0 3px rgba(196,168,212,0.35);
+  --input-pad:         var(--primitive-space-4) var(--primitive-space-6);
+
+  /* Badge */
+  --badge-signature-bg:   var(--color-primary);
+  --badge-signature-text: var(--color-ink);
+  --badge-new-bg:         var(--color-secondary);
+  --badge-new-text:       var(--primitive-white-mist);
+  --badge-sold-bg:        var(--color-ink-subtle);
+  --badge-sold-text:      var(--primitive-white-mist);
+  --badge-loved-bg:       var(--color-tertiary);
+  --badge-loved-text:     var(--color-ink);
+  --badge-radius:         var(--radius-badge);
+  --badge-pad:            var(--primitive-space-1) var(--primitive-space-3);
+
+  /* Accordion */
+  --accordion-bg:         var(--color-surface-raised);
+  --accordion-border:     var(--color-border);
+  --accordion-radius:     var(--radius-chip);
+  --accordion-duration:   320ms;
+  --accordion-icon-rotate: 180deg;
+
+  /* Carousel */
+  --carousel-gap:         var(--primitive-space-6);
+  --carousel-duration:    600ms;
+
+  /* Toast */
+  --toast-bg:             var(--color-surface-glass);
+  --toast-backdrop:       var(--backdrop-md);
+  --toast-shadow:         var(--shadow-lg);
+  --toast-radius:         var(--radius-chip);
+  --toast-border:         1px solid var(--color-border);
+
+  /* Scroll Progress Bar */
+  --progress-bg:          var(--color-primary);
+  --progress-height:      3px;
+
+  /* Glow Effects */
+  --glow-sm:  var(--shadow-glow-sm);
+  --glow-md:  var(--shadow-glow-md);
+  --glow-lg:  var(--shadow-glow-lg);
+}
+
+/* ══════════════════════════════════════════════════════════
+   REDUCED MOTION OVERRIDES
+   ══════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-micro: 0ms;
+    --duration-std:   300ms;
+    --duration-exp:   300ms;
+    --duration-hero:  300ms;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   RESPONSIVE CONTAINER PADDING
+   ══════════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  :root {
+    --space-section: var(--primitive-space-12);  /* 48px mobile */
+    --container-pad-x: var(--primitive-space-4); /* 16px mobile */
+    --hero-title-size: clamp(2.2rem, 8vw, 3.5rem);
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  :root {
+    --space-section: var(--primitive-space-16); /* 64px tablet */
+    --container-pad-x: var(--primitive-space-6);
+  }
+}

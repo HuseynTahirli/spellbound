@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Ethereal Manor - Spa Booking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500&amp;family=Great+Vibes&amp;family=Noto+Serif:ital,wght@0,300;0,400;1,300;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-low": "#fbf0ff",
+                      "surface-container": "#f8e9ff",
+                      "tertiary-fixed": "#e5e1ed",
+                      "surface-container-highest": "#f0dbff",
+                      "secondary": "#7d535a",
+                      "primary-fixed": "#f3daff",
+                      "primary-fixed-dim": "#d9bce9",
+                      "surface-variant": "#f0dbff",
+                      "inverse-on-surface": "#f9ecff",
+                      "on-surface-variant": "#4b454d",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-container": "#fec6ce",
+                      "primary": "#6d557c",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed-dim": "#c8c5d0",
+                      "secondary-fixed-dim": "#efb9c1",
+                      "on-background": "#241434",
+                      "outline-variant": "#cdc4cd",
+                      "on-tertiary-container": "#45434d",
+                      "on-surface": "#241434",
+                      "on-tertiary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed-variant": "#47464f",
+                      "on-primary-container": "#523c61",
+                      "inverse-surface": "#3a294a",
+                      "tertiary-container": "#b3b0bc",
+                      "primary-container": "#c4a8d4",
+                      "inverse-primary": "#d9bce9",
+                      "outline": "#7c757d",
+                      "on-tertiary-fixed": "#1b1b23",
+                      "on-primary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed-variant": "#543e63",
+                      "surface-tint": "#6d557c",
+                      "on-secondary-fixed": "#311118",
+                      "error": "#ba1a1a",
+                      "on-secondary-container": "#7a5057",
+                      "surface-dim": "#e9d1fc",
+                      "surface-container-high": "#f4e2ff",
+                      "on-error-container": "#93000a",
+                      "surface-bright": "#fff7fe",
+                      "background": "#fff7fe",
+                      "surface": "#fff7fe",
+                      "secondary-fixed": "#ffd9de",
+                      "on-secondary-fixed-variant": "#633c43",
+                      "on-primary-fixed": "#271235",
+                      "tertiary": "#5f5d67"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Noto Serif", "serif"
+                      ],
+                      "display": [
+                              "Noto Serif", "serif"
+                      ],
+                      "body": [
+                              "Be Vietnam Pro", "sans-serif"
+                      ],
+                      "label": [
+                              "Be Vietnam Pro", "sans-serif"
+                      ],
+                      "script": [
+                              "Great Vibes", "cursive"
+                      ]
+              },
+              "fontSize": {}
+      },
+          },
+        }
+      </script>
+<style>
+        .glass-card {
+            background: rgba(240, 219, 255, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .gradient-bg {
+            background: radial-gradient(circle at top right, rgba(196, 168, 212, 0.8), rgba(255, 247, 254, 1) 70%);
+        }
+      </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<nav aria-label="Main Navigation" class="bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl font-serif text-lg tracking-tight fixed top-0 w-full z-50 shadow-sm dark:shadow-none flex justify-between items-center px-12 py-6 max-w-full mx-auto">
+<a aria-label="The Ethereal Manor Home" class="font-serif text-2xl italic text-purple-950 dark:text-white" href="#">The Ethereal Manor</a>
+<div class="hidden md:flex space-x-8 items-center">
+<a class="text-purple-700/70 dark:text-purple-300/70 hover:text-purple-950 dark:hover:text-white transition-colors duration-300" href="#">Sanctuary</a>
+<a class="text-purple-900 dark:text-purple-100 font-medium border-b border-purple-300 hover:text-purple-950 dark:hover:text-white transition-colors duration-300" href="#">Rituals</a>
+<a class="text-purple-700/70 dark:text-purple-300/70 hover:text-purple-950 dark:hover:text-white transition-colors duration-300" href="#">The Coven</a>
+<a class="text-purple-700/70 dark:text-purple-300/70 hover:text-purple-950 dark:hover:text-white transition-colors duration-300" href="#">Altar</a>
+</div>
+<div class="flex items-center space-x-4">
+<button aria-label="calendar_month" class="text-purple-900 dark:text-purple-200 hover:text-purple-950 dark:hover:text-white transition-colors duration-300 scale-95 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">calendar_month</span>
+</button>
+<button aria-label="Menu" class="md:hidden text-purple-900">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-32 pb-24 gradient-bg relative overflow-hidden">
+<!-- Decorative Botanical Elements -->
+<div class="absolute -left-20 top-40 opacity-20 pointer-events-none transform -rotate-12">
+<img alt="" class="w-96 rounded-full mix-blend-multiply filter blur-sm" data-alt="silhouetted fern leaves softly blurred against light background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiB4KL_F8bc4zvIfdm4d25l7N77hHupD-xO-yl-Rbqbb5WO1PHijTDs-uPgxEZtqObzhD_ZUUtoTTFO24jx7E3OkWWI2dP20Ze6773pGxcnqmQA5-kBZKSxYbRkl1wdxFdxbx2yUOZQJZuhU1Rb_RMG_wMDOFlU8X-wonxFI4ce9vKJqeHkMte3yKWRJrnjinTaSOQJUxsT-GSSnOFub30115_EhXYiyzS9H0N5ogYUVor7Pbfrv__3gfoIu2ozc3LJ4nhklKiqMY"/>
+</div>
+<div class="absolute -right-32 bottom-20 opacity-30 pointer-events-none transform rotate-45">
+<img alt="" class="w-[500px] rounded-full mix-blend-multiply filter blur-md" data-alt="soft misty dried floral arrangement in dusty purple tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4FX6FMK5pCnGx9qZBc4xOIkM7cCHAPHoKdvfMWoGQv369VIps_cuccGM5qXrsGArcaFGbDS_IuBqnmOZiB-lbkel_-5eRAIlvkCfmL4CeP_FCLmadttoArwD31os-GHGNbSkRV240D-mSVUwI3GfcteGZm2IM5iLFBtw7f3n8ADDcOuVS9FD9SVdj5t6pKN1pGgd2-9e9fnn-rAHQjChJoYBeaHer6lCn0LC-_OXDB4QOTMNnc5sT8MoTK67PUsDw5nXIZ9uH7cQ"/>
+</div>
+<div class="container mx-auto px-6 md:px-12 relative z-10">
+<div class="max-w-6xl mx-auto flex flex-col lg:flex-row gap-16 lg:gap-24 items-start">
+<!-- Left Content: Editorial Typography & Context -->
+<div class="lg:w-5/12 pt-8 lg:sticky lg:top-40">
+<span class="font-script text-3xl text-primary mb-4 block opacity-80">Reserve your passage</span>
+<h1 class="font-display text-5xl md:text-6xl font-light italic text-on-background leading-tight tracking-tight mb-8">
+                        The ritual room is ready. Only your name is missing.
+                    </h1>
+<p class="font-body text-on-surface-variant text-lg leading-relaxed mb-12 max-w-md">
+                        Step away from the waking world and into a sanctuary of stillness. Our moonlit conservatories await your presence.
+                    </p>
+<div class="space-y-8 mt-16 bg-surface-container-low p-8 rounded-[2rem] shadow-[0_8px_30px_rgba(36,20,52,0.04)] relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-primary-container"></div>
+<div>
+<h3 class="font-display text-xl text-primary mb-2">Sanctuary Hours</h3>
+<p class="font-body text-on-surface-variant flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container text-xl">schedule</span>
+                                10:00 AM — 9:00 PM
+                            </p>
+<p class="font-body text-on-surface-variant/70 text-sm mt-1 ml-8">Twilight rituals available upon request.</p>
+</div>
+<div>
+<h3 class="font-display text-xl text-primary mb-2">The Grounds</h3>
+<p class="font-body text-on-surface-variant flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container text-xl">location_on</span>
+                                123 Moonlight Drive, Ethereal Valley
+                            </p>
+</div>
+<div class="pt-4 border-t border-outline-variant/15 flex gap-6">
+<a class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-primary-container">call</span>
+<span class="text-sm font-medium">Connect</span>
+</a>
+<a class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-primary-container">mail</span>
+<span class="text-sm font-medium">Whisper</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Right Content: The Booking Form Canvas -->
+<div class="lg:w-7/12 w-full">
+<div class="glass-card rounded-[2.5rem] p-8 md:p-12 shadow-[0_20px_40px_rgba(36,20,52,0.06)] border border-surface-variant/30">
+<form class="space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Name Input -->
+<div class="relative group">
+<label class="block font-body text-sm font-medium text-on-surface-variant mb-2" for="name">Your True Name</label>
+<input class="w-full bg-surface-container-lowest/50 border-0 border-b border-outline-variant/30 px-4 py-3 text-on-surface focus:ring-0 focus:border-primary transition-colors placeholder:text-outline-variant rounded-t-lg" id="name" name="name" placeholder="Enter your name" type="text"/>
+</div>
+<!-- Email Input -->
+<div class="relative group">
+<label class="block font-body text-sm font-medium text-on-surface-variant mb-2" for="email">Ethereal Address (Email)</label>
+<input class="w-full bg-surface-container-lowest/50 border-0 border-b border-outline-variant/30 px-4 py-3 text-on-surface focus:ring-0 focus:border-primary transition-colors placeholder:text-outline-variant rounded-t-lg" id="email" name="email" placeholder="Enter your email" type="email"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Date Picker -->
+<div class="relative group">
+<label class="block font-body text-sm font-medium text-on-surface-variant mb-2" for="date">Chosen Night</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest/50 border-0 border-b border-outline-variant/30 px-4 py-3 text-on-surface focus:ring-0 focus:border-primary transition-colors rounded-t-lg appearance-none" id="date" name="date" type="date"/>
+</div>
+</div>
+<!-- Treatment Dropdown -->
+<div class="relative group">
+<label class="block font-body text-sm font-medium text-on-surface-variant mb-2" for="treatment">The Ritual</label>
+<select class="w-full bg-surface-container-lowest/50 border-0 border-b border-outline-variant/30 px-4 py-3 text-on-surface focus:ring-0 focus:border-primary transition-colors rounded-t-lg appearance-none" id="treatment" name="treatment">
+<option class="text-outline" disabled="" selected="" value="">Select a ceremony</option>
+<option value="moonlight">Moonlight Bathing</option>
+<option value="lavender">Lavender Mist Wrap</option>
+<option value="obsidian">Obsidian Stone Therapy</option>
+<option value="silence">The Grand Silence</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 top-7 flex items-center px-4 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Special Requests Textarea -->
+<div class="relative group">
+<label class="block font-body text-sm font-medium text-on-surface-variant mb-2" for="requests">Silent Wishes &amp; Intentions</label>
+<textarea class="w-full bg-surface-container-lowest/50 border-0 border-b border-outline-variant/30 px-4 py-3 text-on-surface focus:ring-0 focus:border-primary transition-colors placeholder:text-outline-variant rounded-t-lg resize-none" id="requests" name="requests" placeholder="Share any special requests, allergies, or intentions for your journey..." rows="4"></textarea>
+</div>
+<!-- Submit Button -->
+<div class="pt-6 flex justify-end">
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary font-display font-medium text-lg px-10 py-4 rounded-full shadow-[0_4px_14px_rgba(109,85,124,0.39)] hover:shadow-[0_6px_20px_rgba(109,85,124,0.5)] hover:-translate-y-0.5 transition-all duration-300 w-full sm:w-auto" type="submit">
+                                    Your ritual begins now
+                                </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-purple-50 dark:bg-slate-950 text-purple-900 dark:text-purple-200 font-serif text-sm tracking-wide w-full py-12 px-12 tonal-shift bg-surface-dim flat no-shadows flex flex-col md:flex-row justify-between items-center gap-8 border-t border-purple-100/20 mt-auto">
+<div class="font-serif text-xl text-purple-900 dark:text-purple-100">
+            The Ethereal Manor
+        </div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-purple-700/60 dark:text-purple-400/60 hover:text-purple-900 dark:hover:text-white opacity-80 hover:opacity-100 transition-opacity" href="#">Privacy Rituals</a>
+<a class="text-purple-700/60 dark:text-purple-400/60 hover:text-purple-900 dark:hover:text-white opacity-80 hover:opacity-100 transition-opacity" href="#">Contact Information</a>
+<a class="text-purple-700/60 dark:text-purple-400/60 hover:text-purple-900 dark:hover:text-white opacity-80 hover:opacity-100 transition-opacity" href="#">Terms of Serenity</a>
+</div>
+<div class="text-purple-700/60 dark:text-purple-400/60">
+            © 2024 The Ethereal Manor. All rights reserved.
+        </div>
+</footer>
+</body></html>
